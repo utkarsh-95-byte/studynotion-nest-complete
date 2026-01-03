@@ -1,3 +1,36 @@
+// // // import { Injectable } from '@nestjs/common';
+
+// // // @Injectable()
+// // // export class CacheService {}
+// // import { Injectable, OnModuleInit } from '@nestjs/common';
+// // import { createClient } from 'redis';
+
+// // @Injectable()
+// // export class CacheService implements OnModuleInit {
+// //   private client;
+
+// //   async onModuleInit() {
+// //     this.client = createClient({
+// //       url: 'redis://localhost:6379',
+// //     });
+
+// //     this.client.on('error', (err) => console.error('Redis Error:', err));
+// //     await this.client.connect();
+// //   }
+
+// //   async get(key: string) {
+// //     const data = await this.client.get(key);
+// //     return data ? JSON.parse(data) : null;
+// //   }
+
+// //   async set(key: string, value: any, ttl: number) {
+// //     await this.client.setEx(key, ttl, JSON.stringify(value));
+// //   }
+
+// //   async del(key: string) {
+// //     await this.client.del(key);
+// //   }
+// // }
 // import { Injectable, OnModuleInit, OnModuleDestroy, Logger } from '@nestjs/common';
 // import { createClient, RedisClientType } from 'redis';
 
@@ -18,7 +51,6 @@
 
 //     try {
 //       await this.client.connect();
-//       // console.log(`Connected to Redis at ${redisUrl}`);
 //       this.logger.log(`Connected to Redis at ${redisUrl}`);
 //     } catch (err) {
 //       // Important: don't crash the whole app — allow the app to run even if redis is down.
@@ -76,64 +108,3 @@
 //     }
 //   }
 // }
-import { Injectable, Logger } from '@nestjs/common';
-import { Redis } from '@upstash/redis';
-
-@Injectable()
-export class CacheService {
-  private readonly logger = new Logger(CacheService.name);
-  private readonly DEFAULT_TTL = 36000; // seconds
-  private redis: Redis | null = null;
-
-  constructor() {
-    const url = process.env.UPSTASH_REDIS_REST_URL;
-    const token = process.env.UPSTASH_REDIS_REST_TOKEN;
-
-    if (!url || !token) {
-      this.logger.warn('Upstash Redis env vars not found. Cache disabled.');
-      return;
-    }
-
-    this.redis = new Redis({ url, token });
-    this.logger.log('Upstash Redis client initialized');
-  }
-
-  async get<T = any>(key: string): Promise<T | null> {
-    if (!this.redis) return null;
-
-    try {
-      return (await this.redis.get<T>(key)) ?? null;
-    } catch (err) {
-      this.logger.error(`Redis GET failed for key=${key}`, err as any);
-      return null;
-    }
-  }
-
-  async set(
-    key: string,
-    value: any,
-    ttl: number | null = this.DEFAULT_TTL,
-  ): Promise<void> {
-    if (!this.redis) return;
-
-    try {
-      if (!ttl || ttl <= 0) {
-        await this.redis.set(key, value);
-      } else {
-        await this.redis.set(key, value, { ex: ttl });
-      }
-    } catch (err) {
-      this.logger.error(`Redis SET failed for key=${key}`, err as any);
-    }
-  }
-
-  async del(key: string): Promise<void> {
-    if (!this.redis) return;
-
-    try {
-      await this.redis.del(key);
-    } catch (err) {
-      this.logger.error(`Redis DEL failed for key=${key}`, err as any);
-    }
-  }
-}

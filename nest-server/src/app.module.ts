@@ -19,7 +19,7 @@ import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
 import { join } from 'path';
 import { Query1Module } from './graphql/query1.module';
-import { CacheModule } from './cache/cache.module';
+// import { CacheModule } from './cache/cache.module';
 import { SubscriptionModule } from './subscription/subscription.module';
 import { SubscribedModule } from './subscribed/subscribed.module';
 import { DiscussModule } from './discuss/discuss.module';
@@ -52,7 +52,7 @@ import { DiscussModule } from './discuss/discuss.module';
     SubscriptionModule,
     SubscribedModule,
     DiscussModule,
-    CacheModule
+    // CacheModule
   ],
   controllers: [AppController],
   providers: [AppService],
