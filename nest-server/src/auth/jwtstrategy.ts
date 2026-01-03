@@ -9,11 +9,11 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       // the token will be valid even after it expires (only for testing)
       ignoreExpiration: true,
-      secretOrKey:'defaultsecret',
+      secretOrKey: 'defaultsecret',
     });
   }
 
   async validate(payload: any) {
-     return { userId: payload.sub, email: payload.email, role: payload.role };
+    return { userId: payload.sub, email: payload.email, role: payload.role };
   }
 }
