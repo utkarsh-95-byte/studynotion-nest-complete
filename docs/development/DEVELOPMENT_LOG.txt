@@ -1,0 +1,64 @@
+StudyNotion AI | Development Log
+Append one dated entry per project task.
+
+2026-12-19 (workspace date) | Codex | Phase 0 shared agent setup
+- Added scoped Codex and Claude Code settings, a Claude instruction import
+  and a skill forwarder, the shared audit skill, and the development records.
+  One shared workflow supports agent handoffs across clients.
+- Preserved AGENTS.md and the supplied context, vision, MOD-01 through MOD-11,
+  audit plan, and seeded matrix in their existing locations. Recorded the
+  MOD-06 and MOD-11 owner approval separately from the supplied status labels.
+  The resume attachment was unavailable. Git now excludes the personal project
+  context and common local credentials, settings, and diagnostic outputs.
+- Inspected package.json, src/index.js, src/App.jsx, src/services/apis.js,
+  nest-server/src/main.ts, nest-server/src/app.module.ts, and server/index.js
+  to establish the entry-point baseline. No feature changes or runtime tests.
+- Checked config syntax, paths, original file hashes, Git ignore behavior and
+  scope. Codex's app server reported the expected project-layer settings and
+  indexed the shared skill. Codex's prompt-input check included AGENTS.md.
+  Fresh interactive checks and owner learning remain pending. Phase 1 remains
+  unauthorized.
+- A targeted credential check found a pre-existing hard-coded Razorpay test
+  secret in the NestJS config. Recorded owner follow-up without copying values
+  or changing application source. No commits or pushes.
+- Learning focus. Trace settings precedence, the shared instruction import,
+  native skill discovery, and the phase and evidence records.
+
+2026-12-19 (workspace date) | Codex | Phase 1A core application audit
+- Recorded owner authorization, invoked the shared codebase-audit skill, and
+  split Phase 1 into the three owner-defined subphases. Phase 0 checks and
+  owner learning remain open. Phase 1B awaits separate authorization.
+- Audited local main at a25ada00dee9b8d3b321e2eb53f3d0f15bd88dc8.
+  Traced src/App.jsx and service clients into server/routes and the Nest auth,
+  course, section, subsection, profile, progress and review paths. Recorded
+  backend contract drift, identity and resource authorization gaps, model
+  constraints and source reuse in docs/audit/01_CORE_APPLICATION_AUDIT.md.
+- Updated nine matrix rows covering FR-CD-005, FR-AT-009, FR-AT-019,
+  FR-FE-023, NFR-015 and FR-KI-001/002/003/017. Preserved all 429
+  requirement and approval records. No application code changes.
+- Node syntax checks passed for 38 Express JS files. The targeted Nest test
+  could not run because Jest was unavailable. The host's Node 18 also falls
+  below the NestJS 11 engine requirement. No server or provider calls.
+- Learning focus. Explain backend routing, role versus ownership checks,
+  draft visibility versus protected course reads, and consistency boundaries
+  in completion and review writes.
+
+2026-12-19 (workspace date) | Codex | Phase 1B business and engineering audit
+- Recorded owner authorization and invoked the shared audit skill. Verified
+  the Phase 1A report, nine matrix updates and unchanged application revision
+  main/a25ada00dee9b8d3b321e2eb53f3d0f15bd88dc8. Earlier runtime and
+  learning checks stay open. Phase 1C awaits explicit authorization.
+- Traced course and subscription purchase from studentFeaturesAPI through
+  Nest CourseService/SubscribedService and Express payments.js. Reviewed
+  cart, wallet, enrollment, support/contact, profile, chat, configuration,
+  tests and deployment. Recorded reuse, blockers and findings in
+  docs/audit/02_BUSINESS_AND_ENGINEERING_AUDIT.md.
+- Updated 20 relevant FR-TA, FR-CS, FR-AS, FR-FE, FR-EO and NFR-010 matrix
+  rows. Preserved prior audit evidence and all 429 requirement and approval
+  records. No application or infrastructure changes.
+- Nest and React test commands stopped before running cases because Jest
+  and React Scripts were unavailable. No server, payment provider, live
+  data or other operational calls were made.
+- Learning focus. Connect approved terms to durable order and capture
+  evidence, distinguish duplicate delivery from distinct payments, and
+  trace entitlement postconditions and authorized recovery.

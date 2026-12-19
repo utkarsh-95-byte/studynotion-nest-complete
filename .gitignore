@@ -24,3 +24,27 @@ yarn-debug.log*
 yarn-error.log*
 package-lock.json
 pnpm-lock.yaml
+
+# Local credentials and diagnostic output
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+logs/
+
+# Personal agent settings and private project material
+/.claude/settings.local.json
+/CLAUDE.local.md
+/.codex/*.local.toml
+/AGENTS.override.md
+/.agents/private/
+/.agents/local/
+/.gemini/config.local.json
+/docs/private/
+/docs/project_context.md
+*[Rr][Ee][Ss][Uu][Mm][Ee]*[Cc][Oo][Nn][Tt][Ee][Xx][Tt]*
