@@ -157,3 +157,21 @@ Entries appear in chronological order. Append one dated entry per project task.
 - Revised [retrieval and GraphRAG](../architecture/ai/GRAPHRAG_AND_RETRIEVAL_ARCHITECTURE.md) for selective reranking, coherent generations and integrated Cypher evidence under `FR-CD-008` and `FR-KI-008`. Prioritized [qualified Gemini generation](../architecture/ai/LLM_PROVIDER_EVALUATION.md) under `NFR-005` and `NFR-006`.
 - Checked ADR status, preserved references, requirement IDs against 429 rows, local links, six Mermaid sequence structures and Git whitespace. Revised diagrams were checked statically. No runtime tests, installs, provider calls or deployment.
 - Account qualification, benchmarks, migration rehearsal and integrated proof remain open. Owner learning is pending and Phase 3C remains unauthorized.
+
+## 2026-12-20 — Phase 3C architecture consolidation and review
+
+**Agent** — Codex
+
+- Consolidated [system ownership](../architecture/CONSOLIDATED_SYSTEM_ARCHITECTURE.md), [eight workflows](../architecture/END_TO_END_WORKFLOWS.md), [security and recovery](../architecture/SECURITY_AND_FAILURE_BOUNDARIES.md) and [six operating profiles](../architecture/DEPLOYMENT_AND_RESOURCE_PROFILES.md). Rechecked routing, expiry, lesson access and payment paths at `5ba1c1d` against Phase 1 evidence.
+- [Reviewed consistency](../architecture/ARCHITECTURE_CONSISTENCY_REVIEW.md) and [all 16 ADRs](../architecture/ARCHITECTURE_RISKS_AND_VERIFICATION.md) against revision 1, including `FR-CD-002`, `FR-TA-025`, `FR-KI-019` and `NFR-008`. Preserved approvals and documented the [Phase 4 gate](../architecture/PHASE_4_READINESS.md) and [learning walkthrough](../architecture/PHASE_3C_LEARNING_GUIDE.md).
+- Matched 429 unique parent IDs by module, checked local links and rendered all 14 architecture Mermaid diagrams locally. Documentation only. No dependency installs, application tests, provider calls or workload benchmarks.
+- [Owner review](PROJECT_STATUS.md#phase-3c-checklist), learning confirmation and separate Phase 4 authorization remain open. Migration, credentials, rights, protected delivery, retention, provider qualification and integrated evidence remain pending.
+
+## 2026-12-20 — Phase 4A baseline verification
+
+**Agent** — Codex
+
+- Recorded the [four subphases](ROADMAP.md#phase-4--technical-design) and [conditional authorization](PROJECT_STATUS.md#phase-4a-entry-check). Local and remote `main` ended at Phase 3B `5ba1c1d`. The eight 3C documents were untracked and four tracking files already had pending changes.
+- Rechecked application paths against `07bb518`, 16 accepted ADRs, 429 unique parent IDs by module and local links. Rendered 14 architecture diagrams locally. These checks cover the working copy only.
+- Found damaged evaluation labels in [ADR-009 verification](../architecture/ARCHITECTURE_RISKS_AND_VERIFICATION.md#decision-register-for-verification) and [readiness](../architecture/PHASE_4_READINESS.md#acceptance-evidence). Verify corrected labels against `FR-EO-005`, `FR-EO-012` and `NFR-013` in the committed baseline before 4A.
+- Design and implementation have not started. Owner learning remains pending. No application tests or provider calls.

@@ -1,6 +1,6 @@
 # StudyNotion AI Development Roadmap
 
-The owner controls requirements and phase scope. Use [PROJECT_STATUS.md](PROJECT_STATUS.md) to record engineering verification, owner-confirmed learning and explicit authorization before starting each phase or subphase. The owner defined the three Phase 3 subphases on 2026-12-20 and authorized 3A only. The previous Phase 2 system design heading is superseded by the reconciliation and architecture sequence below. Later implementation work remains proposed.
+The owner controls requirements and phase scope. Use [PROJECT_STATUS.md](PROJECT_STATUS.md) to record engineering verification, owner-confirmed learning and explicit authorization before starting each phase or subphase. The owner defined the three Phase 3 subphases on 2026-12-20 and subsequently authorized 3A, 3B and 3C separately. The previous Phase 2 system design heading is superseded by the reconciliation and architecture sequence below. Later implementation work remains proposed.
 
 ## Phase 0 — Shared Coding Agent Development Environment
 
@@ -74,13 +74,24 @@ Each subphase requires separate owner authorization. Record design review, engin
 
 ### 3B — AI Architecture and Technology Selection
 
-- **Dependency and scope.** Await explicit 3B authorization. Compare AI architecture, frameworks and technology allocation including storage against requirements, rights, evidence and resource constraints.
+- **Dependency and scope.** Authorized and reviewed on 2026-12-20. Phase 3B engineering is complete. The owner accepted [ADR-007 through ADR-016](../architecture/ai/TECHNOLOGY_DECISION_MATRIX.md) with amendments to retrieval, graph and provider selections. Scope was to compare AI architecture, frameworks and technology allocation including storage against requirements, rights, evidence and resource constraints.
 - **Review and learning focus.** Explain the evidence, limitations and alternatives for each proposed selection. Keep owner approval separate.
 
 ### 3C — Architecture Consolidation and Review
 
-- **Dependency and scope.** Await 3B review and explicit 3C authorization. Consolidate the architecture and decisions, check requirement coverage, compatibility, verification needs and open risks, and present for owner review.
-- **Review and learning focus.** Walk through the consolidated design and its failure boundaries. Detailed technical design and implementation need separate authorization.
+- **Dependency and scope.** Authorized after 3B review on 2026-12-20. [Consolidation and consistency review](../architecture/ARCHITECTURE_CONSISTENCY_REVIEW.md) reported complete at documentation level. Owner approval of the [architecture](../architecture/CONSOLIDATED_SYSTEM_ARCHITECTURE.md) depends on verifying the committed baseline and its [coverage and consistency](../architecture/PHASE_4_READINESS.md). See [current evidence](PROJECT_STATUS.md#phase-3c-checklist).
+- **Review and learning focus.** Use the [walkthrough](../architecture/PHASE_3C_LEARNING_GUIDE.md) to explain state ownership and failure boundaries. Owner learning remains pending. Detailed technical design and implementation need separate authorization.
+
+## Phase 4 — Technical Design
+
+Each subphase requires separate owner authorization. The owner conditioned 4A on a verified Phase 3C commit in the current checkout. Track [authorization and evidence](PROJECT_STATUS.md) separately from owner learning. The [architecture handoff](../architecture/PHASE_4_READINESS.md#expected-phase-4-scope) frames design questions. Implementation requires separate authorization.
+
+| Subphase | Owner-defined scope |
+| --- | --- |
+| 4A | Foundation and Integration Contracts |
+| 4B | Knowledge, Retrieval and Learning Technical Design |
+| 4C | Agentic Workflows, Transactions and UI Technical Design |
+| 4D | Integration, Security and Final Technical Review |
 
 ## Later phases — Incremental Implementation and Release Readiness
 

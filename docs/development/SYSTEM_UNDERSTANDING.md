@@ -1,6 +1,6 @@
 # StudyNotion AI System Understanding
 
-Current snapshot for Phase 3B owner approval on 2026-12-20.
+Current snapshot for Phase 3C baseline verification on 2026-12-20.
 
 ## Verified
 
@@ -86,11 +86,20 @@ scope approval under AGENTS.md §4. The draft labels remain historical evidence.
 No new application behavior was verified. See the
 [reconciliation](../requirements/reconciliation/REQUIREMENTS_RECONCILIATION.md).
 
-### Phase 3B evidence boundary
+### Architecture review evidence
 
 Source comparison at `bdd5fcd` found the audited application paths unchanged from `07bb5187`. The [course purchase callback](../../src/services/operations/studentFeaturesAPI.js#L245-L261) resets the cart. [Full course details](../../nest-server/src/course/course.service.ts#L295-L321) select the course before a user-scoped progress read. Both observations are static. Local inventory and provider documentation were reviewed separately. No new application behavior was verified.
 
+Phase 3C rechecked the same application paths at `5ba1c1d` against `07bb518`. [JwtStrategy](../../nest-server/src/auth/jwtstrategy.ts#L11) ignores expiration. [Nest payment verification](../../nest-server/src/course/course.service.ts#L519-L550) accepts request-supplied courses and calls enrollment after signature comparison. [Source review](../architecture/ARCHITECTURE_CONSISTENCY_REVIEW.md) preserves these gaps. Application understanding remains source-level.
+
+The [4A entry check](PROJECT_STATUS.md#phase-4a-entry-check) found all eight 3C documents outside the commit at `5ba1c1d`. The working files cover all 429 parent IDs. The [evaluation rules](../architecture/ai/EVALUATION_AND_OBSERVABILITY.md#independent-gates) distinguish retrieval cutoffs and memory precision denominators. Two 3C summaries contain filenames in place of those metrics. Source checks of routing, identity, lesson reads and payment verification leave application understanding unchanged.
+
 ## Planned
+
+### Consolidated request and recovery flow
+
+The [3C baseline](../architecture/CONSOLIDATED_SYSTEM_ARCHITECTURE.md) connects the Nest relay to private FastAPI. Scoped calls back to Nest domain modules must never restart orchestration. Nest retains effects and recovery when the AI stream stops. A learner's grant loss, publisher withdrawal and memory exclusion affect different records. [Eight workflows](../architecture/END_TO_END_WORKFLOWS.md) trace those differences through release, history and restore.
+
 
 ### Accepted application design
 
@@ -128,7 +137,7 @@ Local deployment permits qualified hosted generation. Prefer Gemini API for adul
 
 ## Unverified
 
-- ADR-007 through ADR-016 are accepted at design level. No model calls, account entitlement checks, workload measurements or real AI integrations were exercised. Gemini client eligibility and Langfuse deletion controls need explicit verification. Phase 3C remains unauthorized.
+- ADR-007 through ADR-016 are accepted at design level. No model calls, account entitlement checks, workload measurements or real AI integrations were exercised. Gemini client eligibility and Langfuse deletion controls need explicit verification. Phase 3C approval and 4A authorization depend on committed baseline verification. Owner learning remains pending.
 - Scheduled workload profiles supplement representative integrated acceptance tests. Those tests remain required. Routing parity, service identity, AI outage isolation, immediate revocation, deletion-safe restore, local capacity and independent evaluation results need evidence.
 
 - Deployed backend selection, runtime startup, database/index state, live
@@ -146,6 +155,8 @@ Local deployment permits qualified hosted generation. Prefer Gemini API for adul
   launchers. Controlled runtime, provider terms and capacity, commercial refund and real-record retention policies, and owner learning confirmation remain open.
 
 ## Files to study
+
+- Start with the [3C walkthrough](../architecture/PHASE_3C_LEARNING_GUIDE.md), then compare [failure boundaries](../architecture/SECURITY_AND_FAILURE_BOUNDARIES.md) with the [six operating profiles](../architecture/DEPLOYMENT_AND_RESOURCE_PROFILES.md) and [verification register](../architecture/ARCHITECTURE_RISKS_AND_VERIFICATION.md).
 
 - Follow the [3B learning sequence](../architecture/ai/PHASE_3B_LEARNING_GUIDE.md) from the existing course, player and checkout functions to the [six planned interactions](../architecture/ai/AI_ARCHITECTURE.md#six-planned-interactions). Use the [ten decisions](../architecture/ai/TECHNOLOGY_DECISION_MATRIX.md) to compare alternatives and identify what would change each choice.
 
