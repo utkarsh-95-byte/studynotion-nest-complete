@@ -1,6 +1,6 @@
 # Phase 3A learning guide
 
-**Owner learning pending.** Use this guide to defend or challenge the [six proposals](HIGH_LEVEL_ARCHITECTURE.md#decisions-for-review). Start from code you can inspect, then reason about behavior the proposed system must prove. No application runtime behavior was established in this phase.
+**Owner learning pending.** Use this guide to defend or challenge the [six accepted decisions](HIGH_LEVEL_ARCHITECTURE.md#decisions-for-review). Start from code you can inspect, then reason about behavior the proposed system must prove. No application runtime behavior was established in this phase.
 
 ## 1. Trace the existing application before drawing services
 
@@ -58,6 +58,12 @@ Follow `FR-TA-012`, `FR-TA-013`, `FR-TA-018`, `FR-TA-020`, `FR-TA-021` and `FR-T
 Draw a lesson, transcript, search result, graph edge, tutor answer, quiz and score. Mark which ones depend on source rights. Now complete a verified test refund and assume no independent grant. An old index may still contain the excerpt. Current checks must suppress the hit, playback, old link and protected answer immediately. A permitted owned score may survive. Repeat with another valid grant and explain why deleting the entire learner record would be wrong.
 
 Then turn personalization off. The learner should still resume the conversation and submit an authorized attempt. Forgetting a preference additionally prevents later recall and replay. Trace what must be excluded before a backup can reopen. See [lifecycle cases](SERVICE_BOUNDARIES_AND_DATA_OWNERSHIP.md#when-derived-state-goes-stale).
+
+## Acceptance conditions to explain
+
+- Retain required Express functionality until the corresponding NestJS capabilities are verified and migration is safe.
+- Use scoped REST by default for internal integration. Phase 3B may propose MCP or A2A where demonstrated benefits justify the added complexity.
+- Scheduled workload profiles supplement representative integrated acceptance tests. Those tests remain required.
 
 ## Owner review exercises
 

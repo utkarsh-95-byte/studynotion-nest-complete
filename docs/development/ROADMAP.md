@@ -69,12 +69,12 @@ Each subphase requires separate owner authorization. Record design review, engin
 ### 3A — High-Level System Architecture
 
 - **Objective and dependencies.** Use Phase 2 revision 1 and Phase 1 evidence to compare topology, reuse, communication, trust, data ownership and zero-cost feasibility.
-- **Deliverables and acceptance.** Provide a [high-level proposal](../architecture/HIGH_LEVEL_ARCHITECTURE.md), drivers, alternatives, service and data boundaries, four diagrams, proposed ADRs and a [learning guide](../architecture/PHASE_3A_LEARNING_GUIDE.md). Check traceability and distinguish source evidence, design and future verification. Submit major decisions for owner review.
+- **Deliverables and acceptance.** Phase 3A engineering complete on 2026-12-20. The owner accepted the [architecture and six ADRs](../architecture/HIGH_LEVEL_ARCHITECTURE.md#decisions-for-review) with three conditions. Drivers, alternatives, boundaries, four diagrams and the [learning guide](../architecture/PHASE_3A_LEARNING_GUIDE.md) are recorded. Runtime verification and learning remain pending.
 - **Learning checkpoint.** Trace a purchase and a revoked citation across boundaries. Explain one failure, its accountable owner and a trade-off.
 
 ### 3B — AI Architecture and Technology Selection
 
-- **Dependency and scope.** Await owner decisions on 3A and explicit 3B authorization. Compare AI architecture, frameworks and technology allocation including storage against requirements, rights, evidence and resource constraints.
+- **Dependency and scope.** Await explicit 3B authorization. Compare AI architecture, frameworks and technology allocation including storage against requirements, rights, evidence and resource constraints.
 - **Review and learning focus.** Explain the evidence, limitations and alternatives for each proposed selection. Keep owner approval separate.
 
 ### 3C — Architecture Consolidation and Review

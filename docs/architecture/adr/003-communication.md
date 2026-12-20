@@ -1,6 +1,8 @@
 # ADR-003 — Use a single browser boundary and scoped internal calls
 
-**Status** — Proposed · 2026-12-20 · Owner approval pending
+**Status** — Accepted · 2026-12-20 · Approved by owner
+
+**Owner condition** — Use scoped REST by default for internal integration. Phase 3B may propose MCP or A2A where demonstrated benefits justify the added complexity.
 
 ## Context
 
@@ -12,7 +14,7 @@ One assistant spans panel, workspace and player. [R-07 and R-08](../../audit/REU
 
 Direct browser-to-AI streaming removes a hop and adds public identity handling. Universal GraphQL or MCP adds contracts that do not remove policy checks. An event bus adds delivery operations to simple reads.
 
-## Recommended decision
+## Accepted decision
 
 Route public application traffic through Nest. Prefer REST for bounded cross-process operations, local interfaces inside each application, safe one-way incremental output and separate controls. Use durable owner-managed jobs and notifications for delayed work.
 

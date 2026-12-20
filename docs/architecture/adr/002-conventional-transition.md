@@ -1,6 +1,8 @@
 # ADR-002 — Transfer one verified capability at a time
 
-**Status** — Proposed · 2026-12-20 · Owner approval pending
+**Status** — Accepted · 2026-12-20 · Approved by owner
+
+**Owner condition** — Retain required Express functionality until the corresponding NestJS capabilities are verified and migration is safe.
 
 ## Context
 
@@ -12,7 +14,7 @@
 
 A single cutover is shorter but assumes parity. Permanent dual routing retains both implementations and risks inconsistent mutations. A full rewrite forfeits reusable behavior.
 
-## Recommended decision
+## Accepted decision
 
 Inventory actual routes, clients, data relationships, outstanding effects and actors. Compare isolated copies. Move coherent capabilities to Nest only after behavioral and record parity or an explicit owner exception. Maintain one active writer for each coupled responsibility.
 

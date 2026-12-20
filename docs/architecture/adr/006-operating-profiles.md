@@ -1,6 +1,8 @@
 # ADR-006 — Schedule bounded workloads and separate evidence
 
-**Status** — Proposed · 2026-12-20 · Owner approval pending
+**Status** — Accepted · 2026-12-20 · Approved by owner
+
+**Owner condition** — Scheduled workload profiles supplement representative integrated acceptance tests. Those tests remain required.
 
 ## Context
 
@@ -12,7 +14,7 @@ The [feasibility review](../../requirements/reconciliation/REQUIREMENTS_RECONCIL
 
 An always-on local deployment simplifies combined testing but risks resource exhaustion. Hosted-first requires verified free capacity and data handling. Mock-only demonstrations leave real integration unproven.
 
-## Recommended decision
+## Accepted decision
 
 Use [scheduled profiles](../HIGH_LEVEL_ARCHITECTURE.md#local-feasibility-and-deployment) and one heavy workload at a time. Maintain a shared versioned inventory with independent suite evidence. Admit only qualified zero-cost processing. Keep cloud deployment conditional.
 

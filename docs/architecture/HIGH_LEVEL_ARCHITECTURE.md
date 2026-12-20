@@ -1,6 +1,6 @@
 # StudyNotion AI high-level architecture
 
-**Phase 3A · 2026-12-20 · Proposal for owner review.** Requirements revision 1 is approved. All six architecture decisions below are pending. No application change, service deployment, runtime acceptance, technology allocation or authorization for 3B follows from this document.
+**Phase 3A · 2026-12-20 · Accepted architecture.** The owner approved ADR-001 through ADR-006 under requirements revision 1. No application change, service deployment, runtime acceptance, technology allocation or authorization for 3B follows from this document.
 
 Keep the React application. Put the public application boundary and authoritative domain operations in a modular NestJS backend. Introduce one private, modular Python/FastAPI backend for AI. The most important test of this split is a student closing the assistant just after payment. Nest must still reconcile the order, protect access and report what actually happened.
 
@@ -8,9 +8,13 @@ Keep the React application. Put the public application boundary and authoritativ
 
 ## Decisions for review
 
-Approve, amend or defer each proposal independently. The choices concern how to preserve the [approved requirements](../requirements/reconciliation/DECISION_REGISTER.md#owner-approvals).
+The owner accepted all six decisions with three binding conditions. The choices concern how to preserve the [approved requirements](../requirements/reconciliation/DECISION_REGISTER.md#owner-approvals).
 
-| # | Recommendation | Other choices | Main cost |
+- **ADR-002** — Retain required Express functionality until the corresponding NestJS capabilities are verified and migration is safe.
+- **ADR-003** — Use scoped REST by default for internal integration. Phase 3B may propose MCP or A2A where demonstrated benefits justify the added complexity.
+- **ADR-006** — Scheduled workload profiles supplement representative integrated acceptance tests. Those tests remain required.
+
+| # | Accepted decision | Other choices | Main cost |
 | --- | --- | --- | --- |
 | [1](adr/001-deployment-boundaries.md) | Two modular backends with a private AI runtime | Single process, many services, independent worker | Second runtime and a network boundary |
 | [2](adr/002-conventional-transition.md) | Verify and transfer conventional capabilities individually | Global cutover, permanent dual ownership | Temporary compatibility work |
@@ -23,7 +27,7 @@ Approve, amend or defer each proposal independently. The choices concern how to 
 
 **Source inspection only.** [Root scripts](../../package.json#L42-L45) pair React with Express via `dev` or Nest via `dev2`. [REST configuration](../../src/services/apis.js#L1) defaults to port 4000. [Express](../../server/index.js#L19) defaults to 4000 and [Nest](../../nest-server/src/main.ts#L19) to 5000. The [core audit](../audit/01_CORE_APPLICATION_AUDIT.md) records separate backends, a same-origin GraphQL path and no verified forwarding chain. Deployed routing is unknown. The [consolidated audit](../audit/CODEBASE_AUDIT.md) found conventional features and no reachable AI stack.
 
-**All four Mermaid views are proposals.** Existing names indicate intended reuse. Arrows describe responsibilities or message directions, with no claim of live connectivity. Express is a compatibility concern during transition and has no target AI authority.
+**All four Mermaid views describe the accepted target design.** Existing names indicate intended reuse. Arrows describe responsibilities or message directions, with no claim of live connectivity. Express is a compatibility concern during transition and has no target AI authority.
 
 ## System context
 
@@ -109,7 +113,7 @@ Approval does not depend on a model echo. A missed callback, browser exit or int
 
 ## Communication choices
 
-| Pattern | Proposed use | Avoid and verify |
+| Pattern | Intended use | Avoid and verify |
 | --- | --- | --- |
 | REST | Reuse conventional resource operations. Use narrow authenticated requests between Nest and AI for task admission, current projections and permitted operations. | Avoid a generic remote database interface or per-token calls. Bound latency, fan-out and retries. |
 | GraphQL | Preserve the existing admin read surface only with verified resolver and field controls. Consider for complex composed reads if profiling shows value. | A second public mutation surface duplicates policy work. Check role, object, field and query cost independently of navigation. |
@@ -142,4 +146,4 @@ The [audit host snapshot](../audit/CODEBASE_AUDIT.md#baseline-and-scope) and [Ph
 
 ## Review boundary
 
-The [six records](#decisions-for-review) await owner decisions. Frameworks, model and storage allocation remain for a separately authorized 3B. Contract shapes, schemas, exact retry mechanisms, approval representation and agent workflows remain later design work. No deployment, provider exercise or commercial policy is authorized.
+The [six records](#decisions-for-review) retain their verification requirements. Frameworks, model and storage allocation remain for a separately authorized 3B. Contract shapes, schemas, exact retry mechanisms, approval representation and agent workflows remain later design work. No deployment, provider exercise or commercial policy is authorized.

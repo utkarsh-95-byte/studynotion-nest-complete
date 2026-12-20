@@ -131,3 +131,20 @@ Entries appear in chronological order. Append one dated entry per project task.
 - Compared application paths at clean intake `main/dc43f29` with Phase 1C. Rechecked routing, course access and checkout to ground `FR-AS-007`, `FR-TA-025`, `FR-KI-019` and `NFR-008` design trade-offs.
 - Checked local links, cited IDs against the historical 429-row matrix, P2-01 through P2-12 coverage and ADR status. Rendered all four Mermaid diagrams locally. Documentation only. No application tests, provider calls or capacity measurements.
 - Owner decisions and learning confirmation remain pending. Phase 3B requires separate authorization. Runtime, credential, provider and retention gates remain open.
+
+## 2026-12-20 — Accept Phase 3A architecture
+
+**Agent** — Codex
+
+- Recorded owner acceptance of [ADR-001 through ADR-006](../architecture/HIGH_LEVEL_ARCHITECTURE.md#decisions-for-review) and marked [Phase 3A engineering complete](PROJECT_STATUS.md#phase-3a-checklist).
+- Preserved required Express behavior through safe migration, scoped REST as the default with conditional MCP or A2A review, and representative integrated testing under FR-FE-001, FR-AS-006 and NFR-019.
+- Compared all six verification sections with Git and checked documentation changes. Runtime evidence and owner learning remain pending. Phase 3B has not started.
+
+## 2026-12-20 — Phase 3B AI architecture and technology selection
+
+**Agent** — Codex
+
+- Prepared the [AI architecture and six flows](../architecture/ai/AI_ARCHITECTURE.md), seven technical comparisons, [decision matrix and proposed ADR-007 through ADR-016](../architecture/ai/TECHNOLOGY_DECISION_MATRIX.md) and [learning guide](../architecture/ai/PHASE_3B_LEARNING_GUIDE.md). Updated [status](PROJECT_STATUS.md) and the [system snapshot](SYSTEM_UNDERSTANDING.md).
+- Rechecked the audited application paths at `bdd5fcd`, accepted ADRs, revision 1, host inventory and [public provider documentation](../architecture/ai/LLM_PROVIDER_EVALUATION.md). Traced `FR-CD-010`, `FR-AT-006`, `FR-TA-025`, `FR-MP-002`, `FR-KI-019` and `FR-EO-017` to proposal and verification choices.
+- Rendered six Mermaid sequences locally. Checked links, cited IDs against the 429-row matrix, P2-01 through P2-12 references and ADR status. Documentation only. No installs, application tests, model calls, account checks or workload benchmarks.
+- Owner review and learning confirmation remain pending. Provider eligibility, deletion, rights, credential remediation, measured fit and integrated acceptance remain open. Phase 3C has not started.

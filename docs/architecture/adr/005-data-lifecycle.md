@@ -1,6 +1,6 @@
 # ADR-005 — Check current rights before using derived information
 
-**Status** — Proposed · 2026-12-20 · Owner approval pending
+**Status** — Accepted · 2026-12-20 · Approved by owner
 
 ## Context
 
@@ -12,7 +12,7 @@ A learner can forget a goal, delete a chat and retain a grade. A refunded course
 
 A common history simplifies lookup but couples deletion and retention. Index-only permissions go stale. Rebuilding all facts on every request limits reuse and availability.
 
-## Recommended decision
+## Accepted decision
 
 Persist authoritative attempts, paths, source decisions and consent under Nest domain controls. Keep conversation, optional memory and versioned retrieval derivatives logically distinct. Combine authorization before retrieval with current checks at release, replay and restore.
 

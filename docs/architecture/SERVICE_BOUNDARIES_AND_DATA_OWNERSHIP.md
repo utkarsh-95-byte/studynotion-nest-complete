@@ -1,6 +1,6 @@
 # Who can decide, write and disclose?
 
-**Phase 3A · Proposed responsibilities and trust boundaries.** Read with the [container view](HIGH_LEVEL_ARCHITECTURE.md#container-view), [vision ownership table](../PRODUCT_VISION.md#6-cross-module-dependencies-and-ownership) and [approved decisions](../requirements/reconciliation/DECISION_REGISTER.md#owner-approvals). These are logical owners. Storage allocation, data structures and protocol details remain open.
+**Phase 3A · Accepted design responsibilities and trust boundaries.** Read with the [container view](HIGH_LEVEL_ARCHITECTURE.md#container-view), [vision ownership table](../PRODUCT_VISION.md#6-cross-module-dependencies-and-ownership) and [approved decisions](../requirements/reconciliation/DECISION_REGISTER.md#owner-approvals). These are logical owners. Storage allocation, data structures and protocol details remain open.
 
 ## Ownership and trust diagram
 
@@ -76,7 +76,7 @@ A module owns the meaning of its records. For example, MOD-03 defines what an at
 
 ## Human decisions and financial safety
 
-The following boundaries implement P2-02–06 and P2-08 in the proposal. `FR-TA-003` distinguishes reversible cart intent from approval of a financial action.
+The following design boundaries reflect P2-02–06 and P2-08 in the proposal. `FR-TA-003` distinguishes reversible cart intent from approval of a financial action.
 
 | Request | Permitted authority and evidence |
 | --- | --- |

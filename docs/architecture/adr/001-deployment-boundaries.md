@@ -1,6 +1,6 @@
 # ADR-001 — Keep two modular backends
 
-**Status** — Proposed · 2026-12-20 · Owner approval pending
+**Status** — Accepted · 2026-12-20 · Approved by owner
 
 ## Context
 
@@ -12,7 +12,7 @@ The [core audit](../../audit/01_CORE_APPLICATION_AUDIT.md) found Nest feature mo
 
 One Nest process simplifies calls but revisits the Python direction. Domain microservices scale separately but distribute recovery. An independently deployed batch worker improves isolation at extra operating cost.
 
-## Recommended decision
+## Accepted decision
 
 Retain the React shell. Use one modular Nest application for business and one private FastAPI application for AI. Keep specialists and batch capabilities as modules of the AI release.
 

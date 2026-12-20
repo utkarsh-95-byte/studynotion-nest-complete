@@ -1,6 +1,6 @@
 # Which boundaries deserve a process?
 
-**Phase 3A · Proposed comparison.** Apply the [drivers](ARCHITECTURAL_DRIVERS.md) in order. All options retain React, test-only payments, deterministic business authority, scoped access, durable recovery and independent learning records. Effort and footprint below are relative hypotheses for one developer. No option has a measured throughput or cost advantage yet.
+**Phase 3A · Option B accepted under ADR-001.** Apply the [drivers](ARCHITECTURAL_DRIVERS.md) in order. All options retain React, test-only payments, deterministic business authority, scoped access, durable recovery and independent learning records. Effort and footprint below are relative hypotheses for one developer. No option has a measured throughput or cost advantage yet.
 
 ## Four options
 
@@ -50,4 +50,4 @@ B and D both support durable work. In B, a bounded job runner belongs to its app
 
 1. **Switch the SPA base URL globally.** Simple mechanically, unsafe given different methods, authorization gaps and unknown record compatibility.
 2. **Keep two interchangeable business writers.** Avoids immediate migration but allows competing prices, permissions and enrollment outcomes. Never retry a failed purchase against the other backend.
-3. **Move one verified capability at a time.** Recommended. Prove route, data, error, permission and recovery parity or obtain a named exception. Keep one active owner per related set of effects. See [ADR-002](adr/002-conventional-transition.md).
+3. **Move one verified capability at a time.** Accepted under ADR-002. Retain required Express functionality until the corresponding NestJS capabilities are verified and migration is safe. Prove route, data, error, permission and recovery parity or obtain a named exception. Keep one active owner per related set of effects. See [ADR-002](adr/002-conventional-transition.md).

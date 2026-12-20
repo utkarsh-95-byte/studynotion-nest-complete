@@ -1,6 +1,6 @@
 # What should shape StudyNotion AI?
 
-**Phase 3A · 2026-12-20 · Proposed design priorities.** Start with the [architecture and six decisions](HIGH_LEVEL_ARCHITECTURE.md). This is a selection of requirements that change the design. All original priorities and acceptance criteria still apply.
+**Phase 3A · 2026-12-20 · Design priorities for the accepted architecture.** Start with the [architecture and six decisions](HIGH_LEVEL_ARCHITECTURE.md). This is a selection of requirements that change the design. All original priorities and acceptance criteria still apply.
 
 ## Evidence and precedence
 

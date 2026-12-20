@@ -1,6 +1,6 @@
 # ADR-004 — Keep policy, approval and recovery together
 
-**Status** — Proposed · 2026-12-20 · Owner approval pending
+**Status** — Accepted · 2026-12-20 · Approved by owner
 
 ## Context
 
@@ -12,7 +12,7 @@
 
 Separate assisted and conventional coordinators would duplicate recovery logic. An independent transaction coordinator could isolate load but adds a new failure boundary between terms and access.
 
-## Recommended decision
+## Accepted decision
 
 Share one deterministic Nest authority for actor and resource policy, approved effects, durable business evidence and recovery. Accept human decisions directly. AI can plan and request scoped operations. Enforce the [approved action limits](../SERVICE_BOUNDARIES_AND_DATA_OWNERSHIP.md#human-decisions-and-financial-safety).
 
