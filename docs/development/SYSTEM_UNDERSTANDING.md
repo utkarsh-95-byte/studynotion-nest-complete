@@ -1,6 +1,6 @@
 # StudyNotion AI System Understanding
 
-Current snapshot after Phase 2 engineering finalization on 2026-12-20.
+Current snapshot at Phase 3A proposal review on 2026-12-20.
 
 ## Verified
 
@@ -88,6 +88,10 @@ No new application behavior was verified. See the
 
 ## Planned
 
+### Proposed application boundaries
+
+The [Phase 3A proposal](../architecture/HIGH_LEVEL_ARCHITECTURE.md) awaits owner review. Source comparison at `dc43f29` found no changes to the audited application paths. No new runtime behavior was established.
+
 - The project designates NestJS as the intended business authority. A
   Python/FastAPI AI backend and React/TypeScript frontend are planned.
   The inspected frontend source paths use JavaScript/JSX.
@@ -96,9 +100,19 @@ No new application behavior was verified. See the
   described in [IMPLEMENTATION_GAP_REGISTER.md](../audit/IMPLEMENTATION_GAP_REGISTER.md). MOD-06 and MOD-11
   record effective scope approval and retain draft provenance and applicable
   policy gates.
-- Phase 2 revision 1 records approved scopes for compatibility, checkout and repair, synthetic test refunds, support and account actions, course rights and revocation, persistent personalization and learning evidence. Ordinary session context and authorized progress remain available independently of personalization. Evaluation suites retain independent metrics and gates. Local-first demonstration preserves a path to qualified free-tier deployment. Phase 3 authorization remains pending. [Decision register](../requirements/reconciliation/DECISION_REGISTER.md#owner-approvals).
+- [Revision 1](../requirements/reconciliation/DECISION_REGISTER.md#owner-approvals) governs compatibility, commerce, support, content rights, learning evidence, personalization, evaluation and local-first operation. Verify conventional workflows and existing records before any routing change.
+
+### Assisted requests and payments
+
+The proposed React surfaces share one assistant through Nest. A private FastAPI application coordinates scoped specialists. Nest checks identity, resource, policy and direct human approval for sensitive effects. It owns test payment verification, per-line fulfillment, reconciliation and case state independently of AI availability. See [the purchase trace](../architecture/HIGH_LEVEL_ARCHITECTURE.md#communication-view).
+
+### Learning, memory and content
+
+The proposed Nest learning domain keeps attempts and accepted plans separate from AI conversations and opt-in memory. Ingestion jobs produce versioned evidence. Current rights govern retrieval, playback, citations and history. Revocation and forgetting must survive replay and restore. [Ownership and lifecycle](../architecture/SERVICE_BOUNDARIES_AND_DATA_OWNERSHIP.md).
 
 ## Unverified
+
+- Phase 3A leaves all six ADRs proposed. Routing parity, service identity, AI outage isolation, immediate revocation, deletion-safe restore, local capacity and independent evaluation results need evidence. Phase 3B remains unauthorized.
 
 - Deployed backend selection, runtime startup, database/index state, live
   delivery/access behavior and provider configuration remain unverified.
@@ -115,6 +129,8 @@ No new application behavior was verified. See the
   launchers. Controlled runtime, provider terms and capacity, commercial refund and real-record retention policies, and owner learning confirmation remain open.
 
 ## Files to study
+
+- Use the [Phase 3A guide](../architecture/PHASE_3A_LEARNING_GUIDE.md) to trace `getFullCourseDetails`, `verifyPayment` and `enrollStudents` into the proposed access and recovery boundaries. Compare [alternatives](../architecture/ARCHITECTURE_ALTERNATIVES.md) before reviewing the ADRs.
 
 - Start with [`package.json`](../../package.json) and [`src/services/apis.js`](../../src/services/apis.js), then compare [`server/index.js`](../../server/index.js)
   with [`nest-server/src/main.ts`](../../nest-server/src/main.ts) and app.module.ts. Follow the core flows in

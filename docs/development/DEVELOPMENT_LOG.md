@@ -122,3 +122,12 @@ Entries appear in chronological order. Append one dated entry per project task.
 - Recorded all twelve option A approvals and five owner clarifications in the [decision register](../requirements/reconciliation/DECISION_REGISTER.md#owner-approvals). Applied revision 1 to the vision and MOD-01–11.
 - Preserved Phase 1 implementation evidence and source anchors. Reviewed cross-module alignment for `FR-TA-006`, `FR-TA-015`, `FR-MP-013`, `FR-EO-017`, `NFR-013` and `NFR-022`. Validated the 429 original requirements and linked decision records.
 - [Architecture readiness](../requirements/reconciliation/ARCHITECTURE_READINESS.md) now reflects the finalized product baseline and pending technical evidence. Runtime verification and owner learning remain open. Phase 3 awaits separate authorization.
+
+## 2026-12-20 — Phase 3A high-level system architecture proposal
+
+**Agent** — Codex
+
+- Prepared [drivers](../architecture/ARCHITECTURAL_DRIVERS.md), [alternatives](../architecture/ARCHITECTURE_ALTERNATIVES.md), [architecture and six proposed ADRs](../architecture/HIGH_LEVEL_ARCHITECTURE.md), [ownership boundaries](../architecture/SERVICE_BOUNDARIES_AND_DATA_OWNERSHIP.md) and a [learning guide](../architecture/PHASE_3A_LEARNING_GUIDE.md). Updated the [roadmap](ROADMAP.md), [status](PROJECT_STATUS.md) and [snapshot](SYSTEM_UNDERSTANDING.md).
+- Compared application paths at clean intake `main/dc43f29` with Phase 1C. Rechecked routing, course access and checkout to ground `FR-AS-007`, `FR-TA-025`, `FR-KI-019` and `NFR-008` design trade-offs.
+- Checked local links, cited IDs against the historical 429-row matrix, P2-01 through P2-12 coverage and ADR status. Rendered all four Mermaid diagrams locally. Documentation only. No application tests, provider calls or capacity measurements.
+- Owner decisions and learning confirmation remain pending. Phase 3B requires separate authorization. Runtime, credential, provider and retention gates remain open.

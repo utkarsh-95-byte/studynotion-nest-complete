@@ -1,9 +1,9 @@
 # StudyNotion AI Project Status
 
-**Authorized phase** — Phase 2, Requirements Reconciliation and Scope Finalization.
-**Engineering status** — Phase 2 requirements reconciliation engineering complete. The owner approved P2-01 through P2-12 with five clarifications on 2026-12-20. Phase 1A–1C remain accepted at the read-only source-audit level. Controlled runtime verification and Phase 0 fresh-client checks remain open.
-**Owner learning status** — Phase 0, Phases 1A–1C and Phase 2 learning pending owner confirmation.
-**Authorization** — The owner explicitly authorized Phase 2 on 2026-12-20 contingent on Phase 1 engineering acceptance. This turn verified the documented exit criteria and unchanged application baseline. Phase 2 scope follows this authorization. The historical [roadmap](ROADMAP.md) still labels system design as Phase 2. Architecture is a future Phase 3 under the current authorization's terminology and requires a separate owner decision to start.
+**Authorized phase** — Phase 3A, High-Level System Architecture, explicitly authorized on 2026-12-20.
+**Engineering status** — Phase 3A proposal prepared for owner review. [Six proposed decisions](../architecture/HIGH_LEVEL_ARCHITECTURE.md#decisions-for-review) await disposition. Phase 2 engineering is complete with P2-01 through P2-12 and five clarifications approved. Phase 1A–1C remain accepted at source-audit level.
+**Owner learning status** — Phase 0, Phases 1A–1C, Phase 2 and Phase 3A pending owner confirmation.
+**Authorization** — The owner defined exactly 3A, 3B and 3C in the [roadmap](ROADMAP.md#phase-3--architecture). Only the 3A proposal is authorized. Neither 3B nor 3C has started.
 
 ## Phase 0 checklist
 
@@ -51,9 +51,9 @@
 
 - The source documents are in `docs/`, `docs/requirements/`, and `docs/audit/`. All requested source documents are present. The resume context referenced by the originals was unavailable in this checkout. `docs/project_context.md` stays local because it contains personal background. Fresh clones can use `PRODUCT_VISION.md` and the relevant requirements. The supplied vision and specifications retain owner attribution and references to the private resume attachment. Review those references before publishing if they are sensitive.
 - The Phase 1 matrix retains original published Proposed labels for MOD-06/MOD-11. The specifications and vision now annotate effective scope approval from root `AGENTS.md` while preserving original version and approval provenance. Applicable policy, rights, integration and provisional target gates remain open. [Phase 2 change log](../requirements/reconciliation/REQUIREMENT_CHANGE_LOG.md).
-- All audit subphases used the supplied plan's evidence method. Phase 1C completed the source-to-requirement baseline. The matrix retains 429 original records and records compound acceptance checks inside the existing schema. Owner-led policy, scope and threshold reconciliation remains open.
+- Phase 1C retained 429 historical evidence records including compound checks. [Phase 2 decisions](../requirements/reconciliation/DECISION_REGISTER.md#owner-approvals) now govern product policy. Quantitative calibration and runtime evidence remain open.
 - Express syntax checks passed for all 38 tracked JavaScript files. The targeted Nest test stopped before executing because Jest is missing. The local Node 18 installation is below the declared NestJS 11 engine floor. Deployed backend selection and data/provider behavior remain unverified.
-- Phase 1B representative Nest and React test commands stopped before case execution because Jest and React Scripts were unavailable. No real or test-mode financial operations were performed. The report records gaps in price/order binding, payment verification, idempotency, support and protected integration readiness. Refund policy and its access, retention and operator consequences remain owner decisions.
+- Phase 1B representative Nest and React test commands stopped before case execution because Jest and React Scripts were unavailable. No financial operations were performed. Price/order binding, payment verification, idempotency, support and protected integration gaps remain. P2-04, P2-06 and P2-08 govern the synthetic refund pilot, operator and access rules. Commercial policy, real-record retention and provider evidence remain open.
 - Claude Code and Antigravity CLIs were unavailable on PATH. Their instruction and settings discovery still need a live check. The interactive skill response and permission behavior still need checks in all three clients. Follow the [walkthrough](ROADMAP.md#agent-discovery-and-invocation). Keep executable hooks deferred until the basic workflow is verified.
 - A targeted check found a hard-coded Razorpay test-mode secret in tracked `nest-server/src/common/config/razorpay.ts`. Its validity is unverified. Owner follow-up is needed to confirm and rotate any active key, then authorize source cleanup. Keep the value out of notes and logs. [Razorpay key management](https://axisbank-docs.razorpay.com/payments/dashboard/account-settings/api-keys)
 
@@ -64,6 +64,15 @@
 - [x] Create the [reconciliation](../requirements/reconciliation/REQUIREMENTS_RECONCILIATION.md), [decision register](../requirements/reconciliation/DECISION_REGISTER.md), [change log](../requirements/reconciliation/REQUIREMENT_CHANGE_LOG.md) and [architecture-readiness record](../requirements/reconciliation/ARCHITECTURE_READINESS.md).
 - [x] Record all twelve approvals and five clarifications, apply revision 1 to MOD-01–11 and the vision, and verify decision coverage, links, original matrix anchors and cross-module consistency.
 - [ ] Record owner learning confirmation when supplied.
-- [ ] Record separate Phase 3 authorization if granted.
+- [x] Record explicit authorization for Phase 3A only.
 
-**Next gate** — The approved requirements baseline is ready for architecture planning after separate Phase 3 authorization. Provider capability, runtime verification, technical choices and release evidence remain open.
+## Phase 3A checklist
+
+- [x] Recheck the audited application paths at `dc43f29`, review revision 1 across MOD-01–11, and map [drivers](../architecture/ARCHITECTURAL_DRIVERS.md) to audit findings and verification needs.
+- [x] Compare [four alternatives](../architecture/ARCHITECTURE_ALTERNATIVES.md) and propose [service boundaries and data ownership](../architecture/SERVICE_BOUNDARIES_AND_DATA_OWNERSHIP.md), communication, security and scheduled resource profiles.
+- [x] Prepare four Mermaid views, six proposed ADRs and the [learning guide](../architecture/PHASE_3A_LEARNING_GUIDE.md).
+- [ ] Record owner decisions on ADR-001 through ADR-006.
+- [ ] Record owner learning confirmation when supplied.
+- [ ] Record separate Phase 3B authorization if granted.
+
+**Next gate** — Await owner review. Phase 0 fresh-client checks, controlled runtime evidence, credential remediation, provider qualification and resource measurements remain open. See the [development log](DEVELOPMENT_LOG.md) for verification scope.

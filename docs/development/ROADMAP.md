@@ -1,6 +1,6 @@
 # StudyNotion AI Development Roadmap
 
-The owner controls requirements and phase scope and has defined the three Phase 1 subphases below. Later phases are proposed. Agents may propose tasks and designs within the active phase. Use [PROJECT_STATUS.md](PROJECT_STATUS.md) to record engineering verification, owner-confirmed learning, and explicit authorization before starting each phase or subphase.
+The owner controls requirements and phase scope. Use [PROJECT_STATUS.md](PROJECT_STATUS.md) to record engineering verification, owner-confirmed learning and explicit authorization before starting each phase or subphase. The owner defined the three Phase 3 subphases on 2026-12-20 and authorized 3A only. The previous Phase 2 system design heading is superseded by the reconciliation and architecture sequence below. Later implementation work remains proposed.
 
 ## Phase 0 — Shared Coding Agent Development Environment
 
@@ -56,14 +56,31 @@ Use the [audit plan](../audit/CODEBASE_AUDIT_PLAN.md) for evidence criteria. App
 - **Implementation walkthrough.** Follow a requirement through its source and test evidence to a gap or reuse decision.
 - **Learning checkpoint.** The owner can explain a traceability decision and the verification needed to raise confidence.
 
-## Phase 2 — System Design
+## Phase 2 — Requirements Reconciliation and Scope Finalization
 
-- **Objective and scope.** Propose design options and incremental implementation boundaries grounded in the audit. Surface unresolved business gates and resource constraints.
-- **Dependencies and deliverables.** Accepted audit and owner authorization. Produce design proposals, trade-off records, a verification strategy, and proposed implementation phases mapped to requirements.
-- **Acceptance.** Tie decisions to requirements and audit evidence. Record unresolved decisions, security boundaries, and compatibility implications. Obtain owner review before implementation.
-- **Prerequisite concepts.** Service boundaries, authority over business operations, threat modeling, and architectural trade-offs.
-- **Implementation walkthrough.** Follow a representative use case across the proposed boundaries and explain where authorization, validation, and failure handling occur.
-- **Learning checkpoint.** The owner can explain one design choice and the evidence and trade-offs behind it.
+- **Objective and dependencies.** Reconcile the accepted Phase 1 source audit with product scope and owner decisions.
+- **Deliverables and acceptance.** [Revision 1](../requirements/reconciliation/REQUIREMENT_CHANGE_LOG.md) preserves the original IDs and audit evidence and records twelve approved decisions and five clarifications. [Architecture readiness](../requirements/reconciliation/ARCHITECTURE_READINESS.md) distinguishes product approval from remaining verification.
+- **Learning checkpoint.** Trace a requirement to its audit gap, approved disposition and acceptance evidence.
+
+## Phase 3 — Architecture
+
+Each subphase requires separate owner authorization. Record design review, engineering evidence and learning independently.
+
+### 3A — High-Level System Architecture
+
+- **Objective and dependencies.** Use Phase 2 revision 1 and Phase 1 evidence to compare topology, reuse, communication, trust, data ownership and zero-cost feasibility.
+- **Deliverables and acceptance.** Provide a [high-level proposal](../architecture/HIGH_LEVEL_ARCHITECTURE.md), drivers, alternatives, service and data boundaries, four diagrams, proposed ADRs and a [learning guide](../architecture/PHASE_3A_LEARNING_GUIDE.md). Check traceability and distinguish source evidence, design and future verification. Submit major decisions for owner review.
+- **Learning checkpoint.** Trace a purchase and a revoked citation across boundaries. Explain one failure, its accountable owner and a trade-off.
+
+### 3B — AI Architecture and Technology Selection
+
+- **Dependency and scope.** Await owner decisions on 3A and explicit 3B authorization. Compare AI architecture, frameworks and technology allocation including storage against requirements, rights, evidence and resource constraints.
+- **Review and learning focus.** Explain the evidence, limitations and alternatives for each proposed selection. Keep owner approval separate.
+
+### 3C — Architecture Consolidation and Review
+
+- **Dependency and scope.** Await 3B review and explicit 3C authorization. Consolidate the architecture and decisions, check requirement coverage, compatibility, verification needs and open risks, and present for owner review.
+- **Review and learning focus.** Walk through the consolidated design and its failure boundaries. Detailed technical design and implementation need separate authorization.
 
 ## Later phases — Incremental Implementation and Release Readiness
 
