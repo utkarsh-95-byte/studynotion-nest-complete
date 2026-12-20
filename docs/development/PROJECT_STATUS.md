@@ -1,9 +1,9 @@
 # StudyNotion AI Project Status
 
-**Authorized phase** — Phase 4A — Foundation and Integration Contracts. Stopped for owner review on 2026-12-20.
-**Engineering status** — The nine [4A design documents](../design/foundation/FOUNDATION_TECHNICAL_DESIGN.md) are prepared for review. Phase 3C has owner architecture approval following [committed baseline verification](#phase-4a-entry-check). [Phase 3B engineering](../architecture/ai/AI_ARCHITECTURE.md) complete at architecture level on 2026-12-20. Owner accepted [ADR-007 through ADR-016](../architecture/ai/TECHNOLOGY_DECISION_MATRIX.md) with amendments to retrieval, GraphRAG and providers. Phase 3A engineering complete. The owner accepted [ADR-001 through ADR-006](../architecture/HIGH_LEVEL_ARCHITECTURE.md#decisions-for-review) with conditions on ADR-002, ADR-003 and ADR-006. Phase 2 engineering is complete with P2-01 through P2-12 and five clarifications approved. Phase 1A–1C remain accepted at source-audit level.
-**Owner learning status** — Phase 0, Phases 1A–1C, Phase 2, Phase 3A, Phase 3B, Phase 3C and Phase 4A pending owner confirmation.
-**Authorization** — Only [4A](ROADMAP.md#phase-4--technical-design) technical design is authorized. Phase 4B, later subphases, implementation, provider runs and deployment remain unauthorized.
+**Authorized phase** — Phase 4B — Knowledge, Retrieval and Learning Technical Design. Stopped for owner review on 2026-12-20.
+**Engineering status** — The ten [4B documents](../design/knowledge/KNOWLEDGE_AND_LEARNING_TECHNICAL_DESIGN.md) are ready for review. The owner approved [4A](../design/foundation/FOUNDATION_TECHNICAL_DESIGN.md) as the design baseline subject to the [committed document check](#phase-4b-entry-check). Phase 3C has owner architecture approval following [committed baseline verification](#phase-4a-entry-check). [Phase 3B engineering](../architecture/ai/AI_ARCHITECTURE.md) complete at architecture level on 2026-12-20. Owner accepted [ADR-007 through ADR-016](../architecture/ai/TECHNOLOGY_DECISION_MATRIX.md) with amendments to retrieval, GraphRAG and providers. Phase 3A engineering complete. The owner accepted [ADR-001 through ADR-006](../architecture/HIGH_LEVEL_ARCHITECTURE.md#decisions-for-review) with conditions on ADR-002, ADR-003 and ADR-006. Phase 2 engineering is complete with P2-01 through P2-12 and five clarifications approved. Phase 1A–1C remain accepted at source-audit level.
+**Owner learning status** — Phase 0, Phases 1A–1C, Phase 2, Phase 3A, Phase 3B, Phase 3C, Phase 4A and Phase 4B pending owner confirmation.
+**Authorization** — Only [4B](ROADMAP.md#phase-4--technical-design) technical design is authorized. Phase 4C, Phase 4D, implementation, provider runs and deployment require separate authorization.
 
 ## Phase 0 checklist
 
@@ -111,7 +111,22 @@
 - [x] Specify the [private FastAPI release](../design/foundation/FASTAPI_COMPONENT_DESIGN.md), [REST contracts](../design/foundation/SERVICE_INTEGRATION_CONTRACTS.md) and [provider interfaces](../design/foundation/LLM_PROVIDER_INTERFACE_DESIGN.md).
 - [x] Specify [SQLite and durable jobs](../design/foundation/AI_PERSISTENCE_AND_JOB_DESIGN.md), [stream delivery](../design/foundation/STREAMING_PROTOCOL_DESIGN.md), [resource accounting](../design/foundation/FOUNDATION_TECHNICAL_DESIGN.md#resource-accounting), [security and acceptance cases](../design/foundation/FOUNDATION_SECURITY_AND_TEST_SPECIFICATION.md) and [learning checkpoints](../design/foundation/PHASE_4A_LEARNING_GUIDE.md).
 - [x] Check the document set, local references, cited IDs, JSON, diagrams and proposed SQLite examples. No implementation or runtime acceptance implied.
-- [ ] Record owner review of the proposed 4A design.
+- [x] Record owner approval of 4A as the foundation for subsequent technical design on 2026-12-20. Preserve all verification obligations, keep local mutual TLS operations proportionate and introduce persistence incrementally with each later implementation slice. The original 4A handoff retains its historical review labels.
 - [ ] Record separate owner learning confirmation when supplied.
 
-**Next gate** — Stop for owner review. Phase 4B requires separate authorization. Phase 0 fresh-client checks, supported test environment, migration parity, credential remediation, protected delivery, rights, retention, commercial policy, provider qualification, resource measurements and integrated evidence remain open. No provider is enabled.
+## Phase 4B entry check
+
+- [x] Verify clean intake `main` at `63daa435e22be25f632e0e06f020b043173b4dc9`. The commit contains all nine [4A documents](../design/foundation/FOUNDATION_TECHNICAL_DESIGN.md). Application trees and root package manifests match `07bb518`. Rechecked revision 1 across 11 modules, all 429 unique parent IDs against their specifications and 16 accepted ADRs.
+- [x] Resolve 111 foundation local link paths, parse five JSON and three Python examples, load the 15 proposed tables in memory and check SQLite integrity. This satisfies the documentation condition only. [4A acceptance cases](../design/foundation/FOUNDATION_SECURITY_AND_TEST_SPECIFICATION.md) remain required.
+- [x] Record separate explicit authorization for Phase 4B only.
+
+## Phase 4B checklist
+
+- [x] Specify [source registration, extraction and activation](../design/knowledge/INGESTION_PIPELINE_DESIGN.md) and [compatible vector generations](../design/knowledge/EMBEDDING_AND_VECTOR_STORAGE_DESIGN.md) on 4A jobs, admission and exclusions.
+- [x] Specify [hybrid ranking](../design/knowledge/HYBRID_RAG_TECHNICAL_DESIGN.md), [Neo4j schema and Cypher](../design/knowledge/NEO4J_GRAPH_SCHEMA_AND_CYPHER.md) and [graph evidence and paths](../design/knowledge/GRAPHRAG_RETRIEVAL_DESIGN.md).
+- [x] Specify [Mem0 consent and lineage](../design/knowledge/MEMORY_AND_PERSONALIZATION_DESIGN.md), [tutor grading](../design/knowledge/ADAPTIVE_TUTOR_TECHNICAL_DESIGN.md), [verification](../design/knowledge/KNOWLEDGE_AND_LEARNING_TEST_SPECIFICATION.md) and [owner exercises](../design/knowledge/PHASE_4B_LEARNING_GUIDE.md).
+- [x] Check all ten files, local paths and anchors, cited IDs, JSON, Python syntax, SQLite examples and ranking arithmetic. See [evidence limits](SYSTEM_UNDERSTANDING.md#design-example-checks).
+- [ ] Obtain owner review of the 4B technical design and separate learning confirmation.
+- [ ] Prove isolation, protected delivery, reviewed corpus quality, real multi-hop Neo4j contribution, memory deletion, grading, combined retrieval p95 and integrated fit under later authorization.
+
+**Next gate** — Stop for 4B owner review. Phase 4C requires separate authorization. Phase 0 fresh-client checks, supported test environment, migration parity, credential remediation, protected delivery, rights, retention, commercial policy, provider qualification, resource measurements and integrated evidence remain open. No provider is enabled.

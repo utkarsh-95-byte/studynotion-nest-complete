@@ -1,6 +1,6 @@
 # StudyNotion AI System Understanding
 
-Current snapshot for Phase 4A design review on 2026-12-20.
+Current snapshot for Phase 4B design review on 2026-12-20.
 
 ## Verified
 
@@ -98,11 +98,13 @@ The [4A entry check](PROJECT_STATUS.md#phase-4a-entry-check) confirmed all eight
 
 The [proposed SQLite schema](../design/foundation/AI_PERSISTENCE_AND_JOB_DESIGN.md) loaded in an isolated in-memory SQLite 3.50.4 database. Selected constraint failures, sequential job claims and integrity checks were exercised. No FastAPI service, application migration, concurrent worker or live provider was tested.
 
+The [4B entry check](PROJECT_STATUS.md#phase-4b-entry-check) verified the committed 4A baseline at `63daa43`. A local in-memory SQLite 3.50.4 example reproduced the [five-row FTS5 ranking](../design/knowledge/HYBRID_RAG_TECHNICAL_DESIGN.md). Arithmetic checks reproduced the illustrative RRF and reranking order. A separate [adjacency fixture](../design/knowledge/NEO4J_GRAPH_SCHEMA_AND_CYPHER.md#adjacency-parity) retained one independent path after withdrawal of one of two supports, then none after both. These are isolated example checks. No application behavior changed.
+
 ## Planned
 
 ### Foundation and integration contracts
 
-The [4A migration proposal](../design/foundation/EXISTING_APPLICATION_MIGRATION_DESIGN.md) keeps one writer per coupled capability and checks current grants on media requests. Nest would own public commands, decisions and reconciliation. [Scoped REST](../design/foundation/SERVICE_INTEGRATION_CONTRACTS.md) would connect a private [FastAPI application](../design/foundation/FASTAPI_COMPONENT_DESIGN.md) using mutual TLS and short-lived Nest grants. [React streaming](../design/foundation/STREAMING_PROTOCOL_DESIGN.md) would use fetch with SSE frames, explicit controls and authorized snapshot recovery.
+The owner-approved [4A migration design](../design/foundation/EXISTING_APPLICATION_MIGRATION_DESIGN.md) keeps one writer per coupled capability and checks current grants on media requests. Nest would own public commands, decisions and reconciliation. [Scoped REST](../design/foundation/SERVICE_INTEGRATION_CONTRACTS.md) would connect a private [FastAPI application](../design/foundation/FASTAPI_COMPONENT_DESIGN.md) using mutual TLS and short-lived Nest grants. [React streaming](../design/foundation/STREAMING_PROTOCOL_DESIGN.md) would use fetch with SSE frames, explicit controls and authorized snapshot recovery.
 
 ### Durable AI work and provider admission
 
@@ -143,13 +145,21 @@ Phase 3B approves [staged processing](../architecture/ai/KNOWLEDGE_INGESTION_ARC
 
 FastAPI will fuse scoped BM25 and single-owner Qdrant results with RRF. Compare local BGE against qualified Gemini Embeddings in separate generations. Enable cross-encoding selectively after benchmarking. Demonstrate grounded multi-hop retrieval through Neo4j/Cypher on demand. SQLite adjacency serves the lean profile from the same reviewed MOD-02 revision.
 
+### Source activation and checked retrieval
+
+The proposed [knowledge pipeline](../design/knowledge/INGESTION_PIPELINE_DESIGN.md) uses Nest source revisions and reviewed rights, 4A assignment-bound stages and a single active manifest. It binds eligible lexical scopes, [encoder and vector generations](../design/knowledge/EMBEDDING_AND_VECTOR_STORAGE_DESIGN.md) and graph revision. [RRF and reranking](../design/knowledge/HYBRID_RAG_TECHNICAL_DESIGN.md) preserve strict constraints. [GraphRAG](../design/knowledge/GRAPHRAG_RETRIEVAL_DESIGN.md) must add checkable support before advising a prerequisite. A lost actor grant and a withdrawn shared source invalidate different dependencies.
+
+### Personalization and learning evidence
+
+Proposed [MOD-06 controls](../design/knowledge/MEMORY_AND_PERSONALIZATION_DESIGN.md) apply current Nest consent to scoped local Mem0 facts and prevent forgotten facts returning through history or restore. [Tutor attempts](../design/knowledge/ADAPTIVE_TUTOR_TECHNICAL_DESIGN.md) keep original questions, rubrics, assistance and corrections in Nest. A hint changes evidentiary weight. Only the learner can accept a material saved path change. These records remain available under current rights with personalization off.
+
 ### Provider use and quality checks
 
 Local deployment permits qualified hosted generation. Prefer Gemini API for adult-only synthetic demos, then Groq GPT-OSS as comparator. The [provider evaluation](../architecture/ai/LLM_PROVIDER_EVALUATION.md) keeps live routes disabled pending qualification. [Security checks](../architecture/ai/AI_SECURITY_ARCHITECTURE.md) apply independently of optional detectors. [Evaluation](../architecture/ai/EVALUATION_AND_OBSERVABILITY.md) separates deterministic assertions, actual RAGAS scores and redacted Langfuse traces from Nest business audit.
 
 ## Unverified
 
-- ADR-007 through ADR-016 are accepted at design level. No model calls, account entitlement checks, workload measurements or real AI integrations were exercised. Gemini client eligibility and Langfuse deletion controls need explicit verification. Phase 4A design review, owner learning confirmation and all application runtime evidence remain pending independently.
+- ADR-007 through ADR-016 are accepted at design level. No model calls, account entitlement checks, workload measurements or real AI integrations were exercised. Gemini client eligibility and Langfuse deletion controls need explicit verification. Phase 4A has owner design approval. Phase 4B review, owner learning and runtime verification remain open independently. The [4B cases](../design/knowledge/KNOWLEDGE_AND_LEARNING_TEST_SPECIFICATION.md) still need real parser, ASR, encoder, Qdrant, Neo4j/Cypher, Mem0, grading and paired latency evidence.
 - Scheduled workload profiles supplement representative integrated acceptance tests. Those tests remain required. Routing parity, service identity, AI outage isolation, immediate revocation, deletion-safe restore, local capacity and independent evaluation results need evidence.
 
 - Deployed backend selection, runtime startup, database/index state, live
@@ -167,6 +177,8 @@ Local deployment permits qualified hosted generation. Prefer Gemini API for adul
   launchers. Controlled runtime, provider terms and capacity, commercial refund and real-record retention policies, and owner learning confirmation remain open.
 
 ## Files to study
+
+- Follow the [4B lab](../design/knowledge/PHASE_4B_LEARNING_GUIDE.md) from the existing player to the proposed timer explanation, prerequisite path and disputed grade. Compare [design contracts](../design/knowledge/KNOWLEDGE_AND_LEARNING_TECHNICAL_DESIGN.md) with [independent acceptance criteria](../design/knowledge/KNOWLEDGE_AND_LEARNING_TEST_SPECIFICATION.md).
 
 - Begin with the [4A learning guide](../design/foundation/PHASE_4A_LEARNING_GUIDE.md). Compare the proposed contracts with the [failure and acceptance matrix](../design/foundation/FOUNDATION_SECURITY_AND_TEST_SPECIFICATION.md#acceptance-matrix) before evaluating implementation claims.
 

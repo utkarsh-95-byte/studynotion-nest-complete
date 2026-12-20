@@ -184,3 +184,12 @@ Entries appear in chronological order. Append one dated entry per project task.
 - Prepared nine [foundation specifications and learning materials](../design/foundation/FOUNDATION_TECHNICAL_DESIGN.md) covering migration, private AI contracts, provider admission, SQLite, streaming and [acceptance cases](../design/foundation/FOUNDATION_SECURITY_AND_TEST_SPECIFICATION.md) under `FR-UA-007`, `FR-AS-016`, `FR-KI-015`, `NFR-006`, `NFR-008`, `NFR-010` and `NFR-011`. Updated the [snapshot](SYSTEM_UNDERSTANDING.md).
 - Checked local references, cited IDs, JSON and two new diagrams. In-memory SQLite 3.50.4 loaded 15 proposed tables, rejected 11 invalid writes as expected and passed sequential claim and integrity checks. No application tests, installs, provider calls or deployment.
 - Stopped for owner review. Learning, runtime checks, credential remediation, provider qualification and measured fit remain open. Phase 4B has not started.
+
+## 2026-12-20 — Phase 4B knowledge, retrieval and learning technical design
+
+**Agent** — Codex
+
+- Verified the nine committed foundation documents at `63daa43`, revision 1, 429 historical IDs, 16 accepted ADRs and unchanged audited application paths. Recorded [4A approval and 4B authorization](PROJECT_STATUS.md#phase-4b-entry-check) with proportionate local mutual TLS, incremental persistence and all verification gates retained.
+- Prepared ten [design and learning documents](../design/knowledge/KNOWLEDGE_AND_LEARNING_TECHNICAL_DESIGN.md) and updated the [snapshot](SYSTEM_UNDERSTANDING.md). Covered reviewed ingestion, hybrid ranking, graph evidence, opt-in memory and Nest-owned assessment under `FR-KI-015`, `FR-CD-002`, `FR-CD-010`, `FR-MP-002`, `FR-AT-006` and `NFR-011`–`NFR-015`.
+- Checked local links, cited IDs, JSON, Python syntax and isolated SQLite examples. Reproduced BM25 and ranking arithmetic and checked independent graph support removal in SQLite. No application tests, installations, provider calls or deployment.
+- Stopped for 4B owner review. [Runtime and quality checks](../design/knowledge/KNOWLEDGE_AND_LEARNING_TEST_SPECIFICATION.md), including real Neo4j, Mem0, Qdrant and resource measurements, remain open. Learning is unconfirmed. Phase 4C has not started.
