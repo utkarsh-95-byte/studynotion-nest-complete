@@ -1400,3 +1400,11 @@ Examples, conceptual workflows, qualitative labels and candidate technologies in
 | Version | Date | Description | Status |
 |---|---|---|---|
 | 1.0 | 2026-12-15 | Initial functional requirements consolidated from the approved MOD-03 discussion. | Approved |
+
+## Phase 2 approved amendments — revision 1 · 2026-12-20
+
+The owner approved P2-07, P2-08, P2-09, P2-10 in the [Phase 2 decision register](reconciliation/DECISION_REGISTER.md). These normative amendments take precedence where earlier text describes the same issue as pending or gives different terms. Original requirement IDs, source positions and version history are retained.
+
+- `FR-AT-002`, `FR-AT-019`. Use authorized, reviewed course evidence under MOD-11. On effective entitlement revocation, deny new restricted retrieval and suppress protected history payloads, including restricted questions, excerpts and solutions. Preserve minimal authorized progress and formative score/status under the applicable retention policy. Independent access grounds remain valid.
+- `FR-AT-004`–`FR-AT-011`, `FR-AT-015`, `BR-AT-006`, `BR-AT-013`. Grade MCQs deterministically and use accepted variants or reviewed rubrics for short/descriptive answers and partial credit. Review or retry uncertain grading without mastery updates. Keep attempts tied to original versions, record corrections and reassessments as distinct evidence, distinguish assisted attempts, and display recency without automatic mastery decay. Material saved roadmap revisions require student acceptance under MOD-02.
+- `FR-AT-009`, `BR-AT-004`. Authorized progress and assessment operate when personalization is off. Completion remains activity evidence.

@@ -3,7 +3,7 @@
 ## 1. Document metadata
 - Module ID: MOD-11
 - Version: 0.1 | Date: 2026-12-17
-- Requirement Status: **Proposed — pending project owner review**
+- Requirement Status: **Effective owner approval** under [AGENTS.md §4](../../AGENTS.md#4-specification-driven-development). Original v0.1 label was “Proposed — pending project owner review.” See [Phase 2 decision P2-R01](reconciliation/DECISION_REGISTER.md#resolved-from-existing-evidence) for rights and activation gates.
 - Implementation Status: Not Verified
 - Document Type: Functional and supplementary non-functional requirements
 - Priority: P0, with P1/P2 enhancements
@@ -281,3 +281,12 @@ Cross-module critical gates before implementation: confirm MOD-06 and MOD-11 rev
 | Version | Date | Description | Status |
 |---|---|---|---|
 | 0.1 | 2026-12-17 | Initial complete course content and knowledge ingestion requirements; public provider research; cross-module decision register and next SDD prompt. | Proposed — pending review |
+| 0.1 approval annotation | 2026-12-20 | Recorded effective module approval from AGENTS.md §4. Original v0.1 text and priorities retained. | Approved scope with outstanding rights, policy and feasibility gates |
+
+## Phase 2 approved amendments — revision 1 · 2026-12-20
+
+The owner approved P2-07, P2-08, P2-12 in the [Phase 2 decision register](reconciliation/DECISION_REGISTER.md). These normative amendments take precedence where earlier text describes the same issue as pending or gives different terms. Original requirement IDs, source positions and version history are retained.
+
+- `FR-KI-001`–`FR-KI-006`, `FR-KI-010`–`FR-KI-013`, `FR-KI-017`, `BR-KI-002`–`BR-KI-006`. Start with synthetic or explicitly licensed owner-authorized fixtures, one short clip and one document. Require per-source permission for processing and delivery, instructor control of submitted resources and designated review of activation, any public preview and consequential prerequisite evidence. Exclude unknown rights and separate public metadata from private content and reviewed previews.
+- `FR-KI-002`, `FR-KI-019`, `BR-KI-008`. On effective revocation deny new restricted reads, playback requests, citation resolution and protected historical rendering, including new requests using previously issued links. Preserve independent access grounds. Track physical cleanup and provider limits separately.
+- `FR-KI-021`, `BR-KI-009`, `NFR-KI-003`–`NFR-KI-007`. Apply the local-first zero-cost envelope and MOD-08 private processing gate. Future suitable free-tier hosting is eligible after qualification and separate authorization.

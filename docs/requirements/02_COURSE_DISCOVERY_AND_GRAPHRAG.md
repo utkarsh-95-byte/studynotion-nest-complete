@@ -1279,3 +1279,11 @@ These decisions must not be treated as finalized by the examples, illustrative g
 | Version | Date | Description | Status |
 |---|---|---|---|
 | 1.0 | 2026-12-15 | Initial functional requirements consolidated from the approved MOD-02 discussion. | Approved |
+
+## Phase 2 approved amendments — revision 1 · 2026-12-20
+
+The owner approved P2-02, P2-07, P2-09, P2-10 in the [Phase 2 decision register](reconciliation/DECISION_REGISTER.md). These normative amendments take precedence where earlier text describes the same issue as pending or gives different terms. Original requirement IDs, source positions and version history are retained.
+
+- `FR-CD-003`, `BR-CD-015`. Use verified backend-published prices for discovery. Checkout terms and paid allocations follow MOD-05.
+- `FR-CD-007`, `FR-CD-008`, `FR-CD-010`, `BR-CD-014`. Use reviewed provenance for mandatory ordering within optional roadmaps. Restricted sources and public previews follow MOD-11 rights and activation rules. Prerequisite advice does not change purchase eligibility.
+- `FR-CD-005`, `FR-CD-009`, `FR-CD-011`, `FR-CD-012`. Use scoped learner evidence independently of persistent personalization. Keep self-reports, activity and assessment evidence distinct. Unknown proficiency stays unknown. Require learner acceptance for material saved revisions.

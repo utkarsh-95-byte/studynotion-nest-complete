@@ -5,7 +5,7 @@
 - Module ID: MOD-06
 - Module Name: Memory and Personalization
 - Version: 0.1
-- Requirement Status: Proposed — pending project owner approval
+- Requirement Status: Effective owner approval under [AGENTS.md §4](../../AGENTS.md#4-specification-driven-development). Original v0.1 label was “Proposed — pending project owner approval.” See [Phase 2 decision P2-R01](reconciliation/DECISION_REGISTER.md#resolved-from-existing-evidence) for policy and activation gates.
 - Implementation Status: Not Verified
 - Priority: P0
 - Document Type: Functional Requirement Specification (review draft)
@@ -345,3 +345,11 @@ Mem0 version and exact capabilities; integration and storage/provider allocation
 | Version | Date | Description | Status |
 |---|---|---|---|
 | 0.1 | 2026-12-16 | Functional proposal prepared under conditional permission; no audit or architecture finalization. | Pending approval |
+| 0.1 approval annotation | 2026-12-20 | Recorded effective module approval from AGENTS.md §4. Original v0.1 text and priorities retained. | Approved scope with outstanding policy and feasibility gates |
+
+## Phase 2 approved amendments — revision 1 · 2026-12-20
+
+The owner approved P2-09, P2-10, P2-12 in the [Phase 2 decision register](reconciliation/DECISION_REGISTER.md). These normative amendments take precedence where earlier text describes the same issue as pending or gives different terms. Original requirement IDs, source positions and version history are retained.
+
+- `FR-MP-001`–`FR-MP-008`, `FR-MP-013`, `BR-MP-001`. Default persistent personalization off and keep guests session-only. Disabled personalization blocks its persistent reads and writes. Ordinary session context and authorized progress/assessment continue independently. Keep conversational context, personalization memory and authoritative learning records distinct.
+- `FR-MP-003`, `FR-MP-011`–`FR-MP-014`, `BR-MP-010`. Admit only opted-in durable self-owned goals/preferences and labeled self-reports with clear intent. Expire task-temporary constraints and ask about consequential ambiguity. Exclude secrets, unnecessary sensitive facts and raw restricted source content. Keep confirmed preferences until deletion, supersession or scoped expiry. Disable without erasure. Forget immediately across reads, derived uses and replay. Source deletion removes solely derived items except independently and explicitly saved/confirmed items. Apply separate domain retention rules and treat cleanup targets as provisional.

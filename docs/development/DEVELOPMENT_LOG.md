@@ -105,3 +105,20 @@ Entries appear in chronological order. Append one dated entry per project task.
 - Converted the development log and [system snapshot](SYSTEM_UNDERSTANDING.md) to Markdown and documented future entry formats in [AGENTS.md](../../AGENTS.md#7-mandatory-learning-documentation).
 - Updated the active audit link and [project status](PROJECT_STATUS.md). The Phase 1A audit retains the original filenames in its historical Git status excerpt.
 - Verified that all four previous log entry bodies were preserved and checked relative link targets. Documentation only. Application tests were outside the scope of this change.
+
+## 2026-12-20 — Phase 2 requirements reconciliation
+
+**Agent** — Codex
+
+- Verified the Phase 1 source-audit gate on clean intake `main/b20f71b0057c412d9839fac162e9604b9f5363fe`. The Phase 1 application baseline, 429-row matrix, runtime follow-up and owner learning status carry forward.
+- Reviewed MOD-01–11 and recorded current MOD-06/11 approval provenance under AGENTS.md §4. Added the [reconciliation](../requirements/reconciliation/REQUIREMENTS_RECONCILIATION.md), [decisions](../requirements/reconciliation/DECISION_REGISTER.md), [change history](../requirements/reconciliation/REQUIREMENT_CHANGE_LOG.md) and [architecture readiness](../requirements/reconciliation/ARCHITECTURE_READINESS.md).
+- Kept proposed changes to `FR-TA-006`, `FR-TA-017`, `FR-MP-012`, `FR-KI-019`, `FR-EO-017` and related acceptance obligations pending owner approval. Documentation only. Rechecked Git baseline, matrix coverage, documentation links and evidence limitations. Local Jest and React Scripts remain unavailable on the inspected Node 18 setup.
+- [Phase 2 awaits twelve owner decisions](PROJECT_STATUS.md#phase-2-checklist). Learning focus includes tracing an approved rule through a policy gap to an acceptance fixture and evaluating how the decision constrains later architecture.
+
+## 2026-12-20 — Finalize Phase 2 requirements reconciliation
+
+**Agent** — Codex
+
+- Recorded all twelve option A approvals and five owner clarifications in the [decision register](../requirements/reconciliation/DECISION_REGISTER.md#owner-approvals). Applied revision 1 to the vision and MOD-01–11.
+- Preserved Phase 1 implementation evidence and source anchors. Reviewed cross-module alignment for `FR-TA-006`, `FR-TA-015`, `FR-MP-013`, `FR-EO-017`, `NFR-013` and `NFR-022`. Validated the 429 original requirements and linked decision records.
+- [Architecture readiness](../requirements/reconciliation/ARCHITECTURE_READINESS.md) now reflects the finalized product baseline and pending technical evidence. Runtime verification and owner learning remain open. Phase 3 awaits separate authorization.

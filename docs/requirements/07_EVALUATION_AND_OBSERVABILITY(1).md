@@ -421,3 +421,10 @@ Langfuse deployment mode/version and retention; RAGAS version/metric compatibili
 ## 16. Change history
 
 - 1.0 — 2026-12-16: Owner approved MOD-07 functionality. Consolidated FR-EO-001–027, BR-EO-001–018, benchmarks, acceptance targets, workflows and priorities; reconciled memory evaluation with supplied MOD-06 reference. Implementation remains unverified.
+
+## Phase 2 approved amendments — revision 1 · 2026-12-20
+
+The owner approved P2-11, P2-12 in the [Phase 2 decision register](reconciliation/DECISION_REGISTER.md). These normative amendments take precedence where earlier text describes the same issue as pending or gives different terms. Original requirement IDs, source positions and version history are retained.
+
+- `FR-EO-004`–`FR-EO-018`, `BR-EO-002`, `BR-EO-008`. Use one versioned inventory, the 150-case planning allocation and independently reported MOD-10 suites and domains. Use unique IDs inside each suite, disclose overlaps and deduplicate only the overall inventory count. Preserve independent metrics, denominators, thresholds, critical gates, held-out and unanswerable-case counts. Report eligible/attempted/skipped/unavailable counts and critical failures. Do not combine unrelated metrics into an aggregate score.
+- `FR-EO-005`, `FR-EO-008`, `FR-EO-012`. Report Recall@5 and Recall@10 separately, scoped relevant-memory precision and fixed-denominator Precision@5 separately, and descriptive grading MAE and rubric agreement separately. The scoped memory measure counts relevant permitted memories over returned memories on applicable queries, with empty results and coverage reported separately. Freeze definitions and labeled fixture memberships before scoring. Baseline quantitative targets remain provisional.

@@ -771,3 +771,11 @@ Technical decisions deferred: existing API and data availability; order/payment/
 | Version | Date | Description | Status |
 |---|---|---|---|
 | 1.0 | 2026-12-16 | Consolidated approved MOD-04 functional discussion; specific business rules remain implementation gates. | Approved functional scope |
+
+## Phase 2 approved amendments — revision 1 · 2026-12-20
+
+The owner approved P2-03, P2-04, P2-05, P2-06, P2-08 in the [Phase 2 decision register](reconciliation/DECISION_REGISTER.md). These normative amendments take precedence where earlier text describes the same issue as pending or gives different terms. Original requirement IDs, source positions and version history are retained.
+
+- `FR-CS-002`, `FR-CS-009`–`FR-CS-011`. Explain applicable owner-reviewed versioned policy, and distinguish preliminary guidance from final MOD-05 validation. The seven-day test refund rule applies exclusively to synthetic test-mode demonstration orders. Escalate uncertain financial outcomes, mismatches and exceptions. Assisted repair is confined to MOD-05's exact verified missing entitlement and requires affected-student confirmation.
+- `FR-CS-008`, `FR-CS-011`. The assistant may propose an own-profile display-name edit once the field contract is verified, with explicit confirmation and current NestJS authorization. Email, credentials, reset, deletion, security settings and access changes go through conventional verified flows or escalation.
+- `FR-CS-012`–`FR-CS-015`, `BR-CS-011`, `BR-CS-012`. Use consented native cases with a designated demo operator. Students inspect owned cases, add evidence and request closure or reopening. The assigned operator investigates, requests information, escalates, records evidence-backed resolution and can close or reopen. Critical covers suspected compromise or serious financial discrepancy, high covers verified purchase inaccessible, medium covers persistent playback failure, and low covers general questions. Escalate explicit requests, financial or access uncertainty and exhausted or blocked diagnosis. Report queued status without an SLA.

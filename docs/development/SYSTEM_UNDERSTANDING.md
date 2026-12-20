@@ -1,6 +1,6 @@
 # StudyNotion AI System Understanding
 
-The Markdown migration on 2026-12-20 did not change the application understanding.
+Current snapshot after Phase 2 engineering finalization on 2026-12-20.
 
 ## Verified
 
@@ -77,6 +77,15 @@ understanding is unchanged. The source-level gap analysis now maps all 429
 requirement records, including separate conventional components, missing AI
 paths, unresolved policies and quantitative criteria.
 
+### Requirements baseline
+
+Phase 2 checked the Phase 1 engineering gate, the clean intake revision and
+all eleven module specifications against the existing 429-row audit baseline.
+Application paths match the audited baseline. MOD-06 and MOD-11 have effective
+scope approval under AGENTS.md §4. The draft labels remain historical evidence.
+No new application behavior was verified. See the
+[reconciliation](../requirements/reconciliation/REQUIREMENTS_RECONCILIATION.md).
+
 ## Planned
 
 - The project designates NestJS as the intended business authority. A
@@ -85,7 +94,9 @@ paths, unresolved policies and quantitative criteria.
 - Graph retrieval, tutor/assessment, support cases, scoped transaction tools,
   semantic memory, evaluation/telemetry and source ingestion require work
   described in [IMPLEMENTATION_GAP_REGISTER.md](../audit/IMPLEMENTATION_GAP_REGISTER.md). MOD-06 and MOD-11
-  retain published draft metadata with effective owner approval under AGENTS.md.
+  record effective scope approval and retain draft provenance and applicable
+  policy gates.
+- Phase 2 revision 1 records approved scopes for compatibility, checkout and repair, synthetic test refunds, support and account actions, course rights and revocation, persistent personalization and learning evidence. Ordinary session context and authorized progress remain available independently of personalization. Evaluation suites retain independent metrics and gates. Local-first demonstration preserves a path to qualified free-tier deployment. Phase 3 authorization remains pending. [Decision register](../requirements/reconciliation/DECISION_REGISTER.md#owner-approvals).
 
 ## Unverified
 
@@ -100,6 +111,8 @@ paths, unresolved policies and quantitative criteria.
   and WSL configuration support feasibility planning only. Provider
   entitlement, model performance, application footprint, local data quality
   and latency baselines remain unverified.
+- Phase 2 rechecked Node 18 and the absence of local Jest and React Scripts
+  launchers. Controlled runtime, provider terms and capacity, commercial refund and real-record retention policies, and owner learning confirmation remain open.
 
 ## Files to study
 
@@ -109,3 +122,6 @@ paths, unresolved policies and quantitative criteria.
   in [02_BUSINESS_AND_ENGINEERING_AUDIT.md](../audit/02_BUSINESS_AND_ENGINEERING_AUDIT.md). Use the learning
   checklist in [CODEBASE_AUDIT.md](../audit/CODEBASE_AUDIT.md) to study authority, identity
   and resource scope, commerce postconditions and evidence levels.
+- Follow [the Phase 2 learning checklist](../requirements/reconciliation/REQUIREMENTS_RECONCILIATION.md#learning-checklist)
+  from `FR-TA-006`, `FR-KI-019`, `FR-MP-012` and `FR-EO-017` to the matrix,
+  applicable owner decisions and acceptance evidence.

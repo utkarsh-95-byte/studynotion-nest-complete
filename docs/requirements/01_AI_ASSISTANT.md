@@ -883,3 +883,11 @@ architecture and technical design phases.
 | Version | Description | Status |
 |---|---|---|
 | 1.0 | Initial functional requirements | Approved |
+
+## Phase 2 approved amendments — revision 1 · 2026-12-20
+
+The owner approved P2-01, P2-03, P2-09 in the [Phase 2 decision register](reconciliation/DECISION_REGISTER.md). These normative amendments take precedence where earlier text describes the same issue as pending or gives different terms. Original requirement IDs, source positions and version history are retained.
+
+- `BR-UA-001`, `BR-UA-010`. Preserve verified conventional behavior and records. Require parity or an owner-approved exception before redirecting a workflow.
+- `FR-UA-009`, `FR-UA-012`, `BR-UA-005`. Evaluate the domain action allowlist before presenting approval. Revalidate actor, authorized resource, exact terms and policy before executing. Material changes require fresh approval. Authorization for refunds and compensation follows MOD-05.
+- `FR-UA-002`, `FR-UA-005`. The persistent personalization setting does not disable ordinary authorized session context or authoritative learning operations. Keep conversational context, personalization memory and learning records distinct.

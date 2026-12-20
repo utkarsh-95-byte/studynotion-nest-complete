@@ -158,3 +158,10 @@ Guard provider account eligibility/quotas/privacy; exact local detection approac
 0.1 — 2026-12-16 — Proposed functional requirements.
 
 1.0 — 2026-12-16 — Project owner approved functional requirements; approval metadata updated.
+
+## Phase 2 approved amendments — revision 1 · 2026-12-20
+
+The owner approved P2-03, P2-05, P2-07, P2-08, P2-09, P2-11, P2-12 in the [Phase 2 decision register](reconciliation/DECISION_REGISTER.md). These normative amendments take precedence where earlier text describes the same issue as pending or gives different terms. Original requirement IDs, source positions and version history are retained.
+
+- `FR-AS-006`–`FR-AS-010`, `FR-AS-013`, `FR-AS-016`, `FR-AS-017`. Enforce the approved domain action/actor scope, exact-effect approval and current authorization, including verified own display-name edits and confirmed narrow enrollment repair. Check current rights on content, previously issued links and history. Default persistent personalization off independently of ordinary session context and authorized progress.
+- `FR-AS-001`, `FR-AS-022`, `FR-AS-023`, `BR-AS-009`. Preserve independent critical safety gates. For qualified external services default to public or synthetic inputs. Private data requires explicit owner-approved purpose and class, verified handling/retention/deletion and usage terms, and verifiable zero-cost controls. Minimize and redact data in every mode.

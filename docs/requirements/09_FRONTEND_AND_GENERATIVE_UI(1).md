@@ -227,3 +227,10 @@ Existing frontend baseline and component library; design tokens/layout; route st
 |---|---|---|---|
 | 0.1 | 2026-12-16 | Initial functional proposal | Review draft |
 | 1.0 | 2026-12-16 | Owner-approved functional specification; approval metadata updated, functional scope retained | Approved |
+
+## Phase 2 approved amendments — revision 1 · 2026-12-20
+
+The owner approved P2-01, P2-05, P2-06, P2-07, P2-08, P2-09 in the [Phase 2 decision register](reconciliation/DECISION_REGISTER.md). These normative amendments take precedence where earlier text describes the same issue as pending or gives different terms. Original requirement IDs, source positions and version history are retained.
+
+- `FR-FE-001`, `FR-FE-014`, `FR-FE-016`–`FR-FE-021`, `FR-FE-023`. Preserve verified conventional behavior. Render scoped case status, permitted profile actions and actual checkout, refund and entitlement state. Preserve accurate pending and uncertain outcomes. Resolve citations and historical assessment content under current authorization. Show safe owned and authorized status independently from restricted payloads.
+- `FR-FE-004`, `FR-FE-012`, `FR-FE-020`. Display persistent personalization off by default and distinguish it from conversational context and authoritative learning records. Disabling personalization does not disable the session or authorized progress tracking.

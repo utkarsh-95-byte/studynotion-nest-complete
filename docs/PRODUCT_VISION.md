@@ -1,6 +1,6 @@
 # StudyNotion AI — Product Vision
 
-**Version:** 0.1 | **Date:** 2026-12-17 | **Document status:** Proposed consolidation — pending owner review  
+**Original version:** 0.1 | **Effective requirements:** [Phase 2 revision 1](#phase-2-approved-baseline--revision-1--2026-12-20) | **Date:** 2026-12-17 | **Document status:** Proposed consolidation — pending owner review
 **Implementation status:** Unverified (all modules) | **Phase:** Product vision consolidation and audit preparation  
 **Owner:** Utkarsh Raghuvanshi | **Repository:** https://github.com/utkarsh-95-byte/studynotion-nest-complete
 
@@ -19,12 +19,12 @@ Status vocabulary: **Approved** = recorded scope approval, not proof of implemen
 | MOD-03 — Adaptive AI Learning Tutor | 1.0 | Approved | Owner approval 2026-12-15. |
 | MOD-04 — Intelligent Customer Support | 1.0 | Approved — functional scope; business gates remain | Owner approved functional scope 2026-12-16; policy/mutation gates remain. |
 | MOD-05 — Autonomous Transaction Agent | 1.0 | Approved — functional scope; business gates remain | Owner approved functional scope and 14 decisions/clarifications 2026-12-16; refund execution gated. |
-| MOD-06 — Memory and Personalization | 0.1 | Proposed — pending explicit approval | Draft 2026-12-16; no explicit subsequent approval found in available history. |
+| MOD-06 — Memory and Personalization | 0.1 | Effective owner approval. Original label was Proposed — pending explicit approval. | Draft 2026-12-16. [AGENTS.md §4](../AGENTS.md#4-specification-driven-development) establishes effective scope. [Phase 2 clarification](requirements/reconciliation/DECISION_REGISTER.md#resolved-from-existing-evidence) applies to the historical approval statements below. |
 | MOD-07 — Evaluation and Observability | 1.0 | Approved | Owner approved functionality 2026-12-16; evaluation targets are calibration targets; memory dependency does not approve MOD-06. |
 | MOD-08 — AI Security | 1.0 | Approved | Owner approval 2026-12-16; conditional guard availability. |
 | MOD-09 — Frontend and Generative UI | 1.0 | Approved | Owner explicit approval 2026-12-16; memory features dependent on MOD-06 review. |
 | MOD-10 — Non-Functional Requirements | 1.0 | Approved baseline; numeric targets provisional | Owner explicitly approved baseline 2026-12-17; T targets subject to calibration; mandatory invariants retained. |
-| MOD-11 — Course Content and Knowledge Ingestion | 0.1 | Proposed — pending explicit approval | Separate module agreed 2026-12-15; detailed v0.1 draft 2026-12-17; no explicit detailed approval found. |
+| MOD-11 — Course Content and Knowledge Ingestion | 0.1 | Effective owner approval. Original label was Proposed — pending explicit approval. | Separate module agreed 2026-12-15. Detailed v0.1 draft 2026-12-17. [AGENTS.md §4](../AGENTS.md#4-specification-driven-development) establishes effective scope. [Phase 2 clarification](requirements/reconciliation/DECISION_REGISTER.md#resolved-from-existing-evidence) applies to the historical approval statements below. |
 
 All implementation statuses are Unverified. Available prior discussions corroborate the approval distinctions, but do not establish any missing approval by implication. MOD-06 and MOD-11 can be audited as proposed scope without promotion. Approving this consolidation does not by itself approve those modules unless the owner explicitly says so. In particular, their proposed defaults may not be silently implemented via dependent modules.
 
@@ -832,3 +832,14 @@ Supplied copies read directly; filenames with `(1)` are upload suffixes, not add
 | Version | Date | Description | Status |
 |---|---|---|---|
 | 0.1 | 2026-12-17 | Consolidate all eleven modules, preserve approval gates, priorities, requirements, constraints and decisions; prepare audit. | Proposed |
+| 0.1 approval annotation | 2026-12-20 | Annotate MOD-06 and MOD-11 effective scope. The supplied-copy digests and historical draft narrative refer to the original inputs. [Phase 2 change log](requirements/reconciliation/REQUIREMENT_CHANGE_LOG.md) records the interpretation and outstanding gates. | Documented owner approval for module scope |
+
+## Phase 2 approved baseline — revision 1 — 2026-12-20
+
+The owner approved option A for P2-01 through P2-12. This section and the corresponding module amendments govern the conflicts and pending policy descriptions in the original consolidation above. Original requirements, priorities, historical approvals and audit evidence retain their provenance. [Approved decisions](requirements/reconciliation/DECISION_REGISTER.md#owner-approvals) · [Version history](requirements/reconciliation/REQUIREMENT_CHANGE_LOG.md).
+
+- Preserve verified conventional behavior and records, with wallet and subscriptions conventional-only. Use authoritative prices, exact paid allocations and valid initiated terms. Checkout targets of 15 minutes from approval to initiation and 30 minutes from initiation depend on provider capability verification. Permit only scoped actions and confirmed verified enrollment repair. A demo refund is consumption-independent through 168 hours after verified capture for synthetic test-mode orders only. On verified completion revoke refunded access and preserve independent access and safe owned historical summaries. Commercial refund policy requires separate approval.
+- Use consented support cases with a designated demo operator and reviewed policies. Limit the assistant profile proposal to a verified own display-name edit. Require rights and designated review for source activation, previews and consequential prerequisites. Use versioned formative grading and explicit acceptance for material saved roadmap revisions.
+- Persistent personalization defaults off. Ordinary conversational context and authorized progress tracking continue independently. Keep personalization memory, conversation and authoritative learning records distinct.
+- Use a shared evaluation inventory with independent suite metrics, denominators, thresholds and critical safety gates. Report unrelated measures separately and preserve the original calibration targets.
+- Use scheduled local-first demos and zero incremental cost. Future suitable free-tier cloud deployment remains eligible after verification and separate authorization. Private external processing requires qualified terms, cost controls and explicit owner approval.

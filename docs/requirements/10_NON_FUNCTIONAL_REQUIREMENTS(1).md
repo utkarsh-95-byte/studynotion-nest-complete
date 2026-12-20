@@ -238,3 +238,11 @@ Generate proposed specifications without routine preapproval per latest owner in
 | 0.1 | 2026-12-17 | Initial quantitative proposal based on supplied MOD-01–09 and project constraints | Proposed — Pending Review |
 
 | 1.0 | 2026-12-17 | Owner approved MOD-10 requirements baseline; provisional targets and unresolved dependencies retained | Approved |
+
+## Phase 2 approved amendments — revision 1 · 2026-12-20
+
+The owner approved P2-08, P2-09, P2-11, P2-12 in the [Phase 2 decision register](reconciliation/DECISION_REGISTER.md). These normative amendments take precedence where earlier text describes the same issue as pending or gives different terms. Original requirement IDs, source positions and version history are retained.
+
+- `NFR-012`, `NFR-021`. Verify that personalization off leaves ordinary session context and authorized progress working. Prove immediate logical exclusion, safe restore and traceable cleanup. Use reviewed synthetic cases and reset disposable run state. Gate affected release on purpose-based retention periods for order, support and assessment records and verified provider deletion capabilities.
+- `NFR-013`, `NFR-014`, `FR-EO-017`. Retain the 150-case MOD-07 planning view and separate MOD-10 minimums of at least 100 distinct semantic, 30 transaction and 40 adversarial cases with the existing domain allocations, ≥20% held out and ≥10 cross-domain unanswerable cases. Report distinct metrics at their existing calibration targets, including Recall@5 and @10 each ≥0.80, scoped relevant-memory precision ≥0.85, fixed-denominator memory Precision@5 ≥0.60, descriptive grading MAE ≤0.10 and rubric agreement ≥90%. Preserve independent denominators, thresholds and safety gates and disclose overlap and missing outcomes. No aggregate across unrelated measures.
+- `NFR-006`, `NFR-008`, `NFR-009`, `NFR-020`–`NFR-022`. Use a scheduled local-first demo at zero incremental cost and benchmark one heavy workload at a time. Future cloud deployment remains eligible with verified suitable free-tier capacity, data terms and cost controls plus separate deployment authorization. Default external inputs to public or synthetic data and apply the MOD-08 gates before private data processing.
