@@ -18,7 +18,7 @@ Read the following files as relevant to the assigned task:
 
 - docs/project_context.md
 - docs/PRODUCT_VISION.md
-- docs/development/SYSTEM_UNDERSTANDING.txt
+- docs/development/SYSTEM_UNDERSTANDING.md
 - Relevant files in docs/requirements/
 - Relevant audit and technical design documents
 
@@ -103,31 +103,24 @@ After performing a task:
 
 ## 7. Mandatory Learning Documentation
 
-Before completing each project-related user turn,
-update both of the following files:
+Before completing each project-related user turn, update both Markdown files.
 
-docs/development/DEVELOPMENT_LOG.txt
-docs/development/SYSTEM_UNDERSTANDING.txt
+- [Development log](docs/development/DEVELOPMENT_LOG.md)
+- [System understanding](docs/development/SYSTEM_UNDERSTANDING.md)
 
-DEVELOPMENT_LOG.txt:
+### Development log
 
-- Append one concise entry per user task.
-- Include the date, agent, task and outcome.
-- Record what was changed or inspected and why.
-- Include relevant source paths and requirement IDs.
-- Record verification results and pending work.
-- Include blocked or partially completed tasks.
-- Never rewrite previous entries.
+- Append one concise entry per user task in chronological order. Preserve previous entries.
+- Use a level-two heading in the form `## YYYY-MM-DD — Task name`, followed by an `**Agent**` line.
+- Use short bullets for the outcome, what changed or was inspected and why, verification, and pending work or blockers. Include partial and blocked tasks.
+- Link relevant files with relative Markdown links and include requirement IDs where applicable.
 
-SYSTEM_UNDERSTANDING.txt:
+### System understanding
 
-- Maintain a current snapshot of the application.
-- Explain actual application flows and entry points.
-- Record technologies and where they are used.
-- Explain responsibilities of important files and services.
-- Distinguish Verified, Planned and Unverified functionality.
-- Update affected sections rather than appending repetitions.
-- If understanding did not change, record that fact.
+- Keep the current snapshot under `## Verified`, `## Planned`, `## Unverified`, and `## Files to study`.
+- Use level-three headings for distinct application flows. Describe entry points, technologies, and service responsibilities. State whether findings come from source inspection or runtime verification.
+- Use short paragraphs or bullets, relative links for repository files, and inline code for identifiers and commands.
+- Update affected sections in place. If understanding did not change, record that briefly in the snapshot.
 
 Keep explanations developer-friendly and concise.
 Never include credentials, personal data, full prompts,

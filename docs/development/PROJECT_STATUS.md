@@ -1,9 +1,9 @@
 # StudyNotion AI Project Status
 
-**Authorized phase** — Phase 1B, Business Logic and Engineering Readiness Audit.  
-**Engineering status** — Phase 1A and 1B source audits and documentation complete. Runtime verification and Phase 0 fresh-client checks remain open.  
-**Owner learning status** — Phase 0 and Phases 1A–1B pending owner confirmation.  
-**Authorization** — The owner explicitly authorized Phase 1A and then Phase 1B on 2026-12-19 (workspace date). Phase 1C requires separate owner authorization.
+**Authorized phase** — Phase 1C, Requirements and Implementation Gap Analysis.
+**Engineering status** — Phase 1A–1C read-only audit engineering complete. Controlled runtime verification and Phase 0 fresh-client checks remain open.
+**Owner learning status** — Phase 0 and Phases 1A–1C pending owner confirmation.
+**Authorization** — The owner explicitly authorized Phase 1A and then Phase 1B on 2026-12-19 (workspace date). The owner subsequently explicitly authorized Phase 1C in the current audit turn.
 
 ## Phase 0 checklist
 
@@ -34,14 +34,27 @@
 - [ ] Verify business behavior with supported Node, installed local dependencies and isolated synthetic data/providers.
 - [ ] Record the owner's Phase 1B learning confirmation.
 
+## Phase 1C checklist
+
+- [x] Record explicit Phase 1C authorization and invoke the shared audit skill.
+- [x] Confirm Phase 1A and 1B source-audit acceptance, the unchanged application revision and the outstanding runtime checks.
+- [x] Assess all 429 original matrix rows across MOD-01–11. Preserve IDs, published approval labels, priorities and source locations.
+- [x] Document criterion coverage, module gaps, cross-module reuse, dependencies, unresolved policies and verification blockers.
+- [x] Record MOD-06/11 effective owner approval and inconsistent published labels. Preserve MOD-05 policy decisions and MOD-10 provisional targets.
+- [x] Complete the [consolidated audit](../audit/CODEBASE_AUDIT.md) and link the [gap register](../audit/IMPLEMENTATION_GAP_REGISTER.md), [reuse register](../audit/REUSABLE_CAPABILITIES.md) and [decision register](../audit/AUDIT_DECISIONS_AND_BLOCKERS.md).
+- [x] Check the Phase 1 audit exit criteria, including reproducible evidence limits and owner learning materials.
+- [ ] Record the owner's Phase 1C learning confirmation.
+
 ## Evidence and open items
+
+- On 2026-12-20, the [development log](DEVELOPMENT_LOG.md) and [system understanding](SYSTEM_UNDERSTANDING.md) moved to Markdown. [Agent instructions](../../AGENTS.md#7-mandatory-learning-documentation) define the entry and snapshot formats.
 
 - The source documents are in `docs/`, `docs/requirements/`, and `docs/audit/`. All requested source documents are present. The resume context referenced by the originals was unavailable in this checkout. `docs/project_context.md` stays local because it contains personal background. Fresh clones can use `PRODUCT_VISION.md` and the relevant requirements. The supplied vision and specifications retain owner attribution and references to the private resume attachment. Review those references before publishing if they are sensitive.
 - The original MOD-06 and MOD-11 specifications and matrix record the modules as proposed. The owner explicitly authorizes treating both as approved in root `AGENTS.md`. Preserve the original labels and use that approval for current planning. Reconcile the source labels through an owner-approved update. Other requirement gates and provisional targets remain as recorded.
-- The supplied audit plan is proposed. Phases 1A and 1B used its evidence method within their authorized scopes. Full requirement reconciliation remains Phase 1C.
+- All audit subphases used the supplied plan's evidence method. Phase 1C completed the source-to-requirement baseline. The matrix retains 429 original records and records compound acceptance checks inside the existing schema. Owner-led policy, scope and threshold reconciliation remains open.
 - Express syntax checks passed for all 38 tracked JavaScript files. The targeted Nest test stopped before executing because Jest is missing. The local Node 18 installation is below the declared NestJS 11 engine floor. Deployed backend selection and data/provider behavior remain unverified.
 - Phase 1B representative Nest and React test commands stopped before case execution because Jest and React Scripts were unavailable. No real or test-mode financial operations were performed. The report records gaps in price/order binding, payment verification, idempotency, support and protected integration readiness. Refund policy and its access, retention and operator consequences remain owner decisions.
 - Claude Code and Antigravity CLIs were unavailable on PATH. Their instruction and settings discovery still need a live check. The interactive skill response and permission behavior still need checks in all three clients. Follow the [walkthrough](ROADMAP.md#agent-discovery-and-invocation). Keep executable hooks deferred until the basic workflow is verified.
 - A targeted check found a hard-coded Razorpay test-mode secret in tracked `nest-server/src/common/config/razorpay.ts`. Its validity is unverified. Owner follow-up is needed to confirm and rotate any active key, then authorize source cleanup. Keep the value out of notes and logs. [Razorpay key management](https://axisbank-docs.razorpay.com/payments/dashboard/account-settings/api-keys)
 
-**Next action** — Owner review of Phase 1B findings and learning walkthrough. Phase 1C awaits explicit authorization.
+**Next action** — Owner review of the audit and learning checklist, then separate authorization for requirements reconciliation or Phase 2. The [decision register](../audit/AUDIT_DECISIONS_AND_BLOCKERS.md) records prerequisites. Phase 2 has not been authorized or started.

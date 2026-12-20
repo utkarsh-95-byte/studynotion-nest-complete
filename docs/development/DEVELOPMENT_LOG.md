@@ -1,7 +1,11 @@
-StudyNotion AI | Development Log
-Append one dated entry per project task.
+# StudyNotion AI Development Log
 
-2026-12-19 (workspace date) | Codex | Phase 0 shared agent setup
+Entries appear in chronological order. Append one dated entry per project task.
+
+## 2026-12-19 — Phase 0 shared agent setup
+
+**Agent** — Codex (workspace date)
+
 - Added scoped Codex and Claude Code settings, a Claude instruction import
   and a skill forwarder, the shared audit skill, and the development records.
   One shared workflow supports agent handoffs across clients.
@@ -24,7 +28,10 @@ Append one dated entry per project task.
 - Learning focus. Trace settings precedence, the shared instruction import,
   native skill discovery, and the phase and evidence records.
 
-2026-12-19 (workspace date) | Codex | Phase 1A core application audit
+## 2026-12-19 — Phase 1A core application audit
+
+**Agent** — Codex (workspace date)
+
 - Recorded owner authorization, invoked the shared codebase-audit skill, and
   split Phase 1 into the three owner-defined subphases. Phase 0 checks and
   owner learning remain open. Phase 1B awaits separate authorization.
@@ -43,7 +50,10 @@ Append one dated entry per project task.
   draft visibility versus protected course reads, and consistency boundaries
   in completion and review writes.
 
-2026-12-19 (workspace date) | Codex | Phase 1B business and engineering audit
+## 2026-12-19 — Phase 1B business and engineering audit
+
+**Agent** — Codex (workspace date)
+
 - Recorded owner authorization and invoked the shared audit skill. Verified
   the Phase 1A report, nine matrix updates and unchanged application revision
   main/a25ada00dee9b8d3b321e2eb53f3d0f15bd88dc8. Earlier runtime and
@@ -62,3 +72,36 @@ Append one dated entry per project task.
 - Learning focus. Connect approved terms to durable order and capture
   evidence, distinguish duplicate delivery from distinct payments, and
   trace entitlement postconditions and authorized recovery.
+
+## 2026-12-19 — Phase 1C requirements and implementation gap analysis
+
+**Agent** — Codex (workspace date)
+
+- Invoked the shared codebase-audit skill and verified Phase 1A/1B source
+  completion. Pinned clean intake main/07bb5187ecc51d7ce6cd1457918cd92d49ab2f4c
+  and checked that the audited application paths match the previous revision.
+- Read MOD-01–11 and filled the existing requirement matrix without changing
+  the 429 parent IDs or published approval labels. Recorded criterion notes
+  inside the existing CSV fields. MOD-06 and MOD-11 have effective owner
+  approval through AGENTS.md; document labels and unresolved gates are tracked.
+- Consolidated the audit and gap, reuse and decision registers in docs/audit/.
+  Rechecked routing, auth, content and checkout evidence under src/,
+  nest-server/src/ and server/. Counts are 0 implemented, 17 partial, 198
+  missing, 33 conflicting and 181 unverified. Application code stayed read-only.
+  Validated CSV preservation, 1,506 criterion references and linked register IDs.
+- Express syntax passed 38/38 again. Missing Node dependencies and the Nest
+  toolchain mismatch still block behavioral verification. No controlled
+  runtime, provider call or benchmark was executed.
+- Audit engineering is complete. Owner learning, safe runtime follow-up,
+  requirements decisions and future authorization remain open. Learning focus:
+  trace one requirement from its acceptance criteria through source and test
+  evidence to a reuse, gap or decision.
+
+
+## 2026-12-20 — Convert development records to Markdown
+
+**Agent** — Codex
+
+- Converted the development log and [system snapshot](SYSTEM_UNDERSTANDING.md) to Markdown and documented future entry formats in [AGENTS.md](../../AGENTS.md#7-mandatory-learning-documentation).
+- Updated the active audit link and [project status](PROJECT_STATUS.md). The Phase 1A audit retains the original filenames in its historical Git status excerpt.
+- Verified that all four previous log entry bodies were preserved and checked relative link targets. Documentation only. Application tests were outside the scope of this change.
