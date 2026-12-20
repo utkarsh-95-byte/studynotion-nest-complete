@@ -1,6 +1,6 @@
 # StudyNotion AI System Understanding
 
-Current snapshot for Phase 4B design review on 2026-12-20.
+Current snapshot for Phase 4 final owner review on 2026-12-20.
 
 ## Verified
 
@@ -100,6 +100,8 @@ The [proposed SQLite schema](../design/foundation/AI_PERSISTENCE_AND_JOB_DESIGN.
 
 The [4B entry check](PROJECT_STATUS.md#phase-4b-entry-check) verified the committed 4A baseline at `63daa43`. A local in-memory SQLite 3.50.4 example reproduced the [five-row FTS5 ranking](../design/knowledge/HYBRID_RAG_TECHNICAL_DESIGN.md). Arithmetic checks reproduced the illustrative RRF and reranking order. A separate [adjacency fixture](../design/knowledge/NEO4J_GRAPH_SCHEMA_AND_CYPHER.md#adjacency-parity) retained one independent path after withdrawal of one of two supports, then none after both. These are isolated example checks. No application behavior changed.
 
+At `208adab` the 4B commit contained ten documents. Source review reconfirmed the callback course selection, whole-cart reset and profile field gap. Restored metric labels in two 4B files. The [design review](../design/integration/FINAL_TECHNICAL_DESIGN_REVIEW.md) matched all 429 historical IDs by module. Checked local links, JSON, Python and TypeScript syntax, in-memory SQLite DDL, diagram rendering and state reachability. Sample checks covered consent choice, course block fields, case membership, refund arithmetic and 168-hour boundaries. These checks do not execute framework adapters, Cypher, concurrent transactions or end-to-end workflows.
+
 ## Planned
 
 ### Foundation and integration contracts
@@ -135,6 +137,10 @@ The planned React surfaces share one assistant through Nest. A private FastAPI a
 
 Phase 3B approves [one Agno workflow](../architecture/ai/AGENT_ORCHESTRATION_OPTIONS.md) with bounded delegation and SQLite continuations. MCP and A2A remain deferred. An assistant checkpoint can resume a conversation. Only current Nest evidence can establish an order or support outcome.
 
+### Assistant decisions and resumption
+
+The [4C workflow](../design/agentic/AGENT_ORCHESTRATION_TECHNICAL_DESIGN.md) proposes guarded Agno function steps with 4A checkpoints. A [React decision card](../design/agentic/GENERATIVE_UI_TECHNICAL_DESIGN.md) reads Nest terms and action version. A direct decision consumes no AI authority. Resume compares a separate execution version under fresh delegation. [Commerce](../design/agentic/TRANSACTION_AGENT_TECHNICAL_DESIGN.md) verifies capture and every required grant independently. [Support](../design/agentic/CUSTOMER_SUPPORT_TECHNICAL_DESIGN.md) uses consented cases and an assigned operator.
+
 ### Learning, memory and content
 
 The planned Nest learning domain keeps attempts and accepted plans separate from AI conversations and opt-in memory. Ingestion jobs produce versioned evidence. Current rights govern retrieval, playback, citations and history. Revocation and forgetting must survive replay and restore. [Ownership and lifecycle](../architecture/SERVICE_BOUNDARIES_AND_DATA_OWNERSHIP.md).
@@ -157,9 +163,13 @@ Proposed [MOD-06 controls](../design/knowledge/MEMORY_AND_PERSONALIZATION_DESIGN
 
 Local deployment permits qualified hosted generation. Prefer Gemini API for adult-only synthetic demos, then Groq GPT-OSS as comparator. The [provider evaluation](../architecture/ai/LLM_PROVIDER_EVALUATION.md) keeps live routes disabled pending qualification. [Security checks](../architecture/ai/AI_SECURITY_ARCHITECTURE.md) apply independently of optional detectors. [Evaluation](../architecture/ai/EVALUATION_AND_OBSERVABILITY.md) separates deterministic assertions, actual RAGAS scores and redacted Langfuse traces from Nest business audit.
 
+### Cross-service verification
+
+The [4D evaluation design](../design/integration/EVALUATION_TECHNICAL_DESIGN.md) joins reviewed cases to independent safety, quality and transaction suites. [Trace instrumentation](../design/integration/OBSERVABILITY_TECHNICAL_DESIGN.md) links sanitized observations to scores while Nest retains its own business audit. [Resource checks](../design/integration/PERFORMANCE_AND_RESOURCE_VERIFICATION.md) measure the entire retrieval interval separately from stage timings.
+
 ## Unverified
 
-- ADR-007 through ADR-016 are accepted at design level. No model calls, account entitlement checks, workload measurements or real AI integrations were exercised. Gemini client eligibility and Langfuse deletion controls need explicit verification. Phase 4A has owner design approval. Phase 4B review, owner learning and runtime verification remain open independently. The [4B cases](../design/knowledge/KNOWLEDGE_AND_LEARNING_TEST_SPECIFICATION.md) still need real parser, ASR, encoder, Qdrant, Neo4j/Cypher, Mem0, grading and paired latency evidence.
+- ADR-007 through ADR-016 are accepted at design level. No model calls, account entitlement checks, workload measurements or real AI integrations were exercised. Gemini client eligibility and Langfuse deletion controls need explicit verification. Phase 4A and 4B have owner design approval. Final 4C and 4D review, owner learning and runtime verification remain open independently. The [4B cases](../design/knowledge/KNOWLEDGE_AND_LEARNING_TEST_SPECIFICATION.md) still need real parser, ASR, encoder, Qdrant, Neo4j/Cypher, Mem0, grading and paired latency evidence.
 - Scheduled workload profiles supplement representative integrated acceptance tests. Those tests remain required. Routing parity, service identity, AI outage isolation, immediate revocation, deletion-safe restore, local capacity and independent evaluation results need evidence.
 
 - Deployed backend selection, runtime startup, database/index state, live
@@ -177,6 +187,8 @@ Local deployment permits qualified hosted generation. Prefer Gemini API for adul
   launchers. Controlled runtime, provider terms and capacity, commercial refund and real-record retention policies, and owner learning confirmation remain open.
 
 ## Files to study
+
+- Start at the [technical design index](../design/TECHNICAL_DESIGN_INDEX.md). Walk through [4C recovery](../design/agentic/PHASE_4C_LEARNING_GUIDE.md) and [4D evidence](../design/integration/PHASE_4D_LEARNING_GUIDE.md). Compare the [first proposed milestone](../design/integration/PHASE_5_READINESS.md) with the migration tests.
 
 - Follow the [4B lab](../design/knowledge/PHASE_4B_LEARNING_GUIDE.md) from the existing player to the proposed timer explanation, prerequisite path and disputed grade. Compare [design contracts](../design/knowledge/KNOWLEDGE_AND_LEARNING_TECHNICAL_DESIGN.md) with [independent acceptance criteria](../design/knowledge/KNOWLEDGE_AND_LEARNING_TEST_SPECIFICATION.md).
 

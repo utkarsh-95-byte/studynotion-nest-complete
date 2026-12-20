@@ -58,7 +58,7 @@ Read [the rubric](ADAPTIVE_TUTOR_TECHNICAL_DESIGN.md) and compare proposed `tuto
 
 ### 9. Defend the evaluation
 
-Read [the independent suites](KNOWLEDGE_AND_LEARNING_TEST_SPECIFICATION.md). With three eligible relevant chunks and relevant hits at ranks 2 and 4 only, derive RecallGRAPHRAG_RETRIEVAL_DESIGN.md = 2/3, PrecisionGRAPHRAG_RETRIEVAL_DESIGN.md = 2/5 and reciprocal rank = 1/2. Assign gains 3, 2 and 1 and compute ideal versus retrieved DCG. For memory, two relevant returns and no other results give 100% returned precision yet 40% fixed PrecisionGRAPHRAG_RETRIEVAL_DESIGN.md. For grading, compare 1/2 and 2/2 on a three-level rubric and explain why absolute error and level agreement answer different questions.
+Read [the independent suites](KNOWLEDGE_AND_LEARNING_TEST_SPECIFICATION.md). With three eligible relevant chunks and relevant hits at ranks 2 and 4 only, derive Recall@5 = 2/3, Precision@5 = 2/5 and reciprocal rank = 1/2. Assign gains 3, 2 and 1 and compute ideal versus retrieved DCG. For memory, two relevant returns and no other results give 100% returned precision yet 40% fixed Precision@5. For grading, compare 1/2 and 2/2 on a three-level rubric and explain why absolute error and level agreement answer different questions.
 
 **Interview question** — Which result blocks release even when relevance improves? Explain the separate roles of deterministic assertions, human review, real RAGAS, redacted Langfuse traces and measured p95.
 

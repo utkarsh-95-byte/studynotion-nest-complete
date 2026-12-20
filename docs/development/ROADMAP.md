@@ -84,7 +84,7 @@ Each subphase requires separate owner authorization. Record design review, engin
 
 ## Phase 4 — Technical Design
 
-Each subphase requires separate owner authorization. The owner conditioned 4A on a verified Phase 3C commit in the current checkout. Track [authorization and evidence](PROJECT_STATUS.md) separately from owner learning. The [architecture handoff](../architecture/PHASE_4_READINESS.md#expected-phase-4-scope) frames design questions. Implementation requires separate authorization.
+The owner approved 4A and 4B as design baselines and explicitly authorized 4C and 4D together on 2026-12-20. Complete and check 4C before 4D. Escalate material conflicts. Stop after 4D for owner review and separate Phase 5 authorization. The owner conditioned 4A on a verified Phase 3C commit in the current checkout. Track [authorization and evidence](PROJECT_STATUS.md) separately from owner learning. The [architecture handoff](../architecture/PHASE_4_READINESS.md#expected-phase-4-scope) frames design questions. Implementation requires separate authorization.
 
 | Subphase | Owner-defined scope |
 | --- | --- |
@@ -92,6 +92,8 @@ Each subphase requires separate owner authorization. The owner conditioned 4A on
 | 4B | Knowledge, Retrieval and Learning Technical Design |
 | 4C | Agentic Workflows, Transactions and UI Technical Design |
 | 4D | Integration, Security and Final Technical Review |
+
+**Design exit** — [4C](PROJECT_STATUS.md#phase-4c-checklist) and then [4D](PROJECT_STATUS.md#phase-4d-checklist) completed at engineering design level on 2026-12-20. Use the [index](../design/TECHNICAL_DESIGN_INDEX.md), [consistency review](../design/integration/FINAL_TECHNICAL_DESIGN_REVIEW.md) and [readiness handoff](../design/integration/PHASE_5_READINESS.md) for final owner review. Learning and runtime verification remain separate.
 
 ## Later phases — Incremental Implementation and Release Readiness
 

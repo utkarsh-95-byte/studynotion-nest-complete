@@ -1,9 +1,11 @@
 # StudyNotion AI Project Status
 
-**Authorized phase** — Phase 4B — Knowledge, Retrieval and Learning Technical Design. Stopped for owner review on 2026-12-20.
-**Engineering status** — The ten [4B documents](../design/knowledge/KNOWLEDGE_AND_LEARNING_TECHNICAL_DESIGN.md) are ready for review. The owner approved [4A](../design/foundation/FOUNDATION_TECHNICAL_DESIGN.md) as the design baseline subject to the [committed document check](#phase-4b-entry-check). Phase 3C has owner architecture approval following [committed baseline verification](#phase-4a-entry-check). [Phase 3B engineering](../architecture/ai/AI_ARCHITECTURE.md) complete at architecture level on 2026-12-20. Owner accepted [ADR-007 through ADR-016](../architecture/ai/TECHNOLOGY_DECISION_MATRIX.md) with amendments to retrieval, GraphRAG and providers. Phase 3A engineering complete. The owner accepted [ADR-001 through ADR-006](../architecture/HIGH_LEVEL_ARCHITECTURE.md#decisions-for-review) with conditions on ADR-002, ADR-003 and ADR-006. Phase 2 engineering is complete with P2-01 through P2-12 and five clarifications approved. Phase 1A–1C remain accepted at source-audit level.
-**Owner learning status** — Phase 0, Phases 1A–1C, Phase 2, Phase 3A, Phase 3B, Phase 3C, Phase 4A and Phase 4B pending owner confirmation.
-**Authorization** — Only [4B](ROADMAP.md#phase-4--technical-design) technical design is authorized. Phase 4C, Phase 4D, implementation, provider runs and deployment require separate authorization.
+**Authorized phase** — Phase 4C then Phase 4D, design only. Authorized together on 2026-12-20.
+**Engineering status** — Phase 4 engineering design complete on 2026-12-20. [4C](#phase-4c-checklist) and [4D](#phase-4d-checklist) await final owner review. [Technical design index](../design/TECHNICAL_DESIGN_INDEX.md). Runtime and release evidence remain open.
+
+**Baselines** — The ten [4B documents](../design/knowledge/KNOWLEDGE_AND_LEARNING_TECHNICAL_DESIGN.md) have owner approval following the committed baseline check. The owner approved [4A](../design/foundation/FOUNDATION_TECHNICAL_DESIGN.md) as the design baseline subject to the [committed document check](#phase-4b-entry-check). Phase 3C has owner architecture approval following [committed baseline verification](#phase-4a-entry-check). [Phase 3B engineering](../architecture/ai/AI_ARCHITECTURE.md) complete at architecture level on 2026-12-20. Owner accepted [ADR-007 through ADR-016](../architecture/ai/TECHNOLOGY_DECISION_MATRIX.md) with amendments to retrieval, GraphRAG and providers. Phase 3A engineering complete. The owner accepted [ADR-001 through ADR-006](../architecture/HIGH_LEVEL_ARCHITECTURE.md#decisions-for-review) with conditions on ADR-002, ADR-003 and ADR-006. Phase 2 engineering is complete with P2-01 through P2-12 and five clarifications approved. Phase 1A–1C remain accepted at source-audit level.
+**Owner learning status** — Phase 0, Phases 1A–1C, Phase 2, Phase 3A, Phase 3B, Phase 3C, Phase 4A, Phase 4B, Phase 4C and Phase 4D pending owner confirmation.
+**Authorization** — [4C and 4D](ROADMAP.md#phase-4--technical-design) authorized sequentially. Stop for final review before Phase 5.
 
 ## Phase 0 checklist
 
@@ -126,7 +128,25 @@
 - [x] Specify [hybrid ranking](../design/knowledge/HYBRID_RAG_TECHNICAL_DESIGN.md), [Neo4j schema and Cypher](../design/knowledge/NEO4J_GRAPH_SCHEMA_AND_CYPHER.md) and [graph evidence and paths](../design/knowledge/GRAPHRAG_RETRIEVAL_DESIGN.md).
 - [x] Specify [Mem0 consent and lineage](../design/knowledge/MEMORY_AND_PERSONALIZATION_DESIGN.md), [tutor grading](../design/knowledge/ADAPTIVE_TUTOR_TECHNICAL_DESIGN.md), [verification](../design/knowledge/KNOWLEDGE_AND_LEARNING_TEST_SPECIFICATION.md) and [owner exercises](../design/knowledge/PHASE_4B_LEARNING_GUIDE.md).
 - [x] Check all ten files, local paths and anchors, cited IDs, JSON, Python syntax, SQLite examples and ranking arithmetic. See [evidence limits](SYSTEM_UNDERSTANDING.md#design-example-checks).
-- [ ] Obtain owner review of the 4B technical design and separate learning confirmation.
+- [x] Record 4B owner approval on 2026-12-20 following clean intake at `208adab9bfe724bf3f18221c0f6b8f9acd8867e3`. Verified ten committed documents and unchanged audited application paths. Corrected filename substitutions in the [test metrics](../design/knowledge/KNOWLEDGE_AND_LEARNING_TEST_SPECIFICATION.md) and [lab](../design/knowledge/PHASE_4B_LEARNING_GUIDE.md) against ADR-009 and revision 1. Rechecked 218 design link paths, JSON, Python syntax and SQLite DDL. Keep chunk sizes, weights, limits, thresholds and other experimental settings configurable pending benchmarks.
+- [ ] Record separate 4B learning confirmation.
 - [ ] Prove isolation, protected delivery, reviewed corpus quality, real multi-hop Neo4j contribution, memory deletion, grading, combined retrieval p95 and integrated fit under later authorization.
 
-**Next gate** — Stop for 4B owner review. Phase 4C requires separate authorization. Phase 0 fresh-client checks, supported test environment, migration parity, credential remediation, protected delivery, rights, retention, commercial policy, provider qualification, resource measurements and integrated evidence remain open. No provider is enabled.
+## Phase 4C checklist
+
+- [x] Record combined authorization on 2026-12-20. Check 4C design before entering 4D.
+
+- [x] Complete [orchestration](../design/agentic/AGENT_ORCHESTRATION_TECHNICAL_DESIGN.md), [tools](../design/agentic/SPECIALIST_AND_TOOL_CONTRACTS.md), [approval](../design/agentic/HUMAN_APPROVAL_AND_RECOVERY_DESIGN.md), [commerce](../design/agentic/TRANSACTION_AGENT_TECHNICAL_DESIGN.md), [support](../design/agentic/CUSTOMER_SUPPORT_TECHNICAL_DESIGN.md), [UI](../design/agentic/GENERATIVE_UI_TECHNICAL_DESIGN.md), [cases](../design/agentic/AGENTIC_WORKFLOW_TEST_SPECIFICATION.md) and [guide](../design/agentic/PHASE_4C_LEARNING_GUIDE.md).
+- [x] Phase 4C engineering design complete 2026-12-20 before 4D. Verified 27 design files, 275 local references, 14 JSON examples, 11 Python and seven TypeScript syntax checks, all 11 diagrams rendered, three state charts reachable. Reviewed v1 decisions, waits, settlement, direct controls and authority against revision 1. No material conflict.
+- [ ] Prove pinned Agno, authorization, checkout and provider behavior, concurrent recovery and UI. Owner learning pending.
+
+## Phase 4D checklist
+
+- [x] Enter after the 4C design check under the same authorization.
+- [x] Complete [evaluation](../design/integration/EVALUATION_TECHNICAL_DESIGN.md), [observability](../design/integration/OBSERVABILITY_TECHNICAL_DESIGN.md), [security](../design/integration/AI_SECURITY_AND_THREAT_MODEL.md), [integrated testing](../design/integration/INTEGRATED_TEST_SPECIFICATION.md) and [resource verification plan](../design/integration/PERFORMANCE_AND_RESOURCE_VERIFICATION.md).
+- [x] Complete [cross-phase review](../design/integration/FINAL_TECHNICAL_DESIGN_REVIEW.md), [Phase 5 readiness](../design/integration/PHASE_5_READINESS.md), [learning guide](../design/integration/PHASE_4D_LEARNING_GUIDE.md) and the [index](../design/TECHNICAL_DESIGN_INDEX.md). Phase 4D engineering design complete 2026-12-20.
+- [x] Verify 429 parent IDs by module against the unchanged matrix and specifications, 16 accepted ADRs, 36 design files, 377 local link occurrences, 15 JSON examples, 12 Python and seven TypeScript syntax examples, SQLite DDL and 11 rendered diagrams. [Evidence limits](SYSTEM_UNDERSTANDING.md#design-example-checks).
+- [ ] Obtain final owner design review and independent learning confirmation.
+- [ ] Resolve credential remediation, supported environment, parity, access, processing rights, retention, provider qualification and resource risks. Prove runtime behavior, all [combined scenarios](../design/integration/INTEGRATED_TEST_SPECIFICATION.md#mandatory-combined-runs) and independent release gates under later authorization.
+
+**Next gate** — Stopped for final owner review. No Phase 5 work, provider operation or deployment authorized. Phase 0 client checks and earlier runtime obligations remain open.

@@ -193,3 +193,13 @@ Entries appear in chronological order. Append one dated entry per project task.
 - Prepared ten [design and learning documents](../design/knowledge/KNOWLEDGE_AND_LEARNING_TECHNICAL_DESIGN.md) and updated the [snapshot](SYSTEM_UNDERSTANDING.md). Covered reviewed ingestion, hybrid ranking, graph evidence, opt-in memory and Nest-owned assessment under `FR-KI-015`, `FR-CD-002`, `FR-CD-010`, `FR-MP-002`, `FR-AT-006` and `NFR-011`–`NFR-015`.
 - Checked local links, cited IDs, JSON, Python syntax and isolated SQLite examples. Reproduced BM25 and ranking arithmetic and checked independent graph support removal in SQLite. No application tests, installations, provider calls or deployment.
 - Stopped for 4B owner review. [Runtime and quality checks](../design/knowledge/KNOWLEDGE_AND_LEARNING_TEST_SPECIFICATION.md), including real Neo4j, Mem0, Qdrant and resource measurements, remain open. Learning is unconfirmed. Phase 4C has not started.
+
+## 2026-12-20 — Phase 4B approval and Phase 4C–4D technical design
+
+**Agent** — Codex
+
+- Verified committed 4B at `208adab`, recorded [owner approval](PROJECT_STATUS.md#phase-4b-checklist) and restored damaged metric labels against ADR-009, FR-EO-005, FR-EO-012 and NFR-013. Experimental settings remain configurable.
+- Completed and checked [4C](PROJECT_STATUS.md#phase-4c-checklist) first. Specified guarded Agno workflows, scoped tools, direct human decisions, settlement, support and React views under FR-UA-009, FR-TA-010, FR-CS-013 and FR-FE-023.
+- Completed [4D](PROJECT_STATUS.md#phase-4d-checklist) and the [design index](../design/TECHNICAL_DESIGN_INDEX.md). Preserved independent evaluation, trace, security, restore and performance requirements including FR-EO-017, FR-AS-022, NFR-011 and NFR-021.
+- Checked 429 IDs, links, example syntax, SQLite DDL, transition reachability and 11 rendered diagrams. [Limitations](SYSTEM_UNDERSTANDING.md#design-example-checks) remain. No implementation, installation, live providers, application tests or deployment.
+- Stopped for final owner review. Learning, credential remediation, runtime qualification and separate Phase 5 authorization remain open.
