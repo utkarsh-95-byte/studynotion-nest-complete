@@ -175,3 +175,12 @@ Entries appear in chronological order. Append one dated entry per project task.
 - Rechecked application paths against `07bb518`, 16 accepted ADRs, 429 unique parent IDs by module and local links. Rendered 14 architecture diagrams locally. These checks cover the working copy only.
 - Found damaged evaluation labels in [ADR-009 verification](../architecture/ARCHITECTURE_RISKS_AND_VERIFICATION.md#decision-register-for-verification) and [readiness](../architecture/PHASE_4_READINESS.md#acceptance-evidence). Verify corrected labels against `FR-EO-005`, `FR-EO-012` and `NFR-013` in the committed baseline before 4A.
 - Design and implementation have not started. Owner learning remains pending. No application tests or provider calls.
+
+## 2026-12-20 — Phase 4A foundation and integration contracts
+
+**Agent** — Codex
+
+- Confirmed the eight 3C documents at `0719f65`, restored evaluation labels in local commit `15d63cc` against ADR-009, `FR-EO-005`, `FR-EO-012` and `NFR-013`, and recorded [owner architecture approval](PROJECT_STATUS.md#phase-4a-entry-check). Rechecked 16 accepted ADRs, 429 IDs by module, unchanged audited source, local links and 14 architecture diagrams.
+- Prepared nine [foundation specifications and learning materials](../design/foundation/FOUNDATION_TECHNICAL_DESIGN.md) covering migration, private AI contracts, provider admission, SQLite, streaming and [acceptance cases](../design/foundation/FOUNDATION_SECURITY_AND_TEST_SPECIFICATION.md) under `FR-UA-007`, `FR-AS-016`, `FR-KI-015`, `NFR-006`, `NFR-008`, `NFR-010` and `NFR-011`. Updated the [snapshot](SYSTEM_UNDERSTANDING.md).
+- Checked local references, cited IDs, JSON and two new diagrams. In-memory SQLite 3.50.4 loaded 15 proposed tables, rejected 11 invalid writes as expected and passed sequential claim and integrity checks. No application tests, installs, provider calls or deployment.
+- Stopped for owner review. Learning, runtime checks, credential remediation, provider qualification and measured fit remain open. Phase 4B has not started.

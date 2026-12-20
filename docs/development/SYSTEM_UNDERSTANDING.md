@@ -1,6 +1,6 @@
 # StudyNotion AI System Understanding
 
-Current snapshot for Phase 3C baseline verification on 2026-12-20.
+Current snapshot for Phase 4A design review on 2026-12-20.
 
 ## Verified
 
@@ -92,9 +92,21 @@ Source comparison at `bdd5fcd` found the audited application paths unchanged fro
 
 Phase 3C rechecked the same application paths at `5ba1c1d` against `07bb518`. [JwtStrategy](../../nest-server/src/auth/jwtstrategy.ts#L11) ignores expiration. [Nest payment verification](../../nest-server/src/course/course.service.ts#L519-L550) accepts request-supplied courses and calls enrollment after signature comparison. [Source review](../architecture/ARCHITECTURE_CONSISTENCY_REVIEW.md) preserves these gaps. Application understanding remains source-level.
 
-The [4A entry check](PROJECT_STATUS.md#phase-4a-entry-check) found all eight 3C documents outside the commit at `5ba1c1d`. The working files cover all 429 parent IDs. The [evaluation rules](../architecture/ai/EVALUATION_AND_OBSERVABILITY.md#independent-gates) distinguish retrieval cutoffs and memory precision denominators. Two 3C summaries contain filenames in place of those metrics. Source checks of routing, identity, lesson reads and payment verification leave application understanding unchanged.
+The [4A entry check](PROJECT_STATUS.md#phase-4a-entry-check) confirmed all eight documents committed at `0719f65`. Correction `15d63cc` restored the evaluation labels in two summaries. The audited application paths still match `07bb518`. Owner approval of 3C is recorded. The 4A review reconfirmed that [React subsection deletion](../../src/services/operations/courseDetailsAPI.js#L246-L261) uses POST while [Nest](../../nest-server/src/subsection/subsection.controller.ts#L75-L78) declares DELETE. [AuthModule](../../nest-server/src/auth/auth.module.ts#L25) configures one-day signing while the verifier ignores expiration. These are source observations.
+
+### Design example checks
+
+The [proposed SQLite schema](../design/foundation/AI_PERSISTENCE_AND_JOB_DESIGN.md) loaded in an isolated in-memory SQLite 3.50.4 database. Selected constraint failures, sequential job claims and integrity checks were exercised. No FastAPI service, application migration, concurrent worker or live provider was tested.
 
 ## Planned
+
+### Foundation and integration contracts
+
+The [4A migration proposal](../design/foundation/EXISTING_APPLICATION_MIGRATION_DESIGN.md) keeps one writer per coupled capability and checks current grants on media requests. Nest would own public commands, decisions and reconciliation. [Scoped REST](../design/foundation/SERVICE_INTEGRATION_CONTRACTS.md) would connect a private [FastAPI application](../design/foundation/FASTAPI_COMPONENT_DESIGN.md) using mutual TLS and short-lived Nest grants. [React streaming](../design/foundation/STREAMING_PROTOCOL_DESIGN.md) would use fetch with SSE frames, explicit controls and authorized snapshot recovery.
+
+### Durable AI work and provider admission
+
+Proposed SQLite writes bind run versions, ordered events, job fences and exclusion watermarks. The [provider interface](../design/foundation/LLM_PROVIDER_INTERFACE_DESIGN.md) would reserve every applicable quota dimension before dispatch and retain uncertain usage across restart. Live inference remains disabled. Local resource gates preserve the 5 GiB reserve and independent 4 s warm combined retrieval p95.
 
 ### Consolidated request and recovery flow
 
@@ -137,7 +149,7 @@ Local deployment permits qualified hosted generation. Prefer Gemini API for adul
 
 ## Unverified
 
-- ADR-007 through ADR-016 are accepted at design level. No model calls, account entitlement checks, workload measurements or real AI integrations were exercised. Gemini client eligibility and Langfuse deletion controls need explicit verification. Phase 3C approval and 4A authorization depend on committed baseline verification. Owner learning remains pending.
+- ADR-007 through ADR-016 are accepted at design level. No model calls, account entitlement checks, workload measurements or real AI integrations were exercised. Gemini client eligibility and Langfuse deletion controls need explicit verification. Phase 4A design review, owner learning confirmation and all application runtime evidence remain pending independently.
 - Scheduled workload profiles supplement representative integrated acceptance tests. Those tests remain required. Routing parity, service identity, AI outage isolation, immediate revocation, deletion-safe restore, local capacity and independent evaluation results need evidence.
 
 - Deployed backend selection, runtime startup, database/index state, live
@@ -155,6 +167,8 @@ Local deployment permits qualified hosted generation. Prefer Gemini API for adul
   launchers. Controlled runtime, provider terms and capacity, commercial refund and real-record retention policies, and owner learning confirmation remain open.
 
 ## Files to study
+
+- Begin with the [4A learning guide](../design/foundation/PHASE_4A_LEARNING_GUIDE.md). Compare the proposed contracts with the [failure and acceptance matrix](../design/foundation/FOUNDATION_SECURITY_AND_TEST_SPECIFICATION.md#acceptance-matrix) before evaluating implementation claims.
 
 - Start with the [3C walkthrough](../architecture/PHASE_3C_LEARNING_GUIDE.md), then compare [failure boundaries](../architecture/SECURITY_AND_FAILURE_BOUNDARIES.md) with the [six operating profiles](../architecture/DEPLOYMENT_AND_RESOURCE_PROFILES.md) and [verification register](../architecture/ARCHITECTURE_RISKS_AND_VERIFICATION.md).
 

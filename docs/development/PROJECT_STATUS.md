@@ -1,9 +1,9 @@
 # StudyNotion AI Project Status
 
-**Authorized phase** — Phase 3C baseline verification. Phase 4A is conditionally authorized and blocked as of 2026-12-20.
-**Engineering status** — [Phase 3C review](../architecture/ARCHITECTURE_CONSISTENCY_REVIEW.md) reported complete at documentation level on 2026-12-20. [Baseline verification](#phase-4a-entry-check) remains open. [Phase 3B engineering](../architecture/ai/AI_ARCHITECTURE.md) complete at architecture level on 2026-12-20. Owner accepted [ADR-007 through ADR-016](../architecture/ai/TECHNOLOGY_DECISION_MATRIX.md) with amendments to retrieval, GraphRAG and providers. Phase 3A engineering complete. The owner accepted [ADR-001 through ADR-006](../architecture/HIGH_LEVEL_ARCHITECTURE.md#decisions-for-review) with conditions on ADR-002, ADR-003 and ADR-006. Phase 2 engineering is complete with P2-01 through P2-12 and five clarifications approved. Phase 1A–1C remain accepted at source-audit level.
-**Owner learning status** — Phase 0, Phases 1A–1C, Phase 2, Phase 3A, Phase 3B and Phase 3C pending owner confirmation.
-**Authorization** — The owner approved 3C and authorized [4A](ROADMAP.md#phase-4--technical-design) subject to verification of the committed 3C documents and consistency checks. No design work has started. Each later subphase requires separate authorization.
+**Authorized phase** — Phase 4A — Foundation and Integration Contracts. Stopped for owner review on 2026-12-20.
+**Engineering status** — The nine [4A design documents](../design/foundation/FOUNDATION_TECHNICAL_DESIGN.md) are prepared for review. Phase 3C has owner architecture approval following [committed baseline verification](#phase-4a-entry-check). [Phase 3B engineering](../architecture/ai/AI_ARCHITECTURE.md) complete at architecture level on 2026-12-20. Owner accepted [ADR-007 through ADR-016](../architecture/ai/TECHNOLOGY_DECISION_MATRIX.md) with amendments to retrieval, GraphRAG and providers. Phase 3A engineering complete. The owner accepted [ADR-001 through ADR-006](../architecture/HIGH_LEVEL_ARCHITECTURE.md#decisions-for-review) with conditions on ADR-002, ADR-003 and ADR-006. Phase 2 engineering is complete with P2-01 through P2-12 and five clarifications approved. Phase 1A–1C remain accepted at source-audit level.
+**Owner learning status** — Phase 0, Phases 1A–1C, Phase 2, Phase 3A, Phase 3B, Phase 3C and Phase 4A pending owner confirmation.
+**Authorization** — Only [4A](ROADMAP.md#phase-4--technical-design) technical design is authorized. Phase 4B, later subphases, implementation, provider runs and deployment remain unauthorized.
 
 ## Phase 0 checklist
 
@@ -93,7 +93,7 @@
 - [x] Consolidate the [system](../architecture/CONSOLIDATED_SYSTEM_ARCHITECTURE.md), [eight workflows](../architecture/END_TO_END_WORKFLOWS.md), [security and failures](../architecture/SECURITY_AND_FAILURE_BOUNDARIES.md) and [six operating profiles](../architecture/DEPLOYMENT_AND_RESOURCE_PROFILES.md).
 - [x] Document [ADR risks and proof obligations](../architecture/ARCHITECTURE_RISKS_AND_VERIFICATION.md), [requirements coverage and Phase 4 scope](../architecture/PHASE_4_READINESS.md) and the [owner walkthrough](../architecture/PHASE_3C_LEARNING_GUIDE.md).
 - [x] Verify local links, 429 parent IDs by module and Mermaid rendering. No application behavior or provider qualification established.
-- [x] Record conditional owner approval of the consolidated architecture on 2026-12-20.
+- [x] Record owner approval of the [consolidated architecture](../architecture/CONSOLIDATED_SYSTEM_ARCHITECTURE.md) as the technical design baseline on 2026-12-20. The commit condition was satisfied at `15d63cc`. The original handoff describes its pre-review state.
 - [ ] Record separate owner confirmation of learning.
 - [ ] Verify parity, rights, protected delivery, provider eligibility, recovery, measured fit and integrated acceptance under later authorization.
 - [x] Record the owner's four-part [Phase 4 structure](ROADMAP.md#phase-4--technical-design) and conditional authorization of 4A alone.
@@ -101,7 +101,17 @@
 ## Phase 4A entry check
 
 - [x] Check the working files against revision 1. All 16 ADRs record acceptance. The 11 module ranges match all 429 unique [matrix](../audit/REQUIREMENT_TRACEABILITY_MATRIX.csv) IDs by module. Local links resolved and 14 architecture diagrams rendered. Audited application paths match `07bb518`.
-- [ ] Restore the damaged metric names in the [ADR-009 verification row](../architecture/ARCHITECTURE_RISKS_AND_VERIFICATION.md#decision-register-for-verification) and [acceptance evidence](../architecture/PHASE_4_READINESS.md#acceptance-evidence). Check `Recall@5`, `Recall@10`, `nDCG@10` and fixed `Precision@5` against [ADR-009](../architecture/adr/009-hybrid-retrieval.md), `FR-EO-005`, `FR-EO-012` and `NFR-013`.
-- [ ] Verify the corrected 3C baseline in Git and repeat the checks on that revision. At intake, local and remote `main` both pointed to Phase 3B `5ba1c1d`. All eight 3C architecture files were untracked and four development updates were uncommitted.
+- [x] Restore the damaged metric names in the [ADR-009 verification row](../architecture/ARCHITECTURE_RISKS_AND_VERIFICATION.md#decision-register-for-verification) and [acceptance evidence](../architecture/PHASE_4_READINESS.md#acceptance-evidence). Check `Recall@5`, `Recall@10`, `nDCG@10` and fixed `Precision@5` against [ADR-009](../architecture/adr/009-hybrid-retrieval.md), `FR-EO-005`, `FR-EO-012` and `NFR-013`.
+- [x] Verify all eight Phase 3C documents committed at `0719f65`. Local commit `15d63cc` restored only the two damaged metric summaries. Repeated the module, ADR, approval, application diff and metric checks on that revision. Verified 501 local link paths and rendered all 14 architecture diagrams. The earlier [entry blocker](DEVELOPMENT_LOG.md#2026-12-20--phase-4a-baseline-verification) is resolved.
 
-**Next gate** — Begin 4A only after the committed 3C baseline passes verification. 4B requires completed 4A design and separate owner authorization. Phase 0 fresh-client checks, controlled runtime evidence, credential remediation, commercial policy, retention, provider qualification and resource measurements remain open. See the [development log](DEVELOPMENT_LOG.md) for verification scope.
+## Phase 4A checklist
+
+- [x] Record explicit owner authorization for 4A only and verify the 3C baseline before design.
+- [x] Map existing paths, compatibility, identity, protected content, payment safety, credentials, cutover and recovery in the [migration proposal](../design/foundation/EXISTING_APPLICATION_MIGRATION_DESIGN.md).
+- [x] Specify the [private FastAPI release](../design/foundation/FASTAPI_COMPONENT_DESIGN.md), [REST contracts](../design/foundation/SERVICE_INTEGRATION_CONTRACTS.md) and [provider interfaces](../design/foundation/LLM_PROVIDER_INTERFACE_DESIGN.md).
+- [x] Specify [SQLite and durable jobs](../design/foundation/AI_PERSISTENCE_AND_JOB_DESIGN.md), [stream delivery](../design/foundation/STREAMING_PROTOCOL_DESIGN.md), [resource accounting](../design/foundation/FOUNDATION_TECHNICAL_DESIGN.md#resource-accounting), [security and acceptance cases](../design/foundation/FOUNDATION_SECURITY_AND_TEST_SPECIFICATION.md) and [learning checkpoints](../design/foundation/PHASE_4A_LEARNING_GUIDE.md).
+- [x] Check the document set, local references, cited IDs, JSON, diagrams and proposed SQLite examples. No implementation or runtime acceptance implied.
+- [ ] Record owner review of the proposed 4A design.
+- [ ] Record separate owner learning confirmation when supplied.
+
+**Next gate** — Stop for owner review. Phase 4B requires separate authorization. Phase 0 fresh-client checks, supported test environment, migration parity, credential remediation, protected delivery, rights, retention, commercial policy, provider qualification, resource measurements and integrated evidence remain open. No provider is enabled.
