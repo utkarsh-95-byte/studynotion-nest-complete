@@ -1,7 +1,7 @@
 # StudyNotion AI Project Status
 
 **Authorized phase** — Phase 3B, AI Architecture and Technology Selection, explicitly authorized on 2026-12-20.
-**Engineering status** — [Phase 3B proposal](../architecture/ai/AI_ARCHITECTURE.md) prepared for owner review. [ADR-007 through ADR-016](../architecture/ai/TECHNOLOGY_DECISION_MATRIX.md) remain proposed. Phase 3A engineering complete. The owner accepted [ADR-001 through ADR-006](../architecture/HIGH_LEVEL_ARCHITECTURE.md#decisions-for-review) with conditions on ADR-002, ADR-003 and ADR-006. Phase 2 engineering is complete with P2-01 through P2-12 and five clarifications approved. Phase 1A–1C remain accepted at source-audit level.
+**Engineering status** — [Phase 3B engineering](../architecture/ai/AI_ARCHITECTURE.md) complete at architecture level on 2026-12-20. Owner accepted [ADR-007 through ADR-016](../architecture/ai/TECHNOLOGY_DECISION_MATRIX.md) with amendments to retrieval, GraphRAG and providers. Phase 3A engineering complete. The owner accepted [ADR-001 through ADR-006](../architecture/HIGH_LEVEL_ARCHITECTURE.md#decisions-for-review) with conditions on ADR-002, ADR-003 and ADR-006. Phase 2 engineering is complete with P2-01 through P2-12 and five clarifications approved. Phase 1A–1C remain accepted at source-audit level.
 **Owner learning status** — Phase 0, Phases 1A–1C, Phase 2, Phase 3A and Phase 3B pending owner confirmation.
 **Authorization** — The 2026-12-20 authorization satisfies the [roadmap's 3B prerequisite](ROADMAP.md#phase-3--architecture) and covers proposals and evaluation only. Phase 3C has not started and requires separate owner authorization.
 
@@ -79,11 +79,12 @@
 ## Phase 3B checklist
 
 - [x] Verify the unchanged audited application paths at `bdd5fcd`, the working-tree 3A approvals and conditions, revision 1 across MOD-01–11 and P2-01 through P2-12.
-- [x] Prepare the [AI architecture and six interaction diagrams](../architecture/ai/AI_ARCHITECTURE.md), seven focused comparisons, the [decision matrix](../architecture/ai/TECHNOLOGY_DECISION_MATRIX.md), ten proposed ADRs and the [learning guide](../architecture/ai/PHASE_3B_LEARNING_GUIDE.md).
-- [x] Review [provider documentation](../architecture/ai/LLM_PROVIDER_EVALUATION.md) and local inventory. Check document links and requirement references, proposal status and diagram rendering.
-- [ ] Obtain owner decisions on ADR-007 through ADR-016. Keep approval separate from runtime evidence and authorization to implement.
+- [x] Prepare the [AI architecture and six interaction diagrams](../architecture/ai/AI_ARCHITECTURE.md), seven focused comparisons, the [decision matrix](../architecture/ai/TECHNOLOGY_DECISION_MATRIX.md), ten ADRs and the [learning guide](../architecture/ai/PHASE_3B_LEARNING_GUIDE.md).
+- [x] Review [provider documentation](../architecture/ai/LLM_PROVIDER_EVALUATION.md) and local inventory. Check document links and requirement references, initial proposal status and diagram rendering.
+- [x] Record acceptance of ADR-007 through ADR-016 with amendments to ADR-009, ADR-010 and ADR-014. Keep approval separate from runtime evidence and authorization to implement.
+- [x] Check amended decisions, retained conditions, references and six sequence structures against the approved scope. No runtime acceptance implied.
 - [ ] Verify provider eligibility and cost controls, rights, private data handling, deletion, local fit and [integrated scenarios](../architecture/ai/EVALUATION_AND_OBSERVABILITY.md#integrated-acceptance) under separately authorized work. No model or provider account was exercised.
 - [ ] Record Phase 3B learning confirmation when supplied.
 - [ ] Record separate Phase 3C authorization if granted.
 
-**Next gate** — Owner review of the ten Phase 3B proposals. Phase 0 fresh-client checks, controlled runtime evidence, credential remediation, commercial policy, retention, provider qualification and resource measurements remain open. See the [development log](DEVELOPMENT_LOG.md) for verification scope.
+**Next gate** — Owner learning confirmation and separate Phase 3C authorization remain pending. Phase 0 fresh-client checks, controlled runtime evidence, credential remediation, commercial policy, retention, provider qualification and resource measurements remain open. See the [development log](DEVELOPMENT_LOG.md) for verification scope.

@@ -1,6 +1,6 @@
 # StudyNotion AI System Understanding
 
-Current snapshot for Phase 3B proposal review on 2026-12-20.
+Current snapshot for Phase 3B owner approval on 2026-12-20.
 
 ## Verified
 
@@ -110,21 +110,25 @@ The [Phase 3A architecture](../architecture/HIGH_LEVEL_ARCHITECTURE.md) has owne
 
 The planned React surfaces share one assistant through Nest. A private FastAPI application coordinates scoped specialists. Use scoped REST by default for internal integration. Nest checks identity, resource, policy and direct human approval for sensitive effects. It owns test payment verification, per-line fulfillment, reconciliation and case state independently of AI availability. See [the purchase trace](../architecture/HIGH_LEVEL_ARCHITECTURE.md#communication-view).
 
-Phase 3B proposes [one Agno workflow](../architecture/ai/AGENT_ORCHESTRATION_OPTIONS.md) with bounded delegation and SQLite continuations. MCP and A2A remain deferred. An assistant checkpoint can resume a conversation. Only current Nest evidence can establish an order or support outcome.
+Phase 3B approves [one Agno workflow](../architecture/ai/AGENT_ORCHESTRATION_OPTIONS.md) with bounded delegation and SQLite continuations. MCP and A2A remain deferred. An assistant checkpoint can resume a conversation. Only current Nest evidence can establish an order or support outcome.
 
 ### Learning, memory and content
 
 The planned Nest learning domain keeps attempts and accepted plans separate from AI conversations and opt-in memory. Ingestion jobs produce versioned evidence. Current rights govern retrieval, playback, citations and history. Revocation and forgetting must survive replay and restore. [Ownership and lifecycle](../architecture/SERVICE_BOUNDARIES_AND_DATA_OWNERSHIP.md).
 
-Phase 3B proposes [staged processing](../architecture/ai/KNOWLEDGE_INGESTION_ARCHITECTURE.md) of authorized documents and audio, [hybrid retrieval with reviewed graph paths](../architecture/ai/GRAPHRAG_AND_RETRIEVAL_ARCHITECTURE.md) and [Mem0 behind consent checks](../architecture/ai/MEMORY_AND_TUTOR_ARCHITECTURE.md). The tutor suggests practice and feedback. Nest validates versioned attempts and records assistance separately from independent evidence.
+Phase 3B approves [staged processing](../architecture/ai/KNOWLEDGE_INGESTION_ARCHITECTURE.md) of authorized documents and audio, [hybrid retrieval with reviewed graph paths](../architecture/ai/GRAPHRAG_AND_RETRIEVAL_ARCHITECTURE.md) and [Mem0 behind consent checks](../architecture/ai/MEMORY_AND_TUTOR_ARCHITECTURE.md). The tutor suggests practice and feedback. Nest validates versioned attempts and records assistance separately from independent evidence.
+
+### Retrieval and graph evidence
+
+FastAPI will fuse scoped BM25 and single-owner Qdrant results with RRF. Compare local BGE against qualified Gemini Embeddings in separate generations. Enable cross-encoding selectively after benchmarking. Demonstrate grounded multi-hop retrieval through Neo4j/Cypher on demand. SQLite adjacency serves the lean profile from the same reviewed MOD-02 revision.
 
 ### Provider use and quality checks
 
-The [provider proposal](../architecture/ai/LLM_PROVIDER_EVALUATION.md) keeps live routes disabled pending qualification. [Security checks](../architecture/ai/AI_SECURITY_ARCHITECTURE.md) apply independently of optional detectors. [Evaluation](../architecture/ai/EVALUATION_AND_OBSERVABILITY.md) separates deterministic assertions, actual RAGAS scores and redacted Langfuse traces from Nest business audit.
+Local deployment permits qualified hosted generation. Prefer Gemini API for adult-only synthetic demos, then Groq GPT-OSS as comparator. The [provider evaluation](../architecture/ai/LLM_PROVIDER_EVALUATION.md) keeps live routes disabled pending qualification. [Security checks](../architecture/ai/AI_SECURITY_ARCHITECTURE.md) apply independently of optional detectors. [Evaluation](../architecture/ai/EVALUATION_AND_OBSERVABILITY.md) separates deterministic assertions, actual RAGAS scores and redacted Langfuse traces from Nest business audit.
 
 ## Unverified
 
-- ADR-007 through ADR-016 await owner review. No model calls, account entitlement checks, workload measurements or real AI integrations were exercised. Gemini client eligibility and Langfuse deletion controls need explicit verification. Phase 3C remains unauthorized.
+- ADR-007 through ADR-016 are accepted at design level. No model calls, account entitlement checks, workload measurements or real AI integrations were exercised. Gemini client eligibility and Langfuse deletion controls need explicit verification. Phase 3C remains unauthorized.
 - Scheduled workload profiles supplement representative integrated acceptance tests. Those tests remain required. Routing parity, service identity, AI outage isolation, immediate revocation, deletion-safe restore, local capacity and independent evaluation results need evidence.
 
 - Deployed backend selection, runtime startup, database/index state, live
@@ -143,7 +147,7 @@ The [provider proposal](../architecture/ai/LLM_PROVIDER_EVALUATION.md) keeps liv
 
 ## Files to study
 
-- Follow the [3B learning sequence](../architecture/ai/PHASE_3B_LEARNING_GUIDE.md) from the existing course, player and checkout functions to the [six proposed interactions](../architecture/ai/AI_ARCHITECTURE.md#six-proposed-interactions). Use the [ten decisions](../architecture/ai/TECHNOLOGY_DECISION_MATRIX.md) to compare alternatives and identify what would change each choice.
+- Follow the [3B learning sequence](../architecture/ai/PHASE_3B_LEARNING_GUIDE.md) from the existing course, player and checkout functions to the [six planned interactions](../architecture/ai/AI_ARCHITECTURE.md#six-planned-interactions). Use the [ten decisions](../architecture/ai/TECHNOLOGY_DECISION_MATRIX.md) to compare alternatives and identify what would change each choice.
 
 - Use the [Phase 3A guide](../architecture/PHASE_3A_LEARNING_GUIDE.md) to trace `getFullCourseDetails`, `verifyPayment` and `enrollStudents` into the proposed access and recovery boundaries. Compare [alternatives](../architecture/ARCHITECTURE_ALTERNATIVES.md) before reviewing the ADRs.
 

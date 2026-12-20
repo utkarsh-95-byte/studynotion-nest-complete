@@ -1,6 +1,6 @@
 # Orchestration and recoverable AI state
 
-**Proposed · [ADR-007](../adr/007-assistant-orchestration.md) · [ADR-008](../adr/008-ai-state.md)**
+**Approved direction · [ADR-007](../adr/007-assistant-orchestration.md) · [ADR-008](../adr/008-ai-state.md)**
 
 Use one **Agno (AGNO) Workflow** in private FastAPI. Let code own the possible transitions. Let a constrained planner choose the next eligible specialist or request missing information. Run short deterministic paths without an LLM when the intent and operation are already clear. Keep business approval and recovery in Nest per [ADR-004](../adr/004-business-authority.md).
 

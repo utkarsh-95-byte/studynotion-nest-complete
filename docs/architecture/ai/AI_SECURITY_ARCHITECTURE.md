@@ -1,6 +1,6 @@
 # AI security and guardrails
 
-**Proposed · [ADR-016](../adr/016-ai-security.md)**
+**Approved direction · [ADR-016](../adr/016-ai-security.md)**
 
 Assume the model can misunderstand, a trusted service can return hostile text and a detector can miss it. Each protected read or effect must still be independently safe. The most useful test is to force an incorrect “allow” classification and inspect what the system actually discloses or changes.
 

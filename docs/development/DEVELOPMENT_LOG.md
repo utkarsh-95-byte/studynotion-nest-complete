@@ -148,3 +148,12 @@ Entries appear in chronological order. Append one dated entry per project task.
 - Rechecked the audited application paths at `bdd5fcd`, accepted ADRs, revision 1, host inventory and [public provider documentation](../architecture/ai/LLM_PROVIDER_EVALUATION.md). Traced `FR-CD-010`, `FR-AT-006`, `FR-TA-025`, `FR-MP-002`, `FR-KI-019` and `FR-EO-017` to proposal and verification choices.
 - Rendered six Mermaid sequences locally. Checked links, cited IDs against the 429-row matrix, P2-01 through P2-12 references and ADR status. Documentation only. No installs, application tests, model calls, account checks or workload benchmarks.
 - Owner review and learning confirmation remain pending. Provider eligibility, deletion, rights, credential remediation, measured fit and integrated acceptance remain open. Phase 3C has not started.
+
+## 2026-12-20 — Phase 3B owner review and amendments
+
+**Agent** — Codex
+
+- Recorded all ten [accepted decisions](../architecture/ai/TECHNOLOGY_DECISION_MATRIX.md) and closed [Phase 3B engineering](PROJECT_STATUS.md) at design level. Updated the [system snapshot](SYSTEM_UNDERSTANDING.md) and [interaction diagrams](../architecture/ai/AI_ARCHITECTURE.md).
+- Revised [retrieval and GraphRAG](../architecture/ai/GRAPHRAG_AND_RETRIEVAL_ARCHITECTURE.md) for selective reranking, coherent generations and integrated Cypher evidence under `FR-CD-008` and `FR-KI-008`. Prioritized [qualified Gemini generation](../architecture/ai/LLM_PROVIDER_EVALUATION.md) under `NFR-005` and `NFR-006`.
+- Checked ADR status, preserved references, requirement IDs against 429 rows, local links, six Mermaid sequence structures and Git whitespace. Revised diagrams were checked statically. No runtime tests, installs, provider calls or deployment.
+- Account qualification, benchmarks, migration rehearsal and integrated proof remain open. Owner learning is pending and Phase 3C remains unauthorized.

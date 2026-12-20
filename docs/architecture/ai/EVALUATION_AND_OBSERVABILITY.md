@@ -1,6 +1,6 @@
 # Evaluation and observability
 
-**Proposed · [ADR-015](../adr/015-evaluation-observability.md) · No suites executed**
+**Approved direction · [ADR-015](../adr/015-evaluation-observability.md) · No suites executed**
 
 A fluent answer can cite the wrong lesson. A perfect retrieval score can coexist with a duplicate enrollment. Keep four questions separate. Did the system uphold mandatory rules? Did it solve the task? Which evidence or tool affected the outcome? What did it cost in time, quota and resources?
 
@@ -73,7 +73,7 @@ Use [MOD-11](../../requirements/11_COURSE_CONTENT_AND_KNOWLEDGE_INGESTION(1).md)
 - ≥5 clips totaling ≥30 minutes, 10 digital documents, ≥30 reviewed time/page anchors, ≥30 labeled retrieval queries including ≥5 unanswerable, ≥50 labeled entities and ≥30 relationships. Include ≥10 ingestion attacks and ≥10 benign controls contributing to the global suites. Review every critical case. Separate clean English from noisy or mixed-language samples.
 - Target word error rate (substitutions + deletions + insertions divided by reference words) ≤20% on clean English, term recall ≥85%, ≥90% timestamps within ±5 s, ≥95% digital text coverage and ≥95% page accuracy. Require every active chunk mapped and every active anchor valid.
 - Target entity precision ≥90%, recall ≥80%, relationship precision ≥85%, reviewed claim citation support ≥90%, healthy admitted job technical completion ≥95%. Separate rejects, failures and blocked jobs. Verify cycle checks, safe replay, cancellation, supersession and restore independently.
-- Pair fixed, recursive and semantic segmentation. Compare lexical, dense, RRF, reranked and graph variants on identical authorized queries. Trace one decisive multi-hop path absent from ordinary results. Report failures and cost even if the more complex method loses.
+- Pair fixed, recursive and semantic segmentation. Compare lexical, dense, RRF, reranked and graph variants on identical authorized queries. Compare simple reranking with selective cross-encoding and BGE with separately qualified Gemini Embeddings. Require the [FastAPI and Neo4j demonstration](GRAPHRAG_AND_RETRIEVAL_ARCHITECTURE.md#educational-graph) against SQLite and graph-off controls. Trace one decisive multi-hop path absent from ordinary results. Report failures and cost even if the more complex method loses.
 
 ## Tracing and budgets
 

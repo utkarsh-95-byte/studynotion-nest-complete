@@ -1,10 +1,10 @@
-# StudyNotion AI architecture for owner review
+# StudyNotion AI architecture
 
-**Phase 3B · Proposed · 2026-12-20 · Requirements revision 1**
+**Phase 3B · Approved direction · 2026-12-20 · Requirements revision 1**
 
 A student can ask why a course fits, practice a prerequisite and ask to buy it in the same conversation. Only NestJS can decide which lesson to show, record a validated attempt or act on the student's direct approval. If the model disappears halfway through, the student can still find the order and the attempt.
 
-Start with the [ten decisions and their alternatives](TECHNOLOGY_DECISION_MATRIX.md). Each row links to a proposed ADR and its verification needs. Use the [learning guide](PHASE_3B_LEARNING_GUIDE.md) to challenge the choices. This proposal allocates responsibilities and candidate technologies. Contracts, schemas, implementation, provider use and Phase 3C are outside its scope.
+Start with the [ten decisions and their alternatives](TECHNOLOGY_DECISION_MATRIX.md). Each row links to an accepted ADR and its verification needs. Use the [learning guide](PHASE_3B_LEARNING_GUIDE.md) to challenge the choices. This design allocates responsibilities and candidate technologies. Contracts, schemas, implementation, provider use and Phase 3C are outside its scope.
 
 ## Architecture in one request
 
@@ -35,7 +35,9 @@ At intake `main/bdd5fcd28e9fe4236fca2305b95a95ec4c61a375` the accepted Phase 3A 
 - R-05–08 offer checkout presentation, contact forms, cards and human chat patterns. [Checkout verification and enrollment](../../../nest-server/src/course/course.service.ts#L519-L633) lack the required durable terms, capture and fulfillment proof. [Course checkout cart reset](../../../src/services/operations/studentFeaturesAPI.js#L245-L261) needs purchased-only behavior. Do not expose these mutations as tools.
 - R-09–10 offer test and module structure. The [gap register](../../audit/IMPLEMENTATION_GAP_REGISTER.md) and [blockers](../../audit/AUDIT_DECISIONS_AND_BLOCKERS.md) carry forward identity, authorization, data quality, routing, credential remediation, supported toolchain and integration work. Neither earlier syntax checks nor this document review establishes runtime readiness.
 
-## Six proposed interactions
+<a id="six-proposed-interactions"></a>
+
+## Six planned interactions
 
 Each sequence shows logical responsibilities. The actor can switch surfaces without acquiring new permissions. Labels describe intent, leaving transport details, storage layout and step contracts open.
 
@@ -48,7 +50,7 @@ sequenceDiagram
     participant N as Nest access and relay
     participant A as FastAPI tutor
     participant R as Retrieval
-    participant M as Qualified model
+    participant M as Qualified model adapter
     S->>U: Ask about the example at 07:30
     U->>N: Submit question and<br/>lesson reference
     N->>N: Check identity, course,<br/>lesson and source rights
@@ -59,6 +61,7 @@ sequenceDiagram
         A->>R: Search permitted<br/>active versions only
         R-->>A: Ranked spans and<br/>verified anchors
         A->>N: Recheck evidence<br/>scope before use
+        A->>A: Check task capability, data rights<br/>and reserved zero-cost quota
         alt Sufficient evidence and allowed processing
             A->>M: Minimized permitted<br/>spans and question
             M-->>A: Draft with candidate<br/>references
@@ -82,20 +85,29 @@ sequenceDiagram
 sequenceDiagram
     actor S as Student
     participant N as Nest via React
-    participant A as Discovery specialist
-    participant R as Hybrid retrieval
-    participant G as Reviewed graph
+    participant A as FastAPI discovery
+    participant R as BM25 and Qdrant
+    participant G as Neo4j on demand
+    participant M as Qualified generator
     S->>N: Find a React path<br/>within a strict budget
     N->>A: Scoped goal, constraints<br/>and owned resources
     A->>R: Search public catalogue<br/>and permitted resources
-    R-->>A: Fused and reranked<br/>course candidates
-    A->>G: Link concepts and traverse<br/>permitted prerequisites
-    G-->>A: Evidence paths, missing<br/>links and bounds reached
+    R-->>A: RRF candidates with<br/>selective reranking
+    A->>G: Bounded Cypher over<br/>reviewed prerequisites
+    G-->>A: Versioned paths, anchors<br/>and traversal limits
     A->>N: Verify course identities,<br/>access, prices and effort
     N-->>A: Current facts and unknowns
     A->>A: Check full mandatory order,<br/>gaps and distinct costs
     alt Feasible supported path
-        A-->>N: Explain changed order<br/>with graph evidence
+        alt Eligible model and permitted evidence
+            A->>M: Minimized paths and anchors<br/>under reserved quota
+            M-->>A: Draft grounded explanation
+            A->>A: Check claims against traversed hops
+        else No qualified route
+            A->>A: Mark generation blocked<br/>retain verified path only
+        end
+        A-->>N: Verified order with citations<br/>and generation status
+        N->>N: Recheck grants and graph revision
         N-->>S: Accessible roadmap<br/>and cost estimate
         S->>N: Accept saved path<br/>or material change
         N->>N: Validate and save<br/>owned revision
@@ -105,7 +117,7 @@ sequenceDiagram
     end
 ```
 
-`FR-CD-002`, `FR-CD-008`, `FR-CD-010`–`FR-CD-013`. The [worked example](GRAPHRAG_AND_RETRIEVAL_ARCHITECTURE.md#what-the-graph-changes) demonstrates what the second hop adds. Saving a plan never initiates payment.
+`FR-CD-002`, `FR-CD-008`, `FR-CD-010`–`FR-CD-013`. The [worked example](GRAPHRAG_AND_RETRIEVAL_ARCHITECTURE.md#what-the-graph-changes) illustrates the required comparison. Test the same revision with SQLite adjacency for low-resource use. Only integrated FastAPI and Neo4j evidence can close the Cypher demonstration. Saving a plan never initiates payment.
 
 ### 3. Adaptive tutoring with durable evidence
 
@@ -196,7 +208,7 @@ sequenceDiagram
     N->>N: Verify publisher opt-in,<br/>version and allowed uses
     N->>J: Admit authorized generation
     J->>J: Isolate, validate,<br/>parse or transcribe
-    J->>D: Stage spans, indexes<br/>and candidate edges
+    J->>D: Stage matching encoder and<br/>index versions plus candidate edges
     D-->>J: Coverage and<br/>integrity evidence
     J-->>N: Report validation and<br/>proposed generation
     V->>N: Review activation, previews<br/>and prerequisite evidence
@@ -258,4 +270,4 @@ sequenceDiagram
 
 Host inventory on 2026-12-20 showed eight logical CPUs, integrated Intel UHD graphics, 7.8 GiB RAM and about 31.2 GiB free on C. WSL configuration declares 3 GB, four processors and 2 GB swap. Node reported v18.20.8. These are inventory observations. No resident set, throughput, provider account or workload was tested.
 
-Prefer an interactive profile with one small local encoder, embedded stores and a qualified model if available. Schedule ASR, alternative graph engines and full evaluation separately. Measure the [integrated scenarios](EVALUATION_AND_OBSERVABILITY.md#integrated-acceptance) with real components before claiming fit. Keep unsupported capabilities visibly incomplete. Review [ADR-007 through ADR-016](TECHNOLOGY_DECISION_MATRIX.md) individually. No decision below the accepted 3A baseline has owner approval yet.
+Keep local deployment independent of inference location. Prefer qualified zero-cost Gemini API generation with Groq GPT-OSS secondary. Block affected tasks without a qualified route. Start with local BGE and a single owner per Qdrant path. Schedule the integrated FastAPI and Neo4j demonstration, ASR and full evaluation in separate windows if needed. Measure the [integrated scenarios](EVALUATION_AND_OBSERVABILITY.md#integrated-acceptance) before claiming fit.

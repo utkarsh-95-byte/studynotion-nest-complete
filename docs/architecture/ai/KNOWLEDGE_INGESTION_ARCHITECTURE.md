@@ -1,6 +1,6 @@
 # Knowledge ingestion, publication and revocation
 
-**Proposed · [ADR-011](../adr/011-knowledge-ingestion.md)**
+**Approved direction · [ADR-011](../adr/011-knowledge-ingestion.md)**
 
 A course can be published and playable while its transcript is awaiting review. An instructor's correction can invalidate a tutor citation before replacement search results are ready. Keep conventional publication, processing permission, approved AI generation and student access as independent decisions.
 
@@ -35,10 +35,10 @@ Nest owns the authoritative source decision and tracks requested versus acknowle
 
 | Option | Why consider it | Limit and verification |
 | --- | --- | --- |
-| [whisper.cpp](https://github.com/ggml-org/whisper.cpp) tiny/base multilingual on CPU | Proposed ASR baseline. The project's model table estimates ~273/388 MB memory respectively. Compare quantization, terminology and timestamp quality. | Native tool, codec and model provenance, safe termination and temporary-file handling. Those estimates exclude our other processes. |
+| [whisper.cpp](https://github.com/ggml-org/whisper.cpp) tiny/base multilingual on CPU | Initial ASR baseline. The project's model table estimates ~273/388 MB memory respectively. Compare quantization, terminology and timestamp quality. | Native tool, codec and model provenance, safe termination and temporary-file handling. Those estimates exclude our other processes. |
 | [faster-whisper](https://github.com/SYSTRAN/faster-whisper) CPU INT8 | Python integration and batching. Compare on identical audio if build compatibility or quality favors it. | CTranslate2, Python wheel support and batch memory need tests. Published benchmarks use other machines. |
 | [Groq Whisper](https://console.groq.com/docs/rate-limits) | Off-host ASR could save local CPU on separately authorized public fixtures. | Request, audio and file limits, retention, transfer and retry accounting. Never send protected audio by default. Manual transcripts preserve partial utility if automatic ASR is blocked. |
-| Private local files behind current Nest authorization | Proposed fixture storage. Support authenticated range reads and seek without permanent bearer links. | Disk, bandwidth and backup work. Prove denial on every new request, including old links. Local storage alone does not provide disaster recovery. |
+| Private local files behind current Nest authorization | Initial fixture storage. Support authenticated range reads and seek without permanent bearer links. | Disk, bandwidth and backup work. Prove denial on every new request, including old links. Local storage alone does not provide disaster recovery. |
 | Existing media provider or object storage | Reuse upload and delivery concepts from [SubsectionService](../../../nest-server/src/subsection/subsection.service.ts#L41) and [player](../../../src/components/core/ViewCourse/VideoDetails.jsx#L185). | Existing URL playback cannot establish private revocation. Verify rights, range enforcement, provider copies, egress and enforceable ₹0 caps. Short link lifetimes alone cannot meet immediate denial. |
 
 ## Change handling and recovery

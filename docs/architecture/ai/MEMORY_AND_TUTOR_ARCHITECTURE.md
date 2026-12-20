@@ -1,6 +1,6 @@
 # Memory, learning evidence and adaptive tutoring
 
-**Proposed · [ADR-012](../adr/012-personalization-memory.md) · [ADR-013](../adr/013-tutor-evidence.md)**
+**Approved direction · [ADR-012](../adr/012-personalization-memory.md) · [ADR-013](../adr/013-tutor-evidence.md)**
 
 When a student asks “quiz me on my weak topics”, start from authorized learning evidence. A saved preference can shape the examples. Turning off personalization must leave the quiz, progress and current conversation usable.
 
@@ -22,7 +22,7 @@ Case histories and payment records also stay in their owning Nest domains. “Co
 
 | Candidate | Advantages | Costs and disposition |
 | --- | --- | --- |
-| [Mem0 OSS library](https://docs.mem0.ai/open-source/overview) behind one policy module | Semantic recall across differently worded requests, shared integration across specialists, experience with real add, scoped search, get, update and delete. | Proposed under `FR-MP-002`. Configure a private persistent Qdrant location separate from course indexes and protected history storage. Override default hosted models, temporary paths and automatic inference. Verify all local adapters, background behavior and deletion surfaces. |
+| [Mem0 OSS library](https://docs.mem0.ai/open-source/overview) behind one policy module | Semantic recall across differently worded requests, shared integration across specialists, experience with real add, scoped search, get, update and delete. | Selected under `FR-MP-002`. Configure a private persistent Qdrant location with one process owner, separate from course indexes and protected history storage. Override default hosted models, temporary paths and automatic inference. Verify all local adapters, background behavior and deletion surfaces. |
 | Structured preferences in a small local store | Cheap exact lookup, direct edits and transparent precedence. Strong comparison for a small number of explicit settings. | Weak paraphrase recall. Use as a benchmark or limited conventional settings only. Replacing Mem0 would require a requirement decision. |
 | Custom vector retrieval plus provenance | Precise control over scoring and storage. | Reimplements semantic lifecycle and history handling. Use only for an isolated comparison. A second live memory engine risks conflicting corrections. |
 | Framework memory or full transcript replay | Low initial setup for short tasks. | Unscoped history increases token use and can revive deleted facts. Disable parallel long-term stores. Use bounded conversation context independently. |

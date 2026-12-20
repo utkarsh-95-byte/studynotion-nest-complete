@@ -1,8 +1,8 @@
 # Phase 3B learning guide
 
-**Owner learning pending.** These are reading and reasoning exercises. The AI flows are proposals. No exercise requires installing packages, calling a model or touching a payment account.
+**Owner learning pending.** These are reading and reasoning exercises. The approved flows await implementation and verification. No exercise requires installing packages, calling a model or touching a payment account.
 
-Start with the [decision matrix](TECHNOLOGY_DECISION_MATRIX.md) and [six interactions](AI_ARCHITECTURE.md#six-proposed-interactions). For each decision, explain the problem in the existing application, the proposed control, the strongest alternative and one measurement that could change your vote.
+Start with the [decision matrix](TECHNOLOGY_DECISION_MATRIX.md) and [six interactions](AI_ARCHITECTURE.md#six-planned-interactions). For each decision, explain the problem in the existing application, the approved control, the strongest alternative and one measurement that could change the choice.
 
 ## 1. Reconstruct the boundaries from source
 
@@ -15,12 +15,12 @@ Use the working tree based on `bdd5fcd`. Follow the functions in order. The [sou
 
 ## 2. Study decisions in dependency order
 
-| Order and proposed ADR | Learn before approving | Explain using StudyNotion |
+| Order and accepted ADR | Study focus | Explain using StudyNotion |
 | --- | --- | --- |
 | 1 · [016 Security](../adr/016-ai-security.md) | Authentication, resource authorization, purpose, approval, stale checks and indirect injection | A paid lesson contains text suggesting a refund. Trace the deterministic checks that deny it even if the detector says allow. |
 | 2 · [008 AI state](../adr/008-ai-state.md) | Checkpoints, single-writer contention, stale work, idempotency and restore | Draw the order and the assistant wait separately. Delete the chat while checkout is pending. Identify what still needs reconciliation. |
 | 3 · [007 Orchestration](../adr/007-assistant-orchestration.md) | Conditional workflows, explicit state graphs, delegation limits and cancellation | Compare a direct order-status lookup with discovery plus purchase. Identify where a model adds value and where a fixed operation suffices. |
-| 4 · [014 Providers](../adr/014-model-providers.md) | Context limits, token accounting, privacy, retention, client eligibility and quota reservation | Explain how a 131k context model could reject a 9k request under an 8k-per-minute pool. State which provider facts require account evidence. |
+| 4 · [014 Providers](../adr/014-model-providers.md) | Context limits, token accounting, privacy, retention, client eligibility and quota reservation | Explain how a 131k context model could reject a 9k request under an 8k-per-minute pool. Explain why a Gemini subscription cannot qualify the API and when a public launch requires fresh review. |
 | 5 · [011 Ingestion](../adr/011-knowledge-ingestion.md) | ASR alignment, chunk boundaries, immutable versions, staged activation and deletion | Trace a corrected negation from transcript to graph evidence and quiz. Explain what must disappear immediately and what can be rebuilt later. |
 | 6 · [009 Retrieval](../adr/009-hybrid-retrieval.md) | BM25, embedding compatibility, RRF, cross-encoders and filtered recall | Compare an exact framework name with a paraphrase. Calculate the [two-list example](GRAPHRAG_AND_RETRIEVAL_ARCHITECTURE.md#retrieval-plan) and explain a case where reranking loses the right result. |
 | 7 · [010 GraphRAG](../adr/010-educational-graph.md) | Entity linking, directed dependencies, Cypher traversal, cycle detection and topological order | Draw the [closures example](GRAPHRAG_AND_RETRIEVAL_ARCHITECTURE.md#what-the-graph-changes). Remove one edge and predict which source, recommendation and claim should change. |
@@ -55,7 +55,7 @@ Return precision is 2/2, fixed Precision@5 is 2/5 and judge coverage is 18/20. T
 3. How can a filter applied after vector search damage both authorization and recall? How would you test hidden-source leakage?
 4. Why can two 384-dimensional encoders require a complete reindex? How do you change models without mixing generations?
 5. How do you distinguish a cycle from two paths sharing a prerequisite? What can you claim when traversal hits a bound?
-6. Which experiment proves a graph changed grounding? Which result would justify moving from adjacency to Neo4j?
+6. Which experiment proves a graph changed grounding? How would you compare integrated Cypher with adjacency after an edge is revoked?
 7. How do you prevent a delayed job or stale snapshot from restoring a withdrawn transcript or forgotten preference?
 8. Why might a rubric have low normalized error and poor agreement on a critical criterion? Which result should the learner see?
 9. How do you separate provider first-token latency, safety buffering and visible response latency? Which metric exposes a slow client?
@@ -63,4 +63,4 @@ Return precision is 2/2, fixed Precision@5 is 2/5 and judge coverage is 18/20. T
 
 ## Review checkpoint
 
-For each ADR, state whether you would accept, condition, defer or decline it. Name one unresolved risk, a representative verification case and what evidence would reverse your position. The owner records learning confirmation separately from decision approval. [Project status](../../development/PROJECT_STATUS.md) retains the outstanding gates. Phase 3C needs separate authorization.
+For each ADR, explain the accepted direction and any fallback conditions. Name one unresolved risk, a representative verification case and what evidence would reverse your position. The owner records learning confirmation separately from decision approval. [Project status](../../development/PROJECT_STATUS.md) retains the outstanding gates. Phase 3C needs separate authorization.
