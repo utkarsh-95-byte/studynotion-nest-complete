@@ -52,7 +52,6 @@ export class AuthService {
             return {
                 success: true,
                 message: `OTP Sent Successfully`,
-                otp,
             }
           
     }
@@ -66,10 +65,12 @@ export class AuthService {
               accountType,
               otp,
               confirmPassword,
-              contactNumber
             } = info
 
-             if (
+             if (!['Student', 'Instructor'].includes(accountType)) {
+              throw new HttpException('Invalid account type', HttpStatus.BAD_REQUEST);
+            }
+            if (
               !firstName ||
               !lastName ||
               !email ||
@@ -104,7 +105,7 @@ export class AuthService {
         
              // Find the most recent OTP for the email
             const response = await this.otpService.findOne( email )
-            console.log(response)
+
             if (response.length === 0) {
               // OTP not found for the email
               return {
@@ -121,7 +122,7 @@ export class AuthService {
         
     
             const hashedPassword=await bcrypt.hash(password,10);
-            console.log(hashedPassword);
+
             // Create the user
             let approved:any = accountType;
             approved === "Instructor" ? (approved = false) : (approved = true)
@@ -138,7 +139,6 @@ export class AuthService {
               firstName,
               lastName,
               email,
-              contactNumber,
               password: hashedPassword,
               accountType,
               approved,
@@ -149,20 +149,20 @@ export class AuthService {
             
             return{
               success: true,
-              user,
+              user: { _id: user._id, firstName, lastName, email, accountType },
               message: "User registered successfully",
             }
     
 }
      async validateUser(email: string, password: string): Promise<any> {
     const user:any = await this.UserModel.findOne({email});
-    if (!user) throw new UnauthorizedException('User not found');
+    if (!user || user.active === false || user.approved === false) throw new UnauthorizedException('Invalid credentials');
 
     const isMatch = await bcrypt.compare(password, user.password);
-    if (!isMatch) throw new UnauthorizedException('Invalid password');
+    if (!isMatch) throw new UnauthorizedException('Invalid credentials');
 
     // remove sensitive fields
-    const { password: _, ...result } = user.toObject();
+    const { password: _, token: _resetToken, resetPasswordExpires: _resetExpiry, ...result } = user.toObject();
     return result;
   }
 
@@ -234,26 +234,24 @@ export class AuthService {
            message: "Password and Confirm Password Does not Match",
          }
        }
-       console.log(token)
-       const userDetails:any = await this.UserModel.findOne( {token} )
+
+       if (typeof token !== "string" || !/^[a-f0-9]{40}$/.test(token) || typeof password !== "string" || !password) {
+         throw new HttpException("Invalid reset request", HttpStatus.BAD_REQUEST);
+       }
+       const reset = { token, resetPasswordExpires: { $gt: new Date() } };
+       const userDetails = await this.UserModel.findOne(reset)
        if (!userDetails) {
          return {
            success: false,
            message: "Token is Invalid",
          }
        }
-      //  if (!(userDetails.resetPasswordExpires > Date.now())) {
-      //    return {
-      //      success: false,
-      //      message: `Token is Expired, Please Regenerate Your Token`,
-      //    }
-      //  }
        const encryptedPassword = await bcrypt.hash(password, 10)
-       await this.UserModel.updateOne(
-         { token: token },
-         { password: encryptedPassword },
-         
-       )
+       const result = await this.UserModel.updateOne(reset, {
+         $set: { password: encryptedPassword },
+         $unset: { token: "", resetPasswordExpires: "" },
+       });
+       if (!result.modifiedCount) throw new UnauthorizedException("Invalid reset token");
        return{
          success: true,
          message: `Password Reset Successful`,
@@ -282,8 +280,7 @@ export class AuthService {
           },
           { returnDocument: 'after' } as any
         )
-        console.log("DETAILS", updatedDetails)
-    
+
         const protocol = req.protocol;
         const host = req.hostname;
 

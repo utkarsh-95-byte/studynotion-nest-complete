@@ -1,6 +1,14 @@
 # Phase 6 implementation roadmap
 
-**Proposal for owner review · 2026-12-21.** Phase 5 is planning only. No Phase 6 authorization. Start at the [M01 specification and future prompt](M01_EXECUTION.md). Use the [dependency graph and design key](IMPLEMENTATION_DEPENDENCIES.md), [ordered sessions](IMPLEMENTATION_TASK_BACKLOG.md), [setup and owner gates](ENVIRONMENT_AND_OWNER_ACTIONS.md), [test plan](IMPLEMENTATION_VERIFICATION_PLAN.md), [agent workflow](CODING_AGENT_WORKFLOW.md) and [learning labs](IMPLEMENTATION_LEARNING_PLAN.md) together.
+**Owner-approved planning baseline · 2026-12-21.** Phase 6 Session A alone is authorized. Start at the [M01 execution specification](M01_EXECUTION.md). Use the [dependency graph and design key](IMPLEMENTATION_DEPENDENCIES.md), [ordered sessions](IMPLEMENTATION_TASK_BACKLOG.md), [setup and owner gates](ENVIRONMENT_AND_OWNER_ACTIONS.md), [test plan](IMPLEMENTATION_VERIFICATION_PLAN.md), [agent workflow](CODING_AGENT_WORKFLOW.md) and [learning labs](IMPLEMENTATION_LEARNING_PLAN.md) together.
+
+## Conventional sessions
+
+- **A** covers environment, core migration, identity and protected delivery through M01.
+- **B** covers conventional commerce, payments, refunds, enrollment, account and support. Validate the business components underlying M06 and M09 under separate authorization. Razorpay containment remains a prerequisite to provider verification.
+- **C** covers remaining conventional migration, frontend integration, security, regression and AI readiness under separate authorization.
+
+These sessions organize conventional work. The M01?M11 dependency order, planned AI slices, requirement ownership, policy approvals and verification duties remain in effect.
 
 ## How to use this plan
 

@@ -1,13 +1,15 @@
-// src/utils/razorpay.ts
-// import * as Razorpay from 'razorpay';
-const Razorpay = require('razorpay');
+import { ServiceUnavailableException } from '@nestjs/common';
+import Razorpay = require('razorpay');
 
-// export const instance = new Razorpay({
-//   key_id: process.env.RAZORPAY_KEY??"rzp_test_FygXdONEKJQmc4",
-//   key_secret: process.env.RAZORPAY_SECRET??"izuUw55xkODUArlToWw6gmHK",
-// });
+export function requireTestPayments() {
+  const keyId = process.env.RAZORPAY_KEY;
+  const secret = process.env.RAZORPAY_SECRET;
+  if (process.env.RAZORPAY_ENABLED !== 'true' || !keyId?.startsWith('rzp_test_') || !secret) {
+    throw new ServiceUnavailableException('Test payments are disabled');
+  }
+  return { key_id: keyId, key_secret: secret };
+}
 
-export const instance = new Razorpay({
-  key_id: "rzp_test_FygXdONEKJQmc4",
-  key_secret: "izuUw55xkODUArlToWw6gmHK",
-});
+export function paymentClient() {
+  return new Razorpay(requireTestPayments());
+}

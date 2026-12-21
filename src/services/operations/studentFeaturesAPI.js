@@ -76,7 +76,7 @@ export async function BuyCourse(
     // Opening the Razorpay SDK
     console.log("creating the options...")
     const options = {
-      key: "rzp_test_FygXdONEKJQmc4",
+      key: process.env.REACT_APP_RAZORPAY_TEST_KEY,
       currency: orderResponse.data.data.currency,
       amount: `${orderResponse.data.data.amount}`,
       order_id: orderResponse.data.data.id,
@@ -184,7 +184,7 @@ export async function BuySubscription(
     // Opening the Razorpay SDK
     console.log("creating the options...")
     const options = {
-      key: "rzp_test_FygXdONEKJQmc4",
+      key: process.env.REACT_APP_RAZORPAY_TEST_KEY,
       currency: orderResponse.data.data.currency,
       amount: `${orderResponse.data.data.amount}`,
       order_id: orderResponse.data.data.id,

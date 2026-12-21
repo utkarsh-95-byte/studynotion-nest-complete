@@ -6,7 +6,7 @@ import { useLocation, useNavigate, useParams } from "react-router-dom"
 import { BsChevronUp } from "react-icons/bs";
 import IconBtn from "../../Common/IconBtn"
 
-export default function VideoDetailsSidebar({ setReviewModal,id }) {
+export default function VideoDetailsSidebar({ setReviewModal, id, readOnly = false }) {
   const [activeStatus, setActiveStatus] = useState("")
   const [videoBarActive, setVideoBarActive] = useState("")
   const navigate = useNavigate()
@@ -45,13 +45,14 @@ export default function VideoDetailsSidebar({ setReviewModal,id }) {
           <div className="flex w-full items-center justify-between ">
             <div
               onClick={() => {
-                navigate(`/dashboard/enrolled-courses`)
+                navigate(readOnly ? `/courses/${id}` : "/dashboard/enrolled-courses")
               }}
               className="flex h-[35px] w-[35px] items-center justify-center rounded-full bg-richblack-100 p-1 text-richblack-700 hover:scale-90"
               title="back"
             >
               <IoIosArrowBack size={30} />
             </div>
+            {!readOnly && <>
             <IconBtn
               text="Add Review"
               customClasses="ml-auto"
@@ -64,6 +65,7 @@ export default function VideoDetailsSidebar({ setReviewModal,id }) {
                  navigate(`chat/${id}`)
               }}
             />
+            </>}
           </div>
           <div className="flex flex-col">
             <p>{courseEntireData?.courseName}</p>

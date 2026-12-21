@@ -1,5 +1,5 @@
 // create-user.dto.ts
-import { IsString, IsEmail,IsNotEmpty, IsEnum, IsOptional, IsBoolean } from 'class-validator';
+import { IsString, IsEmail,IsNotEmpty, IsIn, IsOptional, IsBoolean } from 'class-validator';
 // import { Types } from 'mongoose';
 // import { isStringObject } from 'util/types';
 
@@ -19,8 +19,8 @@ export class CreateUserDto {
   @IsNotEmpty()
   readonly password: string;
 
-  @IsEnum(['Admin', 'Student', 'Instructor'])
-  readonly accountType: string;
+  @IsIn(['Admin', 'Student', 'Instructor'])
+  readonly accountType: 'Admin' | 'Student' | 'Instructor';
 
   @IsBoolean()
   @IsOptional()

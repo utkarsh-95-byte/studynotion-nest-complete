@@ -1,12 +1,12 @@
 # StudyNotion AI Project Status
 
-**Authorized phase** — Phase 5 implementation planning only, authorized 2026-12-21. Stopped for owner review.
+**Authorized phase** — Phase 5 approved and Phase 6 Session A authorized on 2026-12-21. Session B and Session C await separate owner authorization.
 
-**Engineering status** — [Phase 5 planning](#phase-5-checklist) complete after documentation checks. Final Phase 4 owner approval including 4C and 4D recorded against `34173fc`. [Implementation roadmap](../implementation/IMPLEMENTATION_ROADMAP.md). Runtime, security remediation, provider and release evidence remain open.
+**Engineering status** — Phase 5 approved. The [Session A synthetic M01 slice](#phase-6-session-a) is implemented and verified locally. Session A exit has open security and migration gates. Final Phase 4 owner approval including 4C and 4D recorded against `34173fc`. [Implementation roadmap](../implementation/IMPLEMENTATION_ROADMAP.md). Runtime, security remediation, provider and release evidence remain open.
 
 **Baselines** — The ten [4B documents](../design/knowledge/KNOWLEDGE_AND_LEARNING_TECHNICAL_DESIGN.md) have owner approval following the committed baseline check. The owner approved [4A](../design/foundation/FOUNDATION_TECHNICAL_DESIGN.md) as the design baseline subject to the [committed document check](#phase-4b-entry-check). Phase 3C has owner architecture approval following [committed baseline verification](#phase-4a-entry-check). [Phase 3B engineering](../architecture/ai/AI_ARCHITECTURE.md) complete at architecture level on 2026-12-20. Owner accepted [ADR-007 through ADR-016](../architecture/ai/TECHNOLOGY_DECISION_MATRIX.md) with amendments to retrieval, GraphRAG and providers. Phase 3A engineering complete. The owner accepted [ADR-001 through ADR-006](../architecture/HIGH_LEVEL_ARCHITECTURE.md#decisions-for-review) with conditions on ADR-002, ADR-003 and ADR-006. Phase 2 engineering is complete with P2-01 through P2-12 and five clarifications approved. Phase 1A–1C remain accepted at source-audit level.
 **Owner learning status** — Phase 0, Phases 1A–1C, Phase 2, Phase 3A, Phase 3B, Phase 3C, Phase 4A, Phase 4B, Phase 4C, Phase 4D and Phase 5 pending owner confirmation.
-**Authorization** — Phase 6 and M01 have no authorization. The [future prompt](../implementation/M01_EXECUTION.md#future-coding-agent-prompt) is inactive.
+**Authorization** — Session A includes local environment setup, synthetic data, source credential cleanup, conventional core migration and M01. Razorpay provider-side rotation is deferred.
 
 ## Phase 0 checklist
 
@@ -157,7 +157,17 @@
 - [x] Record explicit Phase 5 planning authorization on 2026-12-21. Prepare [11 milestones](../implementation/IMPLEMENTATION_ROADMAP.md), [60 tasks](../implementation/IMPLEMENTATION_TASK_BACKLOG.md), [staged setup](../implementation/ENVIRONMENT_AND_OWNER_ACTIONS.md) and [M01 execution specification](../implementation/M01_EXECUTION.md).
 - [x] Check unique task IDs, dependency order, 59 predecessors of the final handoff, owner gates and local links. Reconcile [all 429 parents](../implementation/IMPLEMENTATION_ROADMAP.md#requirement-ownership) exactly once including 42 solely P1/P2 parents held for future selection. Preserve historical evidence and priorities. This maps obligations without closing individual acceptance criteria.
 - [x] Match [verification plan](../implementation/IMPLEMENTATION_VERIFICATION_PLAN.md) to 72 numbered design cases and five combined runs. Review [agent workflow](../implementation/CODING_AGENT_WORKFLOW.md) and [learning exercises](../implementation/IMPLEMENTATION_LEARNING_PLAN.md). Planning engineering complete 2026-12-21.
-- [ ] Owner review of plan, separate learning confirmation and explicit Phase 6 M01 authorization. No automatic milestone progression.
+- [x] Owner approved the plan and authorized Phase 6 Session A including M01.
+- [ ] Owner learning confirmation.
 - [ ] Owner containment and cleanup authorization for exposed credential. Supported isolated toolchain, test data, media rights, runtime verification and rollback evidence required before M01 exit. All prior open checks including Phase 0 clients, provider qualification, security and integrated acceptance remain open.
 
-**Next gate** — Await owner review. No application changes, installation, provider calls, deployment or Phase 6 execution under Phase 5.
+## Phase 6 Session A
+
+- [x] Confirm clean committed plan and source baseline at `0c09f24`. Authorize only the conventional scope described in the [three-session roadmap](ROADMAP.md#conventional-implementation-sessions).
+- [x] Remove tracked Razorpay values and Nest signing fallbacks. Require environment configuration and disable test-payment handlers by default.
+- [x] Verify final builds and focused tests, Edge playback and seeking, the published Express/Nest comparison, MongoDB backup/recovery and secure-ingress closure/recovery. [Evidence and limits](../implementation/M01_EXECUTION.md#session-a-execution-record).
+- [ ] Close broader legacy parity and regression failures, verified safe legacy reversal, real old-media retirement and release security obligations. The independent local Session A slice remains usable.
+- [ ] Record owner review and learning confirmation separately.
+- [ ] Owner reviews provider-side exposure and rotates or revokes any active exposed credential before Session B payment verification. Historical containment and provider activity evidence remain open.
+
+**Next gate** — Owner review of Session A evidence. Session B requires explicit authorization.

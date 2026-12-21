@@ -30,7 +30,7 @@ export class User {
   password:string
 
   @Prop()
-  accountType:account
+  accountType: `${account}`
 
   @Prop()
   active?:boolean=true

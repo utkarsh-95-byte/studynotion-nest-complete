@@ -106,11 +106,20 @@ At `208adab` the 4B commit contained ten documents. Source review reconfirmed th
 
 Source inspected at `34173fc`. [ViewCourse](../../src/pages/ViewCourse.jsx#L24-L29) dispatches the returned course into Redux. [Nest](../../nest-server/src/course/course.service.ts#L295-L321) looks up the course by ID and scopes the progress query by user. This does not establish entitlement. [VideoDetails](../../src/components/core/ViewCourse/VideoDetails.jsx#L185) still consumes a raw URL. The [course](../../nest-server/src/course/course.service.ts#L17) and [subscription](../../nest-server/src/subscribed/subscribed.service.ts#L5) services import the payment configuration, so the course-only lab needs safe disabled wiring.
 
+
+### Session A local identity and protected playback
+
+The isolated [Nest bootstrap](../../nest-server/src/session-a/bootstrap.ts) serves React over localhost HTTPS and registers only the session, course and media controllers. The [session service](../../nest-server/src/session-a/session.service.ts) validates credentials, signs a one-day JWT in an HttpOnly cookie and reads the current account and stored session on use. Logout removes its session. Password change increases the session version. Frontend identity is derived from the cookie through [SessionA](../../src/SessionA.jsx) and stays in memory.
+
+The [course access service](../../nest-server/src/session-a/course-access.service.ts) produces published metadata and independently authorizes full access. It checks linked lessons, current enrollment or an independent grant, and scoped progress. The [media controller](../../nest-server/src/session-a/private-media.controller.ts) resolves opaque asset IDs and rechecks current authorization between chunks. Runtime checks used synthetic MongoDB fixtures and an FFmpeg-generated clip. See the [M01 record](../implementation/M01_EXECUTION.md#session-a-execution-record) for current test evidence.
+
+- Final local evidence includes eight focused checks, an Edge playback/seek and account-isolation run, published Express/Nest compatibility, MongoDB checkpoint recovery and a closed-then-restored ingress. Production and broader legacy behavior remain separate verification gates.
+
 ## Planned
 
 ### First two implementation milestones
 
-[M01](../implementation/M01_EXECUTION.md) will test the public projection, enrolled read and separately authorized private byte ranges through React and Nest, including denial after rollback. M02 adds a private FastAPI catalogue turn with a minimal SQLite checkpoint, typed stream and deterministic fallback. Only a [qualified route](../implementation/ENVIRONMENT_AND_OWNER_ACTIONS.md#live-permit-record) may send approved public synthetic inputs to Gemini, then independently to Groq. No implementation or runtime evidence yet.
+[M01](../implementation/M01_EXECUTION.md) has a local implementation with separate runtime, migration and security evidence. M02 adds a private FastAPI catalogue turn with a minimal SQLite checkpoint, typed stream and deterministic fallback. Only a [qualified route](../implementation/ENVIRONMENT_AND_OWNER_ACTIONS.md#live-permit-record) may send approved public synthetic inputs to Gemini, then independently to Groq. M02 implementation awaits separate authorization.
 
 ### Foundation and integration contracts
 
@@ -197,6 +206,8 @@ The [4D evaluation design](../design/integration/EVALUATION_TECHNICAL_DESIGN.md)
 - The [Phase 5 environment check](../implementation/ENVIRONMENT_AND_OWNER_ACTIONS.md#what-blocks-what) found Node 18.20.8 active, absent root and Nest dependency trees and a Windows Python Store alias. No supported isolated build, credential remediation or host workload fit established.
 
 ## Files to study
+
+- Start with the lab bootstrap, session service, course access service and media controller linked above. Trace one browser request through live identity, entitlement and response projection.
 
 - Trace [M01 ownership](../implementation/IMPLEMENTATION_ROADMAP.md#requirement-ownership) through the [backlog](../implementation/IMPLEMENTATION_TASK_BACKLOG.md), [test cases](../implementation/IMPLEMENTATION_VERIFICATION_PLAN.md#milestone-evidence) and [owner lab](../implementation/IMPLEMENTATION_LEARNING_PLAN.md).
 

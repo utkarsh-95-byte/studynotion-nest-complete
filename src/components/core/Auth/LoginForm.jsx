@@ -5,7 +5,7 @@ import { Link, useNavigate } from "react-router-dom"
 
 import { login } from "../../../services/operations/authAPI"
 
-function LoginForm() {
+export default function LoginForm({ recovery = true }) {
   const navigate = useNavigate()
   const dispatch = useDispatch()
   const [formData, setFormData] = useState({
@@ -71,11 +71,11 @@ function LoginForm() {
             <AiOutlineEye fontSize={24} fill="#AFB2BF" />
           )}
         </span>
-        <Link to="/forgot-password">
+        {recovery && <Link to="/forgot-password">
           <p className="mt-1 ml-auto max-w-max text-xs text-blue-100">
             Forgot Password
           </p>
-        </Link>
+        </Link>}
       </label>
       <button
         type="submit"
@@ -86,5 +86,3 @@ function LoginForm() {
     </form>
   )
 }
-
-export default LoginForm

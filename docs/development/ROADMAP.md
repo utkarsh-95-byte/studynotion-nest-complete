@@ -99,9 +99,21 @@ The owner approved 4A and 4B as design baselines and explicitly authorized 4C an
 
 Authorized 2026-12-21. Convert approved requirements, architecture and technical designs into [proposed milestones](../implementation/IMPLEMENTATION_ROADMAP.md) and [coding sessions](../implementation/IMPLEMENTATION_TASK_BACKLOG.md). Check [dependencies](../implementation/IMPLEMENTATION_DEPENDENCIES.md), [owner setup](../implementation/ENVIRONMENT_AND_OWNER_ACTIONS.md), coverage, references, [verification gates](../implementation/IMPLEMENTATION_VERIFICATION_PLAN.md) and the first reversible slice. [Planning checks](PROJECT_STATUS.md#phase-5-checklist) passed. Stop for owner review. The learning checkpoint is to trace a requirement through a task, denial test, rollback and owner gate.
 
-## Phase 6 — Incremental Implementation · proposed
+## Phase 6 — Incremental Implementation
 
 Start only with explicit authorization for [M01](../implementation/M01_EXECUTION.md). Apply the [agent workflow](../implementation/CODING_AGENT_WORKFLOW.md) and [owner labs](../implementation/IMPLEMENTATION_LEARNING_PLAN.md). Require fresh authorization between milestones. Begin regression testing, observability and evaluation with each capability. M11 reports readiness for a separately authorized Phase 7 covering comprehensive evaluation, optimization and remaining gaps. Deployment remains separate.
+
+### Conventional implementation sessions
+
+The owner approved Phase 5 and authorized Session A on 2026-12-21. Conventional work is grouped into a maximum of three sessions. Session B and Session C require separate owner authorization.
+
+| Session | Scope and review gate |
+| --- | --- |
+| A | Core environment, credential cleanup, isolated MongoDB, identity, route compatibility and protected course/media access. Execute M01 and stop for review with its acceptance evidence and open blockers. |
+| B | Conventional payments, refunds, enrollment, commerce, account and support. Resolve the deferred Razorpay containment gate before provider verification. Preserve the approved synthetic refund policy, owner/operator approvals and transaction evidence. |
+| C | Remaining migration and frontend integration, security verification, regression and writer cutover rehearsal, and AI integration readiness. Verify the applicable release obligations and capture any remaining owner decisions. |
+
+The [implementation roadmap](../implementation/IMPLEMENTATION_ROADMAP.md) retains the M01?M11 milestone sequence, requirement ownership and AI entry gates.
 
 ### Continuing implementation and release conditions
 

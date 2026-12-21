@@ -14,7 +14,7 @@ import { Courseprogress, CourseprogressDocument } from 'src/courseprogress/model
 import { Section, SectionDocument } from 'src/section/models/section.schema';
 import { SubSection, SubSectionDocument } from 'src/subsection/models/subsection.schema';
 import { InstanceLinksHost } from '@nestjs/core/injector/instance-links-host';
-import { instance } from 'src/common/config/razorpay';
+import { paymentClient, requireTestPayments } from 'src/common/config/razorpay';
 import * as crypto from 'crypto'
 import { MailService } from 'src/common/mailsender/sendmail';
 import { courseEnrollmentEmail } from 'src/common/mailsender/templates/courseenrollment';
@@ -462,6 +462,7 @@ export class CourseService {
      } 
   
   async catpturePayment(req:any){
+    requireTestPayments();
     const { courses,discount=0 } = req.body
       const userId = req.user.userId
       if (courses.length === 0) {
@@ -505,7 +506,7 @@ export class CourseService {
     
       try {
         // Initiate the payment using Razorpay
-        const paymentResponse = await instance.orders.create(options)
+        const paymentResponse = await paymentClient().orders.create(options)
         console.log(paymentResponse)
         return {
           success: true,
@@ -517,6 +518,7 @@ export class CourseService {
       }
   }
   async verifyPayment(req:any) {
+    requireTestPayments();
     const razorpay_order_id = req.body?.razorpay_order_id
     const razorpay_payment_id = req.body?.razorpay_payment_id
     const razorpay_signature = req.body?.razorpay_signature
@@ -555,6 +557,7 @@ export class CourseService {
   }
   
   async sendPaymentSuccessEmail (req:any){
+    requireTestPayments();
     const { orderId, paymentId, amount } = req.body
   
     const userId = req.user.userId

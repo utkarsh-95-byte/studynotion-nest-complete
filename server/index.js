@@ -14,15 +14,15 @@ const fileUpload = require("express-fileupload");
 const dotenv = require("dotenv");
 
 
-app.use(cors());
+dotenv.config();
+if (Buffer.byteLength(process.env.JWT_SECRET ?? "") < 32) {
+  throw new Error("JWT_SECRET must contain at least 32 bytes of signing material");
+}
+app.use(cors({ origin: process.env.CLIENT_ORIGIN ?? "http://localhost:3000" }));
 // Setting up port number
 const PORT = process.env.PORT || 4000;
 
-// Loading environment variables from .env file
-dotenv.config();
 
-// Connecting to database
-database.connect();
  
 // Middlewares
 app.use(express.json());
@@ -61,9 +61,15 @@ app.get("/", (req, res) => {
 	});
 });
 
-// Listening to the server
-app.listen(PORT, () => {
-	console.log(`App is listening at ${PORT}`);
-});
+// Bind only after the database connection succeeds.
+async function start() {
+  await database.connect();
+  app.listen(PORT, "127.0.0.1", () => {
+    console.log("Express is listening on loopback at port " + PORT);
+  });
+}
 
-// End of code.
+start().catch(() => {
+  console.error("Express startup failed. Check the local database and environment configuration.");
+  process.exitCode = 1;
+});

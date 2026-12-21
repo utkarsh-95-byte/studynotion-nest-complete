@@ -6,6 +6,8 @@ Use the [roadmap](IMPLEMENTATION_ROADMAP.md) for requirement ownership, files an
 
 ## M01 · Course access
 
+Session A is authorized. See the [execution record](M01_EXECUTION.md#session-a-execution-record) for current task evidence. Session B and Session C require separate authorization.
+
 | ID | Size | Needs | Spec | Change | Verify and finish when |
 | --- | --- | --- | --- | --- | --- |
 | 01.01 | M | — | Migration, Threats | After cleanup authorization remove tracked provider and signing defaults, scrub diagnostics and compose disabled integrations | Redacted scan and import review find no usable defaults. Prepare missing-key and rotation tests for isolated execution in 01.02 |

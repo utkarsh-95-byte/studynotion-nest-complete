@@ -1,3 +1,4 @@
+import { sessionA } from '../apis'
 import { toast } from "react-hot-toast"
 
 import { setLoading, setToken } from "../../slices/authSlice"
@@ -94,23 +95,19 @@ export function login(email, password, navigate) {
         password,
       })
 
-      console.log("LOGIN API RESPONSE............", response)
-
-      if (!response.data.user) {
+      if (!response.data?.user?._id || (sessionA && response.data.success !== true)) {
         throw new Error(response.data)
       }
 
       toast.success("Login Successful")
-      dispatch(setToken(response.data.token))
+      dispatch(setToken(sessionA ? true : response.data.token))
       const userImage = response.data?.user?.image
         ? response.data.user.image
         : `https://api.dicebear.com/5.x/initials/svg?seed=${response.data.user.firstName} ${response.data.user.lastName}`
-        console.log(response.data.user)
-      dispatch(setUser({ ...response.data.user, image: userImage }))
-      localStorage.setItem("token", JSON.stringify(response.data.token))
-      navigate("/dashboard/my-profile")
+      dispatch(setUser(sessionA ? response.data.user : { ...response.data.user, image: userImage }))
+      if (!sessionA) localStorage.setItem("token", JSON.stringify(response.data.token))
+      navigate(sessionA ? "/" : "/dashboard/my-profile")
     } catch (error) {
-      console.log("LOGIN API ERROR............", error)
       toast.error("Login Failed")
     }
     dispatch(setLoading(false))
@@ -173,7 +170,15 @@ export function resetPassword(password, confirmPassword, token, navigate) {
 }
 
 export function logout(navigate) {
-  return (dispatch) => {
+  return async (dispatch) => {
+    if (sessionA) {
+      try {
+        await apiConnector("POST", "/api/v1/auth/logout")
+      } catch {
+        toast.error("Sign out could not be confirmed. Try again.")
+        return
+      }
+    }
     dispatch(setToken(null))
     dispatch(setUser(null))
     dispatch(resetCart())

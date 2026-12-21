@@ -1,9 +1,16 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+import { sessionA } from "../services/apis"
+
+if (sessionA) {
+  localStorage.removeItem("token")
+  localStorage.removeItem("user")
+}
+
 const initialState = {
   signupData: null,
   loading: false,
-  token: localStorage.getItem("token") ? JSON.parse(localStorage.getItem("token")) : null,
+  token: !sessionA && localStorage.getItem("token") ? JSON.parse(localStorage.getItem("token")) : null,
 };
 
 const authSlice = createSlice({

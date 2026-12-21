@@ -1,9 +1,10 @@
+import { sessionA } from '../services/apis'
 import React, { useEffect, useState } from "react"
 import { BiInfoCircle } from "react-icons/bi"
 import { HiOutlineGlobeAlt } from "react-icons/hi"
-import { ReactMarkdown } from "react-markdown/lib/react-markdown"
+import ReactMarkdown from "react-markdown"
 import { useDispatch, useSelector } from "react-redux"
-import { useNavigate, useParams } from "react-router-dom"
+import { Link, useNavigate, useParams } from "react-router-dom"
 
 import ConfirmationModal from "../components/Common/ConfirmationModal"
 import Footer from "../components/Common/Footer"
@@ -32,16 +33,12 @@ function CourseDetails() {
   const [response, setResponse] = useState(null)
   const [confirmationModal, setConfirmationModal] = useState(null)
   useEffect(() => {
-    // Calling fetchCourseDetails fucntion to fetch the details
-    ;(async () => {
-      try {
-        const res = await fetchCourseDetails(courseId)
-        // console.log("course details res: ", res)
-        setResponse(res)
-      } catch (error) {
-        console.log("Could not fetch Course Details")
-      }
-    })()
+    let current = true
+    setResponse(null)
+    fetchCourseDetails(courseId).then((result) => {
+      if (current) setResponse(result)
+    })
+    return () => { current = false }
   }, [courseId])
 
   // console.log("response: ", response)
@@ -49,7 +46,7 @@ function CourseDetails() {
   // Calculating Avg Review count
   const [avgReviewCount, setAvgReviewCount] = useState(0)
   useEffect(() => {
-    const count = GetAvgRating(response?.data?.courseDetails.ratingAndReviews)
+    const count = GetAvgRating(response?.data?.courseDetails?.ratingAndReviews)
     setAvgReviewCount(count)
   }, [response])
   // console.log("avgReviewCount: ", avgReviewCount)
@@ -62,7 +59,7 @@ function CourseDetails() {
     setIsActive(
       !isActive.includes(id)
         ? isActive.concat([id])
-        : isActive.filter((e) => e != id)
+        : isActive.filter((e) => e !== id)
     )
   }
 
@@ -100,11 +97,13 @@ function CourseDetails() {
     courseContent,
     ratingAndReviews,
     instructor=temp,
-    studentsEnroled,
+    studentsEnroled = [],
+    enrollmentCount,
     createdAt,
   } = response.data?.courseDetails
   if(!instructor) instructor=temp;
-  console.log("instructor",instructor);
+  const firstSection = courseContent.find((section) => section.subSection.length)
+  const firstLesson = firstSection?.subSection[0]
   const handleBuyCourse = (discount=0) => {
     if (token) {
       BuyCourse(token, [courseId], user,discount, navigate, dispatch)
@@ -156,7 +155,7 @@ function CourseDetails() {
                 <span className="text-yellow-25">{avgReviewCount}</span>
                 <RatingStars Review_Count={avgReviewCount} Star_Size={24} />
                 <span>{`(${ratingAndReviews.length} reviews)`}</span>
-                <span>{`${studentsEnroled.length} students enrolled`}</span>
+                <span>{`${enrollmentCount ?? studentsEnroled.length} students enrolled`}</span>
               </div>
               <div>
                 <p className="">
@@ -174,7 +173,7 @@ function CourseDetails() {
                 </p>
               </div>
             </div>
-            <div className="flex w-full flex-col gap-4 border-y border-y-richblack-500 py-4 lg:hidden">
+            {!sessionA && <div className="flex w-full flex-col gap-4 border-y border-y-richblack-500 py-4 lg:hidden">
               <p className="space-x-3 pb-4 text-3xl font-semibold text-richblack-5">
                 Rs. {price}
               </p>
@@ -182,16 +181,21 @@ function CourseDetails() {
                 Buy Now
               </button>
               <button className="blackButton">Add to Cart</button>
-            </div>
+            </div>}
+            {sessionA && firstLesson && (
+              <Link className="yellowButton" to={user
+                ? `/view-course/${course_id}/section/${firstSection._id}/sub-section/${firstLesson._id}`
+                : "/login"}>{user ? "Open lessons" : "Sign in to open lessons"}</Link>
+            )}
           </div>
           {/* Courses Card */}
-          <div className="right-[1rem] top-[60px] mx-auto hidden min-h-[600px] w-1/3 max-w-[410px] translate-y-24 md:translate-y-0 lg:absolute  lg:block">
+          {!sessionA && <div className="right-[1rem] top-[60px] mx-auto hidden min-h-[600px] w-1/3 max-w-[410px] translate-y-24 md:translate-y-0 lg:absolute  lg:block">
             <CourseDetailsCard
               course={response?.data?.courseDetails}
               setConfirmationModal={setConfirmationModal}
               handleBuyCourse={handleBuyCourse}
             />
-          </div>
+          </div>}
         </div>
       </div>
       <div className="mx-auto box-content px-4 text-start text-richblack-5 lg:w-[1260px]">
@@ -242,7 +246,7 @@ function CourseDetails() {
             </div>
 
             {/* Author Details */}
-            <div className="mb-12 py-4">
+            {!sessionA && <div className="mb-12 py-4">
               <p className="text-[28px] font-semibold">Author</p>
               <div className="flex items-center gap-4 py-4">
                 <img
@@ -259,11 +263,11 @@ function CourseDetails() {
               <p className="text-richblack-50">
                 {instructor?.additionalDetails?.about}
               </p>
-            </div>
+            </div>}
           </div>
         </div>
       </div>
-      <Footer />
+      {!sessionA && <Footer />}
       {confirmationModal && <ConfirmationModal modalData={confirmationModal} />}
     </>
   )

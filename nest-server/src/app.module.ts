@@ -44,9 +44,9 @@ import { DiscussModule } from './discuss/discuss.module';
     ChatsModule,
      GraphQLModule.forRoot<ApolloDriverConfig>({
       driver: ApolloDriver,
-      autoSchemaFile: join(process.cwd(), 'src/schema.gql'), // auto generates schema
+      autoSchemaFile: true, // auto generates schema
       sortSchema: true,
-      playground: true, // for local dev, enables GraphQL playground
+      playground: false,
     }),
     Query1Module,
     SubscriptionModule,

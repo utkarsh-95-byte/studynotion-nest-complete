@@ -1,23 +1,33 @@
-import { NestFactory } from '@nestjs/core';
-import { AppModule } from './app.module';
-import { cloudinaryConnect } from './common/config/cloudinaryConnect';
-// import * as fileUpload from 'express-fileupload';
-// const fileUpload = require("express-fileupload");
-// https://chatgpt.com/share/68667404-2720-800f-ae1c-d2b635b0350a
+import { loadEnvFile } from 'node:process';
+
 async function bootstrap() {
+  try {
+    loadEnvFile();
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+  }
+  if (process.env.STUDYNOTION_PROFILE === 'session-a') {
+    const { startSessionA } = await import('./session-a/bootstrap');
+    await startSessionA();
+    return;
+  }
+  if (process.env.STUDYNOTION_PROFILE !== 'legacy') {
+    throw new Error('Select STUDYNOTION_PROFILE=session-a or explicitly select legacy');
+  }
+
+  const { signingSecret } = await import('./common/config/jwt');
+  signingSecret();
+  if (!process.env.MONGODB_URI) throw new Error('MONGODB_URI is required for the legacy profile');
+  const { NestFactory } = await import('@nestjs/core');
+  const { AppModule } = await import('./app.module');
+  const { cloudinaryConnect } = await import('./common/config/cloudinaryConnect');
   const app = await NestFactory.create(AppModule);
-  
-   const expressApp = app.getHttpAdapter().getInstance();
-
-  expressApp.set('trust proxy', 1);
-  app.enableCors();
-
-  // app.use(
-  cloudinaryConnect()
-
-
-  await app.listen(process.env.PORT ?? 5000);
-  
-   
+  app.enableCors({ origin: process.env.CLIENT_ORIGIN ?? 'http://localhost:3000' });
+  if (process.env.CLOUD_NAME) cloudinaryConnect();
+  await app.listen(Number(process.env.PORT ?? 5000), '127.0.0.1');
 }
-bootstrap();
+
+void bootstrap().catch((error: unknown) => {
+  console.error(error instanceof Error ? error.message : 'Startup failed');
+  process.exitCode = 1;
+});

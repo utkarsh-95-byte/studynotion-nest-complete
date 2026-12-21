@@ -1,6 +1,6 @@
+import { sessionA } from '../apis'
 import { toast } from "react-hot-toast"
 
-import { updateCompletedLectures } from "../../slices/viewCourseSlice"
 // import { setLoading } from "../../slices/profileSlice";
 import { apiConnector } from "../apiConnector"
 import { courseEndpoints } from "../apis"
@@ -41,28 +41,26 @@ export const getAllCourses = async () => {
   return result
 }
 
-export const fetchCourseDetails = async (courseId) => {
-  const toastId = toast.loading("Loading...")
-  //   dispatch(setLoading(true));
-  let result = null
-  try {
-    const response = await apiConnector("POST", COURSE_DETAILS_API, {
-      courseId,
-    })
-    console.log("COURSE_DETAILS_API API RESPONSE............", response)
+function decodeCourse(response, courseId, full = false) {
+  const data = response?.data?.data
+  const course = data?.courseDetails
+  if (response?.data?.success !== true || course?._id !== courseId ||
+      typeof data.totalDuration !== "string" || !Array.isArray(course.courseContent) ||
+      !course.courseContent.every((section) => typeof section?._id === "string" &&
+        Array.isArray(section.subSection) && section.subSection.every((lesson) => typeof lesson?._id === "string" &&
+          (!sessionA || !lesson.videoUrl || /^\/api\/v1\/media\/[a-f0-9]{24}$/.test(lesson.videoUrl)))) ||
+      (full && !Array.isArray(data.completedVideos))) return null
+  return data
+}
 
-    if (!response.data.success) {
-      throw new Error(response.data.message)
-    }
-    result = response.data
-  } catch (error) {
-    console.log("COURSE_DETAILS_API API ERROR............", error)
-    result = error.response.data
-    // toast.error(error.response.data.message);
+export const fetchCourseDetails = async (courseId) => {
+  try {
+    const response = await apiConnector("POST", COURSE_DETAILS_API, { courseId })
+    const data = decodeCourse(response, courseId)
+    return data ? { success: true, data } : { success: false }
+  } catch {
+    return { success: false }
   }
-  toast.dismiss(toastId)
-  //   dispatch(setLoading(false));
-  return result
 }
 
 // fetching the available course categories
@@ -311,34 +309,13 @@ export const deleteCourse = async (data, token) => {
 
 // get full details of a course
 export const getFullDetailsOfCourse = async (courseId, token) => {
-  const toastId = toast.loading("Loading...")
-  //   dispatch(setLoading(true));
-  let result = null
   try {
-    const response = await apiConnector(
-      "POST",
-      GET_FULL_COURSE_DETAILS_AUTHENTICATED,
-      {
-        courseId,
-      },
-      {
-        Authorization: `Bearer ${token}`,
-      }
-    )
-    // console.log("COURSE_FULL_DETAILS_API API RESPONSE............", response)
-
-    if (!response.data.success) {
-      throw new Error(response.data.message)
-    }
-    result = response?.data?.data
-  } catch (error) {
-    console.log("COURSE_FULL_DETAILS_API API ERROR............", error)
-    result = error.response.data
-    // toast.error(error.response.data.message);
+    const headers = sessionA ? undefined : { Authorization: "Bearer " + token }
+    const response = await apiConnector("POST", GET_FULL_COURSE_DETAILS_AUTHENTICATED, { courseId }, headers)
+    return decodeCourse(response, courseId, true)
+  } catch {
+    return null
   }
-  toast.dismiss(toastId)
-  //   dispatch(setLoading(false));
-  return result
 }
 
 // mark a lecture as complete

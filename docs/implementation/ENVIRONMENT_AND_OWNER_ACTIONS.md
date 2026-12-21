@@ -1,11 +1,11 @@
 # Staged setup and owner actions
 
-One adult operating a personal local project, synthetic demonstration accounts and authorized fixtures only. ₹0 incremental cost. No deployment or paid fallback. Hosted generation can serve the local application. The checks below are future procedures. No provider, account or installation was exercised during planning.
+One adult operating a personal local project, synthetic demonstration accounts and authorized fixtures only. ₹0 incremental cost. No deployment or paid fallback. Hosted generation can serve the local application. Provider and external service checks remain gated. See the [Session A lab](#session-a-local-lab) for local commands.
 
 ## Owner checklist
 
 - [ ] **Now, outside the repository.** As Razorpay test-account administrator, review exposure and activity, revoke or rotate any active exposed key, preserve ownership of outstanding test orders and report only containment status and date. Never paste a value or try the committed one. Decide tracked cleanup scope and history/artifact disposition. Any rewrite requires its own authorization. See [remediation](../design/foundation/FOUNDATION_SECURITY_AND_TEST_SPECIFICATION.md#credential-remediation).
-- [ ] **Before 01.01.** Review this plan, explicitly authorize Phase 6 M01 and source cleanup, including signing defaults, logs and disabled payment wiring. Authorize local toolchain changes and dependency resolution before setup. Confirm the isolated local profile, synthetic course and clip rights before playback. No replacement provider key needed for this slice.
+- [x] **Session A approval.** The owner authorized isolated setup, synthetic fixture use and tracked source cleanup on 2026-12-21. Provider-side Razorpay containment remains open before Session B payment verification.
 - [ ] **Before each run or cutover.** Confirm local certificate trust and protected key storage where administrator access is required. Identify any actual routing, legacy clients or pending effects unknown to source. Review exceptions to parity and any change to the designed session policy before switching. No production access. The agent prepares fixtures, locks, local keys, snapshots, tests and reports within approved scope.
 - [ ] **M02.** Authorize local Python setup. For a live Gemini test, verify the account and approve the exact synthetic/public use below. Inject a scoped credential outside Git only after eligibility. Repeat independently for Groq. Waiting for either account need not stop offline work.
 - [ ] **M03–M05.** Approve one clip and one digital document per purpose, instructor, designated reviewer, allowed previews, review labels, model licenses and storage budget. Review anchors and relevance before scoring, graph provenance before consequential edges and any independent judge before use.
@@ -49,3 +49,60 @@ Each row is a checklist item. Pin compatible versions and checksums in the relev
 Use the [model port](../design/foundation/LLM_PROVIDER_INTERFACE_DESIGN.md), [privacy controls](../design/integration/AI_SECURITY_AND_THREAT_MODEL.md) and [trace qualification](../design/integration/OBSERVABILITY_TECHNICAL_DESIGN.md). Record reviewer, date, expiry, provider/project, revision, SDK, task, combinations, permitted data and destinations. Verify actual age/client eligibility, region, terms, licensing, privacy, training use, retention/deletion, quotas, reset windows, hard free limit, disabled billing and no trial conversion or auto-upgrade. Unknown or changed facts close the route. Apply separately to judges, optional classifiers, embeddings and tracing. No boot probes.
 
 Reserve requests and tokens across all children and retries. Interactive/evaluation/ingestion/safety shares 65/15/10/10%. Pause nonessential experiments at 80% used plus reserved, reject new unreserved calls at 90%. Honor reset and retry instructions. Preserve unknown usage. Never rotate accounts to evade limits. Local profile and actual qualification evidence are independent.
+
+## Session A local lab
+
+Use Windows PowerShell from the repository root. The application uses Vite 8.4.5. The installed Node 24 LTS toolchain is user-local and does not change the default Node version for other projects.
+
+```powershell
+$nodeDir = Join-Path $env:LOCALAPPDATA 'StudyNotion/toolchain/node-v24.24.0-win-x64'
+$env:Path = "$nodeDir;$env:Path"
+node -v
+npm.cmd -v
+npm.cmd ci --ignore-scripts
+npm.cmd --prefix nest-server ci --ignore-scripts
+npm.cmd --prefix server ci --ignore-scripts
+$repoWsl = (Get-Location).Path.Replace('C:\','/mnt/c/').Replace('\','/')
+wsl.exe -d Debian --exec bash "$repoWsl/scripts/session-a-mongo.sh" start
+wsl.exe -d Debian --exec bash "$repoWsl/scripts/session-a-mongo.sh" inspect
+```
+
+Keep a WSL terminal open while the lab runs, for example with `wsl.exe -d Debian --exec docker wait studynotion-session-a-mongo`. MongoDB 8.0.40 is image-digest pinned, with replica set `studynotion`, persistent volume `studynotion-session-a-data` and authenticated loopback port `27028`. Database usernames match `studynotion_dev` and `studynotion_test`. The generated credentials and replica-set key file live under `~/.local/share/studynotion-session-a` in Debian. If Windows cannot reach the WSL listener, start `node scripts/session-a-mongo-relay.cjs` in a second PowerShell window. The relay binds Windows loopback and connects only to the named lab container.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/session-a-config.ps1 -Database dev
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/session-a-config.ps1 -Database test
+$clip = "$repoWsl/.studynotion-local/media/e4f44912-009a-4e34-ae9d-b36f65d4fe26.mp4"
+wsl.exe -d Debian --exec ffmpeg -hide_banner -loglevel error -n -f lavfi -i testsrc2=size=640x360:rate=24 -t 12 -vcodec libx264 -threads 2 -pix_fmt yuv420p -preset veryfast -movflags +faststart "$clip"
+$env:REACT_APP_SESSION_A = 'true'
+npm.cmd run build
+npm.cmd --prefix nest-server run build
+node --env-file=.studynotion-local/.env.dev nest-server/test/session-a-fixtures.cjs
+node --env-file=.studynotion-local/.env.test nest-server/test/session-a-fixtures.cjs
+node --env-file=.studynotion-local/.env.dev nest-server/dist/main.js
+```
+
+Development uses `https://localhost:5443`. Substitute `.env.test` to serve tests at `https://localhost:5444`. The certificate is generated locally. For a terminal health check, run `curl.exe --cacert .studynotion-local/localhost.pem https://localhost:5443/api/v1/health`. The enrolled fixture email is `enrolled@example.test`. The generated fixture password is stored under `SESSION_A_FIXTURE_PASSWORD` in the corresponding ignored environment file. Enter it locally and keep it out of logs or messages.
+
+
+Open the development profile in a dedicated Edge window using the generated certificate pin. This does not require administrator access or a certificate-store change.
+
+```powershell
+$pin = node --env-file=.studynotion-local/.env.dev -e "const c=require('node:crypto'); const cert=new c.X509Certificate(require('node:fs').readFileSync(process.env.SESSION_A_TLS_CERT)); console.log(c.createHash('sha256').update(cert.publicKey.export({type:'spki',format:'der'})).digest('base64'))"
+$edge = Join-Path ${env:ProgramFiles(x86)} 'Microsoft/Edge/Application/msedge.exe'
+$edgeProfile = Join-Path (Get-Location) '.studynotion-local/edge-dev'
+& $edge "--user-data-dir=$edgeProfile" "--ignore-certificate-errors-spki-list=$pin" 'https://localhost:5443'
+```
+
+With the test server running, execute `node --env-file=.studynotion-local/.env.test --test nest-server/test/session-a.test.cjs`. The Edge test uses a certificate pin and a user-local Playwright package.
+
+```powershell
+$browserTools = Join-Path $env:LOCALAPPDATA 'StudyNotion/browser-test'
+npm.cmd install --prefix $browserTools --ignore-scripts --save-exact playwright-core@1.60.0
+$env:SESSION_A_PLAYWRIGHT = Join-Path $browserTools 'node_modules/playwright-core'
+npm.cmd test
+```
+
+Stop Nest and the optional relay with Ctrl+C. Stop MongoDB with `wsl.exe -d Debian --exec bash "$repoWsl/scripts/session-a-mongo.sh" stop`. Stop the application before backing up or resetting fixtures. `backup-dev` and `backup-test` dump application data and restore into a new timestamped database with matching BSON checksums and indexes. They exclude browser sessions. Archive files remain under the Debian lab directory. Keep the private fixture separately or regenerate it using the FFmpeg command above.
+
+With the test ingress running, compare the Express published read on the development copy using `node --env-file=.studynotion-local/.env.dev nest-server/test/session-a-parity.cjs`. To reset **test fixtures only**, run `node --env-file=.studynotion-local/.env.test nest-server/test/session-a-fixtures.cjs --reset-fixtures`. The script replaces only its tagged rows and fails for conflicting IDs. To reverse the local read cutover, stop the HTTPS ingress and verify the route is closed, leave MongoDB intact, restart the verified profile, and repeat the allowed and denied requests. Legacy cutover requires a secure, independently verified predecessor.

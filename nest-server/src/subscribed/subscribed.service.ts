@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { CreateSubscribedDto } from './dto/create-subscribed.dto';
 import { UpdateSubscribedDto } from './dto/update-subscribed.dto';
 import mongoose, { Model } from 'mongoose';
-import { instance } from 'src/common/config/razorpay';
+import { paymentClient, requireTestPayments } from 'src/common/config/razorpay';
 import * as crypto from 'crypto'
 import { User, UserDocument } from 'src/user/model/User';
 import { InjectModel } from '@nestjs/mongoose';
@@ -38,6 +38,7 @@ export class SubscribedService {
   }
 
   async catpturePayment(req:any){
+    requireTestPayments();
       const { details } = req.body
         const userId = req.user.userId
         // if (courses.length === 0) {
@@ -85,7 +86,7 @@ export class SubscribedService {
       
         try {
           // Initiate the payment using Razorpay
-          const paymentResponse = await instance.orders.create(options)
+          const paymentResponse = await paymentClient().orders.create(options)
           console.log(paymentResponse)
           return {
             success: true,
@@ -97,6 +98,7 @@ export class SubscribedService {
         }
     }
     async verifyPayment(req:any) {
+    requireTestPayments();
       const razorpay_order_id = req.body?.razorpay_order_id
       const razorpay_payment_id = req.body?.razorpay_payment_id
       const razorpay_signature = req.body?.razorpay_signature
@@ -142,6 +144,7 @@ export class SubscribedService {
     }
     
     async sendPaymentSuccessEmail (req:any){
+    requireTestPayments();
       const { orderId, paymentId, amount } = req.body
     
       const userId = req.user.userId

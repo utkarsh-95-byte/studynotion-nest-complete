@@ -212,3 +212,13 @@ Entries appear in chronological order. Append one dated entry per project task.
 - Planned [11 milestones](../implementation/IMPLEMENTATION_ROADMAP.md) and [60 tasks](../implementation/IMPLEMENTATION_TASK_BACKLOG.md). Traced FR-AS-007, FR-KI-017 and FR-FE-001 into [M01](../implementation/M01_EXECUTION.md), with FR-UA-007 and provider gates in M02. Retained independent NFR-011 and NFR-013 checks.
 - Checked 36 committed design files, 16 accepted ADRs, 429 unique historical parent mappings, task order, design cases, setup timing and local links. [Verification plan](../implementation/IMPLEMENTATION_VERIFICATION_PLAN.md). No implementation, installation, runtime tests, provider calls or deployment.
 - Planning engineering complete. Stop for owner review. [Credential containment and setup](../implementation/ENVIRONMENT_AND_OWNER_ACTIONS.md), runtime and provider proof, owner learning and separate Phase 6 M01 authorization remain open.
+
+## 2026-12-21 — Phase 6 Session A core application
+
+**Agent** — Codex
+
+- Owner approved Phase 5 and authorized Session A. Pinned `0c09f24` and recorded [Sessions A–C](ROADMAP.md#conventional-implementation-sessions) without advancing the next phase.
+- Added a local Nest profile for M01 covering published details, enrolled and owner access, browser sessions, scoped progress reads and private ranged playback. Reused Express and Nest record shapes and existing React course and lesson views. Applies `FR-FE-001`, `FR-AS-007`, `FR-AS-008`, `FR-KI-017`, `FR-KI-019` and `NFR-020`.
+- Configured the [isolated lab](../implementation/ENVIRONMENT_AND_OWNER_ACTIONS.md#session-a-local-lab) and three reproducible npm locks. The portable Node installation uses its own PATH override. Both MongoDB databases retain synthetic fixtures after restart and both archive restores matched data and indexes.
+- Removed the tracked payment values and JWT fallbacks and left payments disabled. Owner credential rotation and activity review remain open before Session B payment verification. No AI, external payments or Atlas access.
+- Final builds, eight focused tests, Edge playback/seek, published read parity and secure route recovery passed. The legacy Nest Jest run reported 22 failed suites and one passing suite. See [M01 verification](../implementation/M01_EXECUTION.md#session-a-execution-record) and [project status](PROJECT_STATUS.md#phase-6-session-a) for remaining gates and owner review.

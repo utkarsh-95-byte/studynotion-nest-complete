@@ -22,8 +22,8 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-package-lock.json
 pnpm-lock.yaml
+/.studynotion-local/
 
 # Local credentials and diagnostic output
 .env.*

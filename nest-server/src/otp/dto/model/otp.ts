@@ -52,7 +52,7 @@ export class Otp {
 export const OTPSchema = SchemaFactory.createForClass(Otp);
 
 // add pre hook directly on the schema
-OTPSchema.pre<OtpDocument>('save', async function (next) {
+OTPSchema.pre<OtpDocument>('save', async function () {
   const mailservice= new MailService();
   console.log('New OTP document about to be saved in MongoDB');
 
@@ -69,6 +69,5 @@ OTPSchema.pre<OtpDocument>('save', async function (next) {
       throw err;
     }
   }
-  next();
 });
 
