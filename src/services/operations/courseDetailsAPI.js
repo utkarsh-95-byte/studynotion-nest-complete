@@ -320,6 +320,17 @@ export const getFullDetailsOfCourse = async (courseId, token) => {
 
 // mark a lecture as complete
 export const markLectureAsComplete = async (data, token) => {
+  if (sessionA) {
+    try {
+      const response = await apiConnector("POST", "/api/v1/account/progress", data)
+      if (response.data?.success !== true) throw new Error("Invalid progress response")
+      toast.success("Lecture Completed")
+      return true
+    } catch {
+      toast.error("Lesson progress could not be saved")
+      return false
+    }
+  }
   let result = null
   console.log("mark complete data", data)
   const toastId = toast.loading("Loading...")

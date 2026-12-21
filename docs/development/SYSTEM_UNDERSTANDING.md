@@ -1,6 +1,6 @@
 # StudyNotion AI System Understanding
 
-Current snapshot for Phase 5 planning review on 2026-12-21. Phase 4 has final owner approval. Phase 6 has not started.
+Current snapshot on 2026-12-21. Phase 6 has a verified isolated conventional profile. Broader migration, external verification and M02 authorization remain open.
 
 ## Verified
 
@@ -109,11 +109,27 @@ Source inspected at `34173fc`. [ViewCourse](../../src/pages/ViewCourse.jsx#L24-L
 
 ### Session A local identity and protected playback
 
-The isolated [Nest bootstrap](../../nest-server/src/session-a/bootstrap.ts) serves React over localhost HTTPS and registers only the session, course and media controllers. The [session service](../../nest-server/src/session-a/session.service.ts) validates credentials, signs a one-day JWT in an HttpOnly cookie and reads the current account and stored session on use. Logout removes its session. Password change increases the session version. Frontend identity is derived from the cookie through [SessionA](../../src/SessionA.jsx) and stays in memory.
+The isolated [Nest bootstrap](../../nest-server/src/session-a/bootstrap.ts) serves React over localhost HTTPS. The [session service](../../nest-server/src/session-a/session.service.ts) validates credentials, signs a one-day JWT in an HttpOnly cookie and reads the current account and stored session on use. Logout removes its session. Password change increases the session version. Frontend identity is derived from the cookie through [SessionA](../../src/SessionA.jsx) and stays in memory.
 
 The [course access service](../../nest-server/src/session-a/course-access.service.ts) produces published metadata and independently authorizes full access. It checks linked lessons, current enrollment or an independent grant, and scoped progress. The [media controller](../../nest-server/src/session-a/private-media.controller.ts) resolves opaque asset IDs and rechecks current authorization between chunks. Runtime checks used synthetic MongoDB fixtures and an FFmpeg-generated clip. See the [M01 record](../implementation/M01_EXECUTION.md#session-a-execution-record) for current test evidence.
 
 - Final local evidence includes eight focused checks, an Edge playback/seek and account-isolation run, published Express/Nest compatibility, MongoDB checkpoint recovery and a closed-then-restored ingress. Production and broader legacy behavior remain separate verification gates.
+
+### Conventional checkout and account
+
+[CommerceController](../../nest-server/src/commerce/commerce.controller.ts) derives its actor from the live browser session. [CommerceService](../../nest-server/src/commerce/commerce.service.ts) turns versioned cart selection into server-priced, integer-paise snapshots. Order creation reserves overlapping courses. A local simulator decision is persisted before reconciliation. Reconciliation commits access, progress defaults and selective cart cleanup with the simulated outcome. Exact refunds revoke the corresponding purchase grant, preserving independent grounds. The isolated replica set was exercised for commit, abort, concurrency, refund and repair cases.
+
+### Support and learning records
+
+[SupportService](../../nest-server/src/support/support.service.ts) binds submission to an immutable preview and explicit consent. Owner and designated operator views use separate query scopes. One atomic update moves the case version and appends the history entry. The full simulated refund exception records checked order evidence and current owner confirmation. Other financial and access resolutions remain gated. [CourseAccessService](../../nest-server/src/session-a/course-access.service.ts) reuses the current access union for enrollment history and lesson completion. Completion shares the student's write fence with refund and validates lesson parentage before writing.
+
+### Conventional React experience
+
+[ConventionalAccount](../../src/ConventionalAccount.jsx) is mounted by the same router and session as protected playback. Edge exercised login, checkout, enrollment, refund, case consent, profile editing, logout and denied cross-account playback. The SPA calls the ordinary Nest routes directly. [Session C verification](../implementation/IMPLEMENTATION_VERIFICATION_PLAN.md#session-c-conventional-verification).
+
+### Course drafts and categories
+
+[AuthoringService](../../nest-server/src/authoring/authoring.service.ts) gives approved Admin accounts category creation and instructors a versioned draft editor. A mutation first scopes the parent course to the instructor and current draft revision, then validates unique parent links before changing sections or lessons. Rollback protects the parent version and the child write together. [CourseStudio](../../src/CourseStudio.jsx) uses that contract with the same browser session. Edge verified draft edits and removal, stale-version rejection and foreign-owner denial. Media attachment and publication remain gated.
 
 ## Planned
 
@@ -186,6 +202,8 @@ The [4D evaluation design](../design/integration/EVALUATION_TECHNICAL_DESIGN.md)
 
 ## Unverified
 
+- Real Razorpay containment, ingress, capture/refund proof and uncertainty semantics remain open. Legacy media retirement requires evidence on the actual asset delivery path. Legacy writer parity, GraphQL and WebSocket authorization, and release-level recovery and load are also open.
+
 - ADR-007 through ADR-016 are accepted at design level. No model calls, account entitlement checks, workload measurements or real AI integrations were exercised. Gemini client eligibility and Langfuse deletion controls need explicit verification. All four design subphases have owner approval. Learning and runtime verification remain open independently. The [4B cases](../design/knowledge/KNOWLEDGE_AND_LEARNING_TEST_SPECIFICATION.md) still need real parser, ASR, encoder, Qdrant, Neo4j/Cypher, Mem0, grading and paired latency evidence.
 - Scheduled workload profiles supplement representative integrated acceptance tests. Those tests remain required. Routing parity, service identity, AI outage isolation, immediate revocation, deletion-safe restore, local capacity and independent evaluation results need evidence.
 
@@ -206,6 +224,9 @@ The [4D evaluation design](../design/integration/EVALUATION_TECHNICAL_DESIGN.md)
 - The [Phase 5 environment check](../implementation/ENVIRONMENT_AND_OWNER_ACTIONS.md#what-blocks-what) found Node 18.20.8 active, absent root and Nest dependency trees and a Windows Python Store alias. No supported isolated build, credential remediation or host workload fit established.
 
 ## Files to study
+
+- Trace `checkout`, `recordSimulation`, `reconcile` and `refund` in [CommerceService](../../nest-server/src/commerce/commerce.service.ts). Compare the durable simulator decision to a future independent provider lookup. Then follow `permits` and `completeLesson` through [CourseAccessService](../../nest-server/src/session-a/course-access.service.ts).
+- Trace `draft`, `consent`, `transition` and `append` in [SupportService](../../nest-server/src/support/support.service.ts). Compare which evidence a student and an assigned operator can read.
 
 - Start with the lab bootstrap, session service, course access service and media controller linked above. Trace one browser request through live identity, entitlement and response projection.
 

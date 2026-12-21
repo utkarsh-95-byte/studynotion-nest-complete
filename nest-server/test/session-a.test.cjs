@@ -113,6 +113,45 @@ test('Session A API and MongoDB on isolated synthetic fixtures', async (t) => {
   const otherTeacher = await login('other-teacher');
 
   try {
+    await t.test('conventional account, cart and support endpoints use the same browser session', async () => {
+      assert.equal((await request('/api/v1/cart')).status, 401);
+      assert.equal((await request('/api/v1/account/enrollments', { cookie: enrolled })).status, 200);
+      assert.equal((await request('/api/v1/cart', { cookie: foreign })).status, 200);
+      assert.equal((await request('/api/v1/support/operator/cases', { cookie: foreign })).status, 403);
+      const path = '/api/v1/account/profile';
+      const names = { firstName: 'Foreign', lastName: 'Synthetic' };
+      assert.equal((await post(path, names, foreign, { Origin: 'https://foreign.example.test' })).status, 403);
+      assert.equal((await post(path, { ...names, accountType: 'Admin' }, foreign)).status, 400);
+      const updated = await post(path, names, foreign);
+      assert.equal(updated.status, 200);
+      assert.equal(updated.body.user.accountType, 'Student');
+    });
+
+    await t.test('only an enrolled student records the linked lesson, once', async () => {
+      const path = '/api/v1/account/progress';
+      const collection = db.collection('courseprogresses');
+      const filter = { userId: ids.learner, courseID: ids.course, fixtureTag };
+      const previous = await collection.findOne(filter);
+      const account = await db.collection('users').findOne(user, { projection: { commerceFence: 1 } });
+      const record = await db.collection('courses').findOne(courseRow, { projection: { commerceFence: 1 } });
+      const selection = { courseId: String(ids.course), sectionId: String(ids.section), subsectionId: String(ids.lesson) };
+      try {
+        assert.equal((await post(path, selection, foreign)).status, 404);
+        assert.equal((await post(path, selection, owner)).status, 404);
+        assert.equal((await post(path, { ...selection, sectionId: String(ids.draftSection) }, enrolled)).status, 404);
+        const results = await Promise.all([post(path, selection, enrolled), post(path, selection, enrolled)]);
+        for (const result of results) assert.equal(result.status, 200);
+        const progress = await collection.findOne(filter);
+        assert.equal(progress.completedVideos.filter((id) => id.equals(ids.lesson)).length, 1);
+      } finally {
+        await collection.updateOne(filter, { $set: { completedVideos: previous.completedVideos } });
+        await db.collection('users').updateOne(user, account.commerceFence === undefined
+          ? { $unset: { commerceFence: '' } } : { $set: { commerceFence: account.commerceFence } });
+        await db.collection('courses').updateOne(courseRow, record.commerceFence === undefined
+          ? { $unset: { commerceFence: '' } } : { $set: { commerceFence: record.commerceFence } });
+      }
+    });
+
     await t.test('replica set, indexes and committed/aborted transactions', async () => {
       const hello = await db.command({ hello: 1 });
       assert.equal(hello.setName, 'studynotion');

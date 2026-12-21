@@ -187,6 +187,9 @@ function CourseDetails() {
                 ? `/view-course/${course_id}/section/${firstSection._id}/sub-section/${firstLesson._id}`
                 : "/login"}>{user ? "Open lessons" : "Sign in to open lessons"}</Link>
             )}
+            {sessionA && user?.accountType === "Student" && Number.isFinite(price) && price > 0 && (
+              <Link className="blackButton" to={"/account/cart?course=" + course_id}>Add to cart</Link>
+            )}
           </div>
           {/* Courses Card */}
           {!sessionA && <div className="right-[1rem] top-[60px] mx-auto hidden min-h-[600px] w-1/3 max-w-[410px] translate-y-24 md:translate-y-0 lg:absolute  lg:block">

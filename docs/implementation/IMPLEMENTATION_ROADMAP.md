@@ -1,14 +1,14 @@
 # Phase 6 implementation roadmap
 
-**Owner-approved planning baseline · 2026-12-21.** Phase 6 Session A alone is authorized. Start at the [M01 execution specification](M01_EXECUTION.md). Use the [dependency graph and design key](IMPLEMENTATION_DEPENDENCIES.md), [ordered sessions](IMPLEMENTATION_TASK_BACKLOG.md), [setup and owner gates](ENVIRONMENT_AND_OWNER_ACTIONS.md), [test plan](IMPLEMENTATION_VERIFICATION_PLAN.md), [agent workflow](CODING_AGENT_WORKFLOW.md) and [learning labs](IMPLEMENTATION_LEARNING_PLAN.md) together.
+**Owner-approved planning baseline · 2026-12-21.** Session A's isolated slice is accepted. The owner authorized conventional Sessions B and C in order. [M01 evidence](M01_EXECUTION.md) · [Dependencies](IMPLEMENTATION_DEPENDENCIES.md) · [Backlog](IMPLEMENTATION_TASK_BACKLOG.md) · [Setup](ENVIRONMENT_AND_OWNER_ACTIONS.md) · [Verification](IMPLEMENTATION_VERIFICATION_PLAN.md).
 
 ## Conventional sessions
 
 - **A** covers environment, core migration, identity and protected delivery through M01.
-- **B** covers conventional commerce, payments, refunds, enrollment, account and support. Validate the business components underlying M06 and M09 under separate authorization. Razorpay containment remains a prerequisite to provider verification.
-- **C** covers remaining conventional migration, frontend integration, security, regression and AI readiness under separate authorization.
+- **B** implements the isolated conventional commerce and support foundation used later by M06 and M09. Razorpay containment, adapter qualification and live verification remain open. [Session B record](IMPLEMENTATION_VERIFICATION_PLAN.md#session-b-conventional-engineering-record).
+- **C** connects conventional workflows in React, restores the legacy unit baseline, remediates compatible dependencies and keeps unverified legacy routes isolated. [Session C record](IMPLEMENTATION_VERIFICATION_PLAN.md#session-c-conventional-verification).
 
-These sessions organize conventional work. The M01?M11 dependency order, planned AI slices, requirement ownership, policy approvals and verification duties remain in effect.
+The remaining sequence is M01 exit review, M02 public catalogue assistant, M03 reviewed intake, M04 grounded retrieval, M05 discovery and graph, M06 specialist routing, M07 opt-in memory, M08 tutor, M09 verified test commerce, M10 integrated experience and M11 integrated proof. Reuse the verified conventional components in M06, M09 and M10. The M02 entry still requires explicit authorization, resolved or owner-reviewed M01 exit evidence, a private local Python environment and scoped v1 handshake, and provider/privacy/quota checks before live Gemini.
 
 ## How to use this plan
 

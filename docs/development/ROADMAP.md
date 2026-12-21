@@ -105,15 +105,15 @@ Start only with explicit authorization for [M01](../implementation/M01_EXECUTION
 
 ### Conventional implementation sessions
 
-The owner approved Phase 5 and authorized Session A on 2026-12-21. Conventional work is grouped into a maximum of three sessions. Session B and Session C require separate owner authorization.
+The owner approved Phase 5, accepted Session A's isolated slice at `71496eb`, and explicitly authorized Session B followed by Session C on 2026-12-21. Stop after conventional work for owner review of M02 entry.
 
 | Session | Scope and review gate |
 | --- | --- |
 | A | Core environment, credential cleanup, isolated MongoDB, identity, route compatibility and protected course/media access. Execute M01 and stop for review with its acceptance evidence and open blockers. |
-| B | Conventional payments, refunds, enrollment, commerce, account and support. Resolve the deferred Razorpay containment gate before provider verification. Preserve the approved synthetic refund policy, owner/operator approvals and transaction evidence. |
+| B | Conventional payments, refunds, enrollment, commerce, account and support. Use the simulator while the owner defers Razorpay containment. Preserve the approved synthetic refund policy, owner/operator approvals and transaction evidence. |
 | C | Remaining migration and frontend integration, security verification, regression and writer cutover rehearsal, and AI integration readiness. Verify the applicable release obligations and capture any remaining owner decisions. |
 
-The [implementation roadmap](../implementation/IMPLEMENTATION_ROADMAP.md) retains the M01?M11 milestone sequence, requirement ownership and AI entry gates.
+The [implementation roadmap](../implementation/IMPLEMENTATION_ROADMAP.md) retains the M01–M11 milestone sequence, requirement ownership and AI entry gates. See the [conventional implementation evidence](../implementation/IMPLEMENTATION_VERIFICATION_PLAN.md#session-b-conventional-engineering-record).
 
 ### Continuing implementation and release conditions
 

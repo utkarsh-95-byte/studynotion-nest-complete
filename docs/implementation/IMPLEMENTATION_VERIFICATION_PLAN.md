@@ -54,3 +54,77 @@ M11 executes all [mandatory combined runs](../design/integration/INTEGRATED_TEST
 - Run the [isolated lab](ENVIRONMENT_AND_OWNER_ACTIONS.md#session-a-local-lab) and the [API suite](../../nest-server/test/session-a.test.cjs) against the test database only. M01 maps to M1–M3 and applicable M5. The sample of 20 full details responses is exploratory.
 - Capture published view and NFR-009 seeking in Edge using the [browser check](../../scripts/session-a-browser.cjs). It pins the local certificate, asserts no cross-origin requests and checks access denial for a second browser identity.
 - Use the [M01 execution record](M01_EXECUTION.md#session-a-execution-record) for outcome, known compatibility differences and evidence limits. The local profile runs without an AI server.
+
+## Session B conventional engineering record
+
+Verified the clean committed Session A intake at `71496eba971fef199a0d670e2cf77673c958ef6b`. The owner accepted that isolated slice and authorized Session B followed by Session C. The existing loopback replica set, Node 24 toolchain, HTTPS ingress and synthetic fixtures were reused.
+
+- [CommerceService](../../nest-server/src/commerce/commerce.service.ts) implements the versioned cart, priced selections, checkout, simulator decisions, reconciliation, purchase grants, progress initialization, repair and refunds. The student account write serializes a student's commands. MongoDB transactions hold overlapping reservations and keep grant, refund and cart effects consistent. The simulator's decision commits before settlement so an owned request can resume fulfillment. Refunds deactivate their purchase grant and preserve separate grounds. Applies P2-02–04 and P2-08, FR-TA-004–FR-TA-024.
+- [SupportService](../../nest-server/src/support/support.service.ts) stores explicitly consented drafts, owned references, assigned operator access and versioned event history. A confirmed outcome can close eligible case types through the operator lifecycle. Financial, delivery and security resolutions require a future verified domain evidence check. [Profile and enrollment routes](../../nest-server/src/session-a/session-a.controller.ts) reuse the live browser session. Applies P2-05–06 and FR-CS-009–FR-CS-015.
+- Nest built successfully. Node 24 ran the Session A and B suites together, with 15 passing tests in the runner's count and no failures or skips. The cases include stale and tampered pricing, overlapping checkout, duplicate capture, retry after a persisted simulator decision, transaction abort, exact refunds, purchase repair, independent access, support isolation and origin rejection. The recovery test reopened the service over the persisted record within the test process.
+- Both [signature checks](../../nest-server/src/commerce/razorpay-signatures.ts) were exercised with generated test keys, including altered order binding and raw body. The simulator is the only settlement source. The real callback and verified webhook inbox, provider lookup, refund holds and provider recovery require separate implementation and qualification. Containment, provider activity review and real test-mode verification remain deferred. No provider was contacted.
+- Published catalogue prices govern this pilot. Dynamic rules require independent evidence and approval. Support evidence-backed financial resolution, richer case pagination and broader account or legacy migration remain open.
+
+Run the focused suites with the built test HTTPS ingress listening on port 5444.
+
+```powershell
+node --env-file=.studynotion-local/.env.test --test nest-server/test/session-a.test.cjs nest-server/test/session-b.test.cjs
+```
+
+## Session C conventional verification
+
+[React account routes](../../src/ConventionalAccount.jsx) join the existing HTTPS session and protected player. Edge exercised a synthetic purchase, enrollment read, refund, loss of purchase access, consented case, profile and password updates, and logout. The protected player retained TLS ranged playback, seek, refresh and foreign-account denial. Edge also exercised administrator category creation and instructor-owned drafts with linked sections and lessons. The browser test recorded zero foreign-origin requests. [Browser script](../../scripts/session-a-browser.cjs).
+
+### Migration and trust boundaries
+
+| Capability | Isolated application evidence | Remaining migration or verification |
+| --- | --- | --- |
+| Login, logout, sessions, password and profile names | Nest browser sessions, current role/version checks, expiry, same-origin writes, sensitive cookie flags, scoped profile edit and logout verified | Legacy signup, OTP, email reset and full profile parity require an isolated mail workflow and writer transfer. |
+| Published course, learner access and instructor authoring | Express published metadata, curriculum and duration matched the Nest projection on the synthetic comparison. The isolated app supports approved Admin category creation and authenticated instructor draft creation, metadata edits, versioned section and lesson edits, and bounded removal of unlinked local drafts. Tests exercised stale revisions, wrong owner and public draft denial. | Course publication, approved media attachment, updates to published content and broader legacy editor parity remain gated. Keep legacy code available for isolated comparison until multipart, scope and old-client responses are verified. |
+| Student dashboard and progress | Scoped active enrollment listing and lesson completion. Foreign and wrong-parent writes deny, repeated completion persists once. Readback preserves earlier records | Broader historical dashboard parity and progress reconciliation need additional fixtures. |
+| Cart, payments, enrollment and refunds | One Nest writer in the isolated profile. Browser and replica-set checks use server prices and the local simulator | Legacy wallet/subscriptions, live payment callbacks and refunds, and full order migration remain gated. |
+| Support | Owned consented cases, designated assignment, owner confirmation, scoped simulated order evidence and history. A verified full simulated refund can support operator resolution when the owner also confirms. Browser verified queued submission | Real financial resolution, partial-refund investigation and playback closure still need their domain evidence. Legacy contact has separate parity and delivery checks. |
+| Legacy GraphQL, socket and related routes | Absent at the localhost HTTPS ingress. REST and browser stay functional with the legacy surfaces closed | Verify object ownership, room identity, authorization and patched dependencies before exposing authenticated GraphQL, chats or discussions. Do not cut over through the older routes. |
+| Private media | Service authorizes every protected range and stops when access is withdrawn. Local synthetic asset used for all playback checks | Actual legacy public asset URLs require retirement evidence. Existing unverified assets remain excluded. |
+
+Normal legacy Express and Nest startup reserve the conventional lab database names for the isolated profile. Both rejected a reserved database URI before opening a connection, and Express rejected conflicting aliases. The parity and root-route E2E harnesses use dedicated, explicitly checked connections. This keeps ordinary legacy writers out of the conventional ledger while preserving the comparison code.
+
+### Test and dependency baselines
+
+- Original legacy Jest evidence reproduced at 22 failed and one passing suite. Corrected Jest's `src/` alias, provided constructor model tokens and collaborator mocks, and updated the obsolete discussion controller symbols. Comment-only category/discussion suites now execute model and delegation assertions. All original 23 unit suites passed. These smoke and delegation checks establish the harness baseline. Runtime parity remains capability-specific.
+- The nine affected service harnesses were Chats, User, Course, Courseprogress, OTP, Profile, Ratingandreview, Section and Subsection. They now supply the model injection tokens and any mail collaborator. Ten controller harnesses isolate their services, including AuthService in the UserController test. The three remaining original failures were the stale discussion controller symbols and the empty discussion and category service suites. Existing smoke assertions were preserved. The repaired empty and stale suites gained assertions on actual model access or delegation.
+- The final focused run reported 16 passes, no failures and no skips. It verified guarded lesson writes, quote and checkout expiry, concurrent refund requests, denial beyond the approved refund window, and reconciliation after the separate simulator process exited. The original fixture checksums matched.
+- The Nest and conventional React builds passed. The browser loads the account, course and player routes on demand. The final conventional entry chunk was about 299 kB minified and 102 kB gzip. The isolated Node runner, Edge flow and Express/Nest parity check exercised real localhost HTTPS and MongoDB. The separate legacy AppModule E2E suite passed its original HTTP root assertion using the test-only Mongo connection. It ran outside Jest's VM after the VM execution produced a driver metadata error.
+- Production-dependency audit found no advisories for React after removing unused `showdown`. Express had five high entries through `cloudinary`, `nodemailer` and the `nodemon → simple-update-notifier → semver` path. The updated Express runtime audit reports zero. `nodemon` is now a patched dev dependency. Nest and Express use Nodemailer 10.6.10. Express uses Cloudinary 2.12.0. The JSON mail transports and local Cloudinary URL generation passed without delivery or upload.
+- Nest initially reported four high entries after the mailer update. `@graphql-tools/utils` came through Apollo Server and Nest GraphQL schema and merge helpers. The affected `ws` 8.x copy came through the GraphQL subscription tree. The targeted overrides resolve to `@graphql-tools/utils` 12.0.2 and `ws` 8.23.4, with zero findings in the subsequent production-dependency audit. The full Nest audit still reports 31 moderate development-dependency findings. The suggested framework upgrade would require Nest 12 peers. The isolated profile keeps GraphQL and WebSocket routes closed. Their authorization, legacy peer warning and feature-level compatibility still require separate evidence.
+- Clean `npm ci --ignore-scripts` installs using the three tracked locks completed in disposable copies. The final patched Nest lock installed 963 packages. The separate legacy React build passed with Vite's large-chunk warning.
+
+### Backup, disablement and resource observations
+
+- Stopping the isolated HTTPS process closed the listener. Restarting the profile restored the valid routes and the protected denials in the browser and API checks. Legacy rollback and writer cutover still require independent parity.
+- The lab backup script restored developer data with matching BSON checksums and indexes across 10 collections. A later test restore matched 15 collections while the source contained a captured and refunded simulated order, the revoked purchase grant and a consented case. The temporary sample was removed from the source through the container-local test account after the Windows connection timed out. Restore used new databases and excluded browser sessions.
+- The test host retained more than 22 GiB free on the Windows volume during verification. One sampled conventional Nest working set was about 86 MiB and the lab MongoDB container was about 220 MiB. The focused full-details sample was 112 ms p95 over 20 requests. These are spot measurements for the local synthetic flow. Release mixed-load, endurance and AI retrieval measurements remain separate.
+
+### Reproduce the checks
+
+Select Node 24 from the [local lab runbook](ENVIRONMENT_AND_OWNER_ACTIONS.md#session-a-local-lab) and start the dedicated Mongo replica set. From the repository root use the versioned build and test commands.
+
+```powershell
+$env:REACT_APP_SESSION_A = 'true'
+npm.cmd run build
+npm.cmd --prefix nest-server run build
+npm.cmd --prefix nest-server test -- --runInBand
+npm.cmd --prefix nest-server run test:e2e -- --runInBand
+```
+
+Start the HTTPS test ingress and set `SESSION_A_PLAYWRIGHT` as shown in the runbook before running the browser, API and parity checks.
+
+```powershell
+npm.cmd test
+node --env-file=.studynotion-local/.env.test --test nest-server/test/session-a.test.cjs nest-server/test/session-b.test.cjs
+node --env-file=.studynotion-local/.env.dev nest-server/test/session-a-parity.cjs
+```
+
+### M02 entry
+
+The deterministic catalogue, live principal, protected learning and ordinary application flows provide a usable local base. Keep the original M01 exit criteria in force and obtain separate owner authorization before M02. Then pin the Python environment, validate the v1 contracts and service identity with local fixtures, and start with deterministic public catalogue scope. Qualify Gemini only after eligibility, quota, privacy, disablement and permitted data checks. Keep Groq comparison and all later retrieval, graph, memory, tutor, payment provider and integration gates in the approved sequence.

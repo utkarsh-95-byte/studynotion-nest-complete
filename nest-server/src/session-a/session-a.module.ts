@@ -1,7 +1,13 @@
 import { Module } from '@nestjs/common';
 import { JwtModule } from '@nestjs/jwt';
 import { MongooseModule } from '@nestjs/mongoose';
+import { AuthoringController } from '../authoring/authoring.controller';
+import { AuthoringService } from '../authoring/authoring.service';
 import { signingSecret, tokenAudience, tokenIssuer } from '../common/config/jwt';
+import { CommerceController } from '../commerce/commerce.controller';
+import { CommerceService } from '../commerce/commerce.service';
+import { SupportController } from '../support/support.controller';
+import { SupportService } from '../support/support.service';
 import { localMongoUri } from './config';
 import { CourseAccessService } from './course-access.service';
 import { PrivateMediaController } from './private-media.controller';
@@ -23,8 +29,8 @@ export class SessionAModule {
           verifyOptions: { audience: tokenAudience, issuer: tokenIssuer, algorithms: ['HS256'] },
         }),
       ],
-      controllers: [SessionAController, PrivateMediaController],
-      providers: [SessionService, CourseAccessService],
+      controllers: [SessionAController, PrivateMediaController, CommerceController, SupportController, AuthoringController],
+      providers: [SessionService, CourseAccessService, CommerceService, SupportService, AuthoringService],
     };
   }
 }

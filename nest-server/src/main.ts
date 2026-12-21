@@ -17,7 +17,12 @@ async function bootstrap() {
 
   const { signingSecret } = await import('./common/config/jwt');
   signingSecret();
-  if (!process.env.MONGODB_URI) throw new Error('MONGODB_URI is required for the legacy profile');
+  const uri = process.env.MONGODB_URI;
+  if (!uri) throw new Error('MONGODB_URI is required for the legacy profile');
+  const database = decodeURIComponent(uri.split('?')[0].split('/').at(-1) ?? '');
+  if (/^studynotion_(dev|test)$/i.test(database)) {
+    throw new Error('The conventional lab database is reserved for its isolated Nest profile');
+  }
   const { NestFactory } = await import('@nestjs/core');
   const { AppModule } = await import('./app.module');
   const { cloudinaryConnect } = await import('./common/config/cloudinaryConnect');

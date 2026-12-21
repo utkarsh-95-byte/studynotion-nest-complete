@@ -1,18 +1,16 @@
-// import { Test, TestingModule } from '@nestjs/testing';
-// import { CategoryService } from './category.service';
+import { getModelToken } from '@nestjs/mongoose';
+import { Test } from '@nestjs/testing';
+import { CategoryService } from './category.service';
 
-// describe('CategoryService', () => {
-//   let service: CategoryService;
-
-//   beforeEach(async () => {
-//     const module: TestingModule = await Test.createTestingModule({
-//       providers: [CategoryService],
-//     }).compile();
-
-//     service = module.get<CategoryService>(CategoryService);
-//   });
-
-//   it('should be defined', () => {
-//     expect(service).toBeDefined();
-//   });
-// });
+describe('CategoryService', () => {
+  it('returns category records from the injected model', async () => {
+    const data = [{ name: 'Synthetic category' }];
+    const find = jest.fn().mockResolvedValue(data);
+    const module = await Test.createTestingModule({
+      providers: [CategoryService, { provide: getModelToken('Category'), useValue: { find } }],
+    }).compile();
+    await expect(module.get(CategoryService).showAllCategories()).resolves.toEqual({ success: true, data });
+    expect(find).toHaveBeenCalledTimes(1);
+    await module.close();
+  });
+});

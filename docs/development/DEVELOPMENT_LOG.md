@@ -222,3 +222,18 @@ Entries appear in chronological order. Append one dated entry per project task.
 - Configured the [isolated lab](../implementation/ENVIRONMENT_AND_OWNER_ACTIONS.md#session-a-local-lab) and three reproducible npm locks. The portable Node installation uses its own PATH override. Both MongoDB databases retain synthetic fixtures after restart and both archive restores matched data and indexes.
 - Removed the tracked payment values and JWT fallbacks and left payments disabled. Owner credential rotation and activity review remain open before Session B payment verification. No AI, external payments or Atlas access.
 - Final builds, eight focused tests, Edge playback/seek, published read parity and secure route recovery passed. The legacy Nest Jest run reported 22 failed suites and one passing suite. See [M01 verification](../implementation/M01_EXECUTION.md#session-a-execution-record) and [project status](PROJECT_STATUS.md#phase-6-session-a) for remaining gates and owner review.
+
+## 2026-12-21 — Phase 6 Sessions B and C conventional application
+
+**Agent** — Codex
+
+### Session B
+
+- Verified the accepted Session A commit `71496eb` and reused the existing HTTPS and MongoDB lab. Added authoritative cart pricing, versioned checkout, atomic simulated capture and refund, purchase grant repair, scoped enrollment and account reads, and consented support cases. [Session B engineering record](../implementation/IMPLEMENTATION_VERIFICATION_PLAN.md#session-b-conventional-engineering-record). Applies P2-02–06 and P2-08, FR-TA-004–FR-TA-024 and FR-CS-009–FR-CS-015.
+- Recorded the initial 15 passing tests before starting Session C. Later verification covered expired terms, a separate simulator process, concurrent refund commands, and an operator resolution backed by a full simulated refund and owner confirmation. Razorpay containment, live ingress and independent provider evidence remain deferred.
+
+### Session C
+
+- Integrated [account and student views](../../src/ConventionalAccount.jsx), [course drafts and categories](../../src/CourseStudio.jsx), password and profile changes, protected progress, simulated checkout and refunds, and case status in the HTTPS React app. Kept unverified legacy routes isolated. [Session C verification](../implementation/IMPLEMENTATION_VERIFICATION_PLAN.md#session-c-conventional-verification).
+- Reproduced the legacy failure baseline of 22 suites and repaired imports, test doubles and obsolete scaffolding. Builds, 23 legacy unit suites, one legacy root E2E check, 16 focused checks, Edge journeys, published-read parity and checksum/index-tested MongoDB restores passed. Production-dependency audits for the three packages reported zero findings after targeted remediation. Nest retains 31 moderate development-dependency findings.
+- Updated the [environment checklist](../implementation/ENVIRONMENT_AND_OWNER_ACTIONS.md#conventional-environment-checklist), [roadmap](ROADMAP.md#conventional-implementation-sessions), [task backlog](../implementation/IMPLEMENTATION_TASK_BACKLOG.md) and [status](PROJECT_STATUS.md#phase-6-session-c). Publication and protected media intake, full legacy writer parity, real media retirement and provider qualification remain open. M02 awaits the M01 exit review and owner authorization.

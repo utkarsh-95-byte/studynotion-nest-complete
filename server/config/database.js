@@ -1,8 +1,15 @@
 const mongoose = require("mongoose");
 
 exports.connect = async () => {
-  if (!process.env.MONGODB_URL) {
-    throw new Error("MONGODB_URL is required for Express");
+  const { MONGODB_URI, MONGODB_URL } = process.env;
+  if (MONGODB_URI && MONGODB_URL && MONGODB_URI !== MONGODB_URL) {
+    throw new Error("Express MongoDB settings disagree");
   }
-  await mongoose.connect(process.env.MONGODB_URL, { serverSelectionTimeoutMS: 15000 });
+  const uri = MONGODB_URI || MONGODB_URL;
+  if (!uri) throw new Error("MONGODB_URI is required for Express");
+  const database = decodeURIComponent(uri.split("?")[0].split("/").at(-1) ?? "");
+  if (/^studynotion_(dev|test)$/i.test(database)) {
+    throw new Error("The conventional lab database is reserved for its isolated Nest profile");
+  }
+  await mongoose.connect(uri, { serverSelectionTimeoutMS: 15000 });
 };

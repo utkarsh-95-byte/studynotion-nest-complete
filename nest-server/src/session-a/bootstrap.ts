@@ -47,7 +47,7 @@ export async function startSessionA() {
   }
   const favicon = join(client, 'favicon.ico');
   if (existsSync(favicon)) server.get('/favicon.ico', (_req, res) => { res.sendFile(favicon, { cacheControl: false }); });
-  server.get(['/', '/login', '/courses/:courseId', '/view-course/:courseId/*path'], (_req, res) => {
+  server.get(['/', '/login', '/courses/:courseId', '/account/:area{/:id}', '/view-course/:courseId/*path'], (_req, res) => {
     res.type('html').send(indexHtml);
   });
 

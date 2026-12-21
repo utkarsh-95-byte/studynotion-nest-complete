@@ -1,4 +1,4 @@
-import { Body, Controller, Get, HttpCode, Post, Req, Res, UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Get, HttpCode, Post, Query, Req, Res, UnauthorizedException } from '@nestjs/common';
 import { Request, Response } from 'express';
 import { sessionSeconds } from '../common/config/jwt';
 import { CourseAccessService, objectId } from './course-access.service';
@@ -49,6 +49,30 @@ export class SessionAController {
     return { success: true, message: 'Password updated successfully' };
   }
 
+  @Post('account/profile')
+  @HttpCode(200)
+  async profile(@Req() req: Request, @Body() body: unknown) {
+    return { success: true, user: await this.sessions.updateProfile(req, body) };
+  }
+
+  @Get('account/enrollments')
+  async enrollments(@Req() req: Request, @Query('cursor') cursor?: string) {
+    const principal = await this.sessions.resolve(req);
+    if (!principal) throw new UnauthorizedException();
+    return this.access.enrollments(principal.account, cursor);
+  }
+
+  @Post('account/progress')
+  @HttpCode(200)
+  async progress(@Req() req: Request, @Body() body: unknown) {
+    const principal = await this.sessions.resolve(req);
+    if (!principal) throw new UnauthorizedException();
+    if (!body || typeof body !== 'object' || Array.isArray(body) || Object.keys(body).length !== 3) {
+      throw new BadRequestException('Supply course, section and lesson identifiers');
+    }
+    const { courseId, sectionId, subsectionId } = body as Record<string, unknown>;
+    return this.access.completeLesson(principal.account, objectId(courseId), objectId(sectionId), objectId(subsectionId));
+  }
   @Get('course/getAllCourses')
   async catalogue(@Req() req: Request) {
     await this.sessions.resolve(req, true);

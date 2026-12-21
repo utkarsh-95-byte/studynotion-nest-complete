@@ -1,3 +1,4 @@
+import { getModelToken } from '@nestjs/mongoose';
 import { Test, TestingModule } from '@nestjs/testing';
 import { OtpService } from './otp.service';
 
@@ -6,7 +7,10 @@ describe('OtpService', () => {
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [OtpService],
+      providers: [
+        OtpService,
+        { provide: getModelToken('Otp'), useValue: {} },
+      ],
     }).compile();
 
     service = module.get<OtpService>(OtpService);

@@ -91,6 +91,27 @@ export class SessionService implements OnModuleInit {
     if (session) await this.sessions.deleteOne({ id: session.id, actor: session.account._id });
   }
 
+
+  async updateProfile(req: Request, body: unknown) {
+    const principal = await this.resolve(req);
+    if (!principal) throw new UnauthorizedException();
+    if (!body || typeof body !== 'object' || Array.isArray(body) || Object.keys(body).length !== 2) {
+      throw new BadRequestException('Enter first and last name');
+    }
+    const { firstName, lastName } = body as Record<string, unknown>;
+    if (typeof firstName !== 'string' || typeof lastName !== 'string' || !firstName.trim() ||
+        firstName.length > 80 || lastName.length > 80 || /[<>\u0000-\u001f\u007f]/.test(firstName + lastName)) {
+      throw new BadRequestException('Enter valid profile names');
+    }
+    const account = principal.account;
+    const updated = await this.users.findOneAndUpdate({
+      _id: account._id, accountType: account.accountType, active: { $ne: false },
+      ...(account.accountType === 'Student' ? {} : { approved: true }),
+      ...(account.sessionVersion === undefined ? { sessionVersion: { $exists: false } } : { sessionVersion: account.sessionVersion }),
+    }, { $set: { firstName: firstName.trim(), lastName: lastName.trim() } }, { returnDocument: 'after' });
+    if (!updated) throw new UnauthorizedException();
+    return this.userView(updated);
+  }
   async changePassword(req: Request, body: unknown) {
     const session = await this.resolve(req);
     if (!session) throw new UnauthorizedException();

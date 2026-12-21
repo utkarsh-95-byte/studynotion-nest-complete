@@ -1,20 +1,17 @@
-import { Test, TestingModule } from '@nestjs/testing';
-import { DiscussController } from './discuss.controller';
-import { DiscussService } from './discuss.service';
+import { Test } from '@nestjs/testing';
+import { DiscussionsController } from './discuss.controller';
+import { DiscussionsService } from './discuss.service';
 
-describe('DiscussController', () => {
-  let controller: DiscussController;
-
-  beforeEach(async () => {
-    const module: TestingModule = await Test.createTestingModule({
-      controllers: [DiscussController],
-      providers: [DiscussService],
+describe('DiscussionsController', () => {
+  it('passes the discussion identifier to its service', async () => {
+    const record = { _id: 'synthetic-discussion' };
+    const findOne = jest.fn().mockResolvedValue(record);
+    const module = await Test.createTestingModule({
+      controllers: [DiscussionsController],
+      providers: [{ provide: DiscussionsService, useValue: { findOne } }],
     }).compile();
-
-    controller = module.get<DiscussController>(DiscussController);
-  });
-
-  it('should be defined', () => {
-    expect(controller).toBeDefined();
+    await expect(module.get(DiscussionsController).findOne(record._id)).resolves.toEqual(record);
+    expect(findOne).toHaveBeenCalledWith(record._id);
+    await module.close();
   });
 });

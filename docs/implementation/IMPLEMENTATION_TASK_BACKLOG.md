@@ -6,7 +6,7 @@ Use the [roadmap](IMPLEMENTATION_ROADMAP.md) for requirement ownership, files an
 
 ## M01 · Course access
 
-Session A is authorized. See the [execution record](M01_EXECUTION.md#session-a-execution-record) for current task evidence. Session B and Session C require separate authorization.
+Session A's isolated result is accepted. The owner authorized conventional Sessions B and C sequentially. [M01 execution](M01_EXECUTION.md#session-a-execution-record) · [B and C evidence](IMPLEMENTATION_VERIFICATION_PLAN.md#session-b-conventional-engineering-record). Independent M01 exit gates stay open.
 
 | ID | Size | Needs | Spec | Change | Verify and finish when |
 | --- | --- | --- | --- | --- | --- |
@@ -30,6 +30,8 @@ Session A is authorized. See the [execution record](M01_EXECUTION.md#session-a-e
 | 02.07 | M | 02.06 | Models, Traces | Add per-revision enablement and conformance probes, Gemini first and independent Groq comparison | Record real qualified public answer and usage per enabled route, refusal and kill switch. Otherwise show blocked route and deterministic demo, leave live gate open |
 
 ## M03 · Reviewed source
+
+Reuse the isolated instructor draft and category editor from Session C. Preserve 03.01 verification for publication, approved multipart media, parent linkage, rights and legacy writer parity.
 
 | ID | Size | Needs | Spec | Change | Verify and finish when |
 | --- | --- | --- | --- | --- | --- |
@@ -61,6 +63,8 @@ Session A is authorized. See the [execution record](M01_EXECUTION.md#session-a-e
 
 ## M06 · Orchestration and support
 
+Reuse the conventional case service for 06.05. Consent, scoped order evidence, assigned operator access and versioned history have local evidence. Retain policy, domain postcondition, severity, handoff and integration acceptance.
+
 | ID | Size | Needs | Spec | Change | Verify and finish when |
 | --- | --- | --- | --- | --- | --- |
 | 06.01 | M | 05.05 | Workflow, State | Bind pinned Agno function steps to the sole run checkpoint and shared counters | Kill at clarification, resume twice. One continuation, no hidden store, retry or telemetry |
@@ -91,6 +95,8 @@ Session A is authorized. See the [execution record](M01_EXECUTION.md#session-a-e
 
 ## M09 · Test commerce
 
+Reuse the conventional cart, reservation, pricing, grant, refund and simulator services for 09.01–09.06. Preserve the remaining durable provider inbox and capture/refund lookup, uncertain effects, approval and provider qualification checks.
+
 | ID | Size | Needs | Spec | Change | Verify and finish when |
 | --- | --- | --- | --- | --- | --- |
 | 09.01 | L | 06.06 | Migration, Commerce | Inventory coupled writes, introduce additive Mongo indexes, cart revisions, operation ledger, audit and fences | Prove transaction rollback, conflict handling, one writer, snapshot reconciliation and closed writes on audit failure |
@@ -103,6 +109,8 @@ Session A is authorized. See the [execution record](M01_EXECUTION.md#session-a-e
 | 09.08 | M | 09.07 | Commerce, Runs | Add separately authorized Razorpay test adapter checks and rehearse guarded transfer | Confirm 15-minute approval-to-initiation and 30-minute checkout support, independent facts and test-only recovery on provider evidence. Keep simulator labeled and switch closed if unavailable |
 
 ## M10 · Integrated experience
+
+Extend the ordinary React application with the later AI views. Carry forward the isolated profile's session, enrollment, course progress, checkout, account and support evidence. Legacy writer transfer and full parity remain part of 10.03 and 10.04.
 
 | ID | Size | Needs | Spec | Change | Verify and finish when |
 | --- | --- | --- | --- | --- | --- |

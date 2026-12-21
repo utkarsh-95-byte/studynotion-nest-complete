@@ -1,14 +1,16 @@
-import { useEffect, useState } from "react"
+import { lazy, Suspense, useEffect, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
-import { Link, Navigate, Route, Routes, useNavigate } from "react-router-dom"
+import { Link, Navigate, Route, Routes, useNavigate, useParams } from "react-router-dom"
 import LoginForm from "./components/core/Auth/LoginForm"
-import VideoDetails from "./components/core/ViewCourse/VideoDetails"
-import CourseDetails from "./pages/CourseDetails"
-import ViewCourse from "./pages/ViewCourse"
 import { apiConnector } from "./services/apiConnector"
 import { logout } from "./services/operations/authAPI"
 import { setToken } from "./slices/authSlice"
 import { setUser } from "./slices/profileSlice"
+
+const ConventionalAccount = lazy(() => import("./ConventionalAccount"))
+const CourseDetails = lazy(() => import("./pages/CourseDetails"))
+const ViewCourse = lazy(() => import("./pages/ViewCourse"))
+const VideoDetails = lazy(() => import("./components/core/ViewCourse/VideoDetails"))
 
 function Catalogue() {
   const [catalogue, setCatalogue] = useState(null)
@@ -43,6 +45,12 @@ function Catalogue() {
   )
 }
 
+function AccountRoute({ user }) {
+  const { area, id } = useParams()
+  if (!user) return <Navigate to="/login" replace />
+  return <ConventionalAccount key={[user._id, area, id].join("/")} user={user} area={area} id={id} />
+}
+
 export default function SessionA() {
   const [ready, setReady] = useState(false)
   const [sessionError, setSessionError] = useState(false)
@@ -53,8 +61,14 @@ export default function SessionA() {
   useEffect(() => {
     let current = true
     apiConnector("GET", "/api/v1/auth/session").then(({ data }) => {
-      if (current && data?.success === true && data.user?._id) {
-        dispatch(setUser(data.user))
+      if (current) {
+        const account = data?.user
+        if (data?.success !== true || !/^[a-f0-9]{24}$/.test(account?._id ?? "") ||
+            typeof account.firstName !== "string" || !["Student", "Instructor", "Admin"].includes(account.accountType)) {
+          setSessionError(true)
+          return
+        }
+        dispatch(setUser(account))
         dispatch(setToken(true))
       }
     }).catch((error) => {
@@ -73,13 +87,13 @@ export default function SessionA() {
         <Link className="font-semibold" to="/">StudyNotion</Link>
         {user ? (
           <div className="flex items-center gap-4">
-            <span>{user.firstName}</span>
+            <Link className="text-yellow-25" to="/account/profile">{user.firstName} · Account</Link>
             <button type="button" className="blackButton" onClick={() => dispatch(logout(navigate))}>Sign out</button>
           </div>
         ) : <Link className="text-yellow-25" to="/login">Sign in</Link>}
       </header>
       {sessionError && <p className="px-6 py-2" role="status">Your session could not be restored. Sign in again when the service is available.</p>}
-      <Routes>
+      <Suspense fallback={<p role="status" className="p-6">Loading page</p>}><Routes>
         <Route path="/" element={<Catalogue />} />
         <Route path="/login" element={user ? <Navigate to="/" replace /> : (
           <main className="mx-auto w-full max-w-md px-6 py-10">
@@ -88,11 +102,12 @@ export default function SessionA() {
           </main>
         )} />
         <Route path="/courses/:courseId" element={<CourseDetails />} />
-        <Route element={user ? <ViewCourse /> : <Navigate to="/login" replace />}>
+        <Route path="/account/:area/:id?" element={<AccountRoute user={user} />} />
+        <Route element={user ? <ViewCourse key={user._id} /> : <Navigate to="/login" replace />}>
           <Route path="/view-course/:courseId/section/:sectionId/sub-section/:subSectionId" element={<VideoDetails />} />
         </Route>
         <Route path="*" element={<p role="alert" className="p-6">Page unavailable.</p>} />
-      </Routes>
+      </Routes></Suspense>
     </div>
   )
 }

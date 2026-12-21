@@ -16,8 +16,10 @@ const VideoDetails = () => {
   const navigate = useNavigate()
   const location = useLocation()
   const playerRef = useRef(null)
+  const completionScope = useRef(null)
   const dispatch = useDispatch()
   const { token } = useSelector((state) => state.auth)
+  const accountType = useSelector((state) => state.profile.user?.accountType)
   const { courseSectionData, completedLectures } =
     useSelector((state) => state.viewCourse)
 
@@ -30,6 +32,10 @@ const VideoDetails = () => {
   useEffect(() => {
     setMediaError(false)
     setVideoEnded(false)
+    setLoading(false)
+    const scope = { current: true }
+    completionScope.current = scope
+    return () => { scope.current = false }
   }, [location.pathname])
 
   // check if the lecture is the first video of the course
@@ -142,11 +148,13 @@ const VideoDetails = () => {
   }
 
   const handleLectureCompletion = async () => {
+    const scope = completionScope.current
     setLoading(true)
     const res = await markLectureAsComplete(
-      { courseId: courseId, subsectionId: subSectionId },
+      { courseId, subsectionId: subSectionId, ...(sessionA ? { sectionId } : {}) },
       token
     )
+    if (!scope?.current) return
     if (res) {
       dispatch(updateCompletedLectures(subSectionId))
     }
@@ -177,7 +185,7 @@ const VideoDetails = () => {
               }}
               className="full absolute inset-0 z-[100] grid h-full place-content-center font-inter"
             >
-              {!sessionA && !completedLectures.includes(subSectionId) && (
+              {(!sessionA || accountType === "Student") && !completedLectures.includes(subSectionId) && (
                 <IconBtn
                   disabled={loading}
                   onclick={() => handleLectureCompletion()}

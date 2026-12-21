@@ -1,6 +1,6 @@
-import { BadRequestException, Injectable, NotFoundException, OnModuleInit } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, NotFoundException, OnModuleInit } from '@nestjs/common';
 import { InjectConnection } from '@nestjs/mongoose';
-import { Connection, Types } from 'mongoose';
+import { ClientSession, Connection, Types } from 'mongoose';
 import { convertSecondsToDuration } from '../common/utils/sectoduration';
 import { Account, MediaAsset } from './records';
 
@@ -25,6 +25,7 @@ interface CourseRecord {
   instructions?: string[];
   courseContent?: Types.ObjectId[];
   studentsEnroled?: Types.ObjectId[];
+  commerceFence?: number;
 }
 
 interface SectionRecord {
@@ -86,11 +87,11 @@ export class CourseAccessService implements OnModuleInit {
     await this.assets.createIndex({ course: 1, section: 1, lesson: 1, revision: 1 }, { unique: true });
   }
 
-  private async permits(course: CourseRecord, account: Account): Promise<boolean> {
+  private async permits(course: CourseRecord, account: Account, session?: ClientSession): Promise<boolean> {
     if (account.accountType === 'Instructor') return course.instructor?.equals(account._id) === true;
     if (account.accountType !== 'Student' || course.status !== 'Published') return false;
 
-    const grounds = await this.grants.find({ actor: account._id, course: course._id }).toArray();
+    const grounds = await this.grants.find({ actor: account._id, course: course._id }, { session }).toArray();
     if (grounds.some((grant) => grant.active === true)) return true;
     if (grounds.some((grant) => grant.ground === 'legacy-enrollment')) return false;
 
@@ -98,17 +99,17 @@ export class CourseAccessService implements OnModuleInit {
       !!course.studentsEnroled?.some((id) => account._id.equals(id));
   }
 
-  private async linkedSection(course: CourseRecord, id: Types.ObjectId) {
+  private async linkedSection(course: CourseRecord, id: Types.ObjectId, session?: ClientSession) {
     if (!course.courseContent?.some((section) => id.equals(section))) return null;
-    const parents = await this.courses.countDocuments({ courseContent: id }, { limit: 2 });
-    return parents === 1 ? this.sections.findOne({ _id: id }) : null;
+    const parents = await this.courses.countDocuments({ courseContent: id }, { limit: 2, session });
+    return parents === 1 ? this.sections.findOne({ _id: id }, { session }) : null;
   }
 
-  private async linkedLesson(section: SectionRecord, id: Types.ObjectId) {
+  private async linkedLesson(section: SectionRecord, id: Types.ObjectId, session?: ClientSession) {
     if (!section.subSection?.some((lesson) => id.equals(lesson))) return null;
-    const parents = await this.sections.countDocuments({ subSection: id }, { limit: 2 });
+    const parents = await this.sections.countDocuments({ subSection: id }, { limit: 2, session });
     return parents === 1 ? this.lessons.findOne({ _id: id }, {
-      projection: { title: 1, timeDuration: 1, description: 1, mediaRevision: 1 },
+      projection: { title: 1, timeDuration: 1, description: 1, mediaRevision: 1 }, session,
     }) : null;
   }
 
@@ -116,6 +117,53 @@ export class CourseAccessService implements OnModuleInit {
     return { state: 'eligible' as const, previousDelivery: { $in: ['never-public', 'disabled'] as ('never-public' | 'disabled')[] } };
   }
 
+  async completeLesson(account: Account, courseId: Types.ObjectId, sectionId: Types.ObjectId, lessonId: Types.ObjectId) {
+    if (account.accountType !== 'Student') throw new NotFoundException();
+    return this.connection.transaction(async (session) => {
+      // Use the same per-student write fence as checkout and refund.
+      const current = await this.connection.collection<Account & { commerceFence?: number }>('users').findOneAndUpdate({
+        _id: account._id, accountType: 'Student', active: { $ne: false },
+        ...(account.sessionVersion === undefined ? { sessionVersion: { $exists: false } } : { sessionVersion: account.sessionVersion }),
+      }, { $inc: { commerceFence: 1 } }, { session, projection: { password: 0 } });
+      const course = await this.courses.findOneAndUpdate({ _id: courseId, status: 'Published' },
+        { $inc: { commerceFence: 1 } }, { session });
+      if (!current || !course || !await this.permits(course, current, session)) throw new NotFoundException();
+      const section = await this.linkedSection(course, sectionId, session);
+      const lesson = section && await this.linkedLesson(section, lessonId, session);
+      if (!lesson || !Number.isSafeInteger(lesson.mediaRevision) || !await this.assets.findOne({
+        course: courseId, section: sectionId, lesson: lessonId, revision: lesson.mediaRevision, ...this.eligibleAsset(),
+      }, { session, projection: { _id: 1 } })) throw new NotFoundException();
+
+      const progress = this.connection.collection<{
+        userId: Types.ObjectId; courseID: Types.ObjectId; completedVideos: Types.ObjectId[];
+      }>('courseprogresses');
+      const filter = { userId: account._id, courseID: courseId };
+      if (await progress.countDocuments(filter, { limit: 2, session }) > 1) {
+        throw new ConflictException('Course progress requires reconciliation');
+      }
+      await progress.updateOne(filter, { $addToSet: { completedVideos: lessonId } }, { upsert: true, session });
+      return { success: true, message: 'Lesson marked complete' };
+    });
+  }
+
+  async enrollments(account: Account, cursor?: unknown) {
+    if (account.accountType !== 'Student') return { success: true, data: [], next: null };
+    const after = cursor === undefined ? undefined : objectId(cursor);
+    // Distinct candidates include legacy links and current purchase/manual grounds.
+    const granted = await this.grants.distinct('course', { actor: account._id, active: true });
+    const candidates = await this.courses.find({
+      status: 'Published', _id: { $in: [...(account.courses ?? []), ...granted], ...(after ? { $gt: after } : {}) },
+    }, {
+      projection: { _id: 1, courseName: 1, courseDescription: 1, status: 1, studentsEnroled: 1 },
+    }).sort({ _id: 1 }).limit(50).toArray();
+    const data: CourseSummary[] = [];
+    for (const course of candidates) {
+      if (await this.permits(course, account)) data.push({
+        _id: course._id, courseName: course.courseName, courseDescription: course.courseDescription,
+      });
+    }
+    return { success: true, data, next: candidates.length === 50 ? String(candidates[49]._id) : null };
+  }
   async catalogue(): Promise<{ success: true; data: CourseSummary[] }> {
     const data = await this.courses.find({ status: 'Published' }, {
       projection: { courseName: 1, courseDescription: 1 },

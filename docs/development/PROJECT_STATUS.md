@@ -1,12 +1,12 @@
 # StudyNotion AI Project Status
 
-**Authorized phase** — Phase 5 approved and Phase 6 Session A authorized on 2026-12-21. Session B and Session C await separate owner authorization.
+**Authorized phase** — The owner accepted the isolated Phase 6 Session A slice and authorized conventional Sessions B and C in sequence on 2026-12-21. M02 awaits separate authorization.
 
-**Engineering status** — Phase 5 approved. The [Session A synthetic M01 slice](#phase-6-session-a) is implemented and verified locally. Session A exit has open security and migration gates. Final Phase 4 owner approval including 4C and 4D recorded against `34173fc`. [Implementation roadmap](../implementation/IMPLEMENTATION_ROADMAP.md). Runtime, security remediation, provider and release evidence remain open.
+**Engineering status** — The isolated conventional application now includes simulated commerce, account, support and course progress. Broader legacy migration, provider qualification and release gates remain open. [Session A](#phase-6-session-a) · [Session B](#phase-6-session-b) · [Session C](#phase-6-session-c).
 
 **Baselines** — The ten [4B documents](../design/knowledge/KNOWLEDGE_AND_LEARNING_TECHNICAL_DESIGN.md) have owner approval following the committed baseline check. The owner approved [4A](../design/foundation/FOUNDATION_TECHNICAL_DESIGN.md) as the design baseline subject to the [committed document check](#phase-4b-entry-check). Phase 3C has owner architecture approval following [committed baseline verification](#phase-4a-entry-check). [Phase 3B engineering](../architecture/ai/AI_ARCHITECTURE.md) complete at architecture level on 2026-12-20. Owner accepted [ADR-007 through ADR-016](../architecture/ai/TECHNOLOGY_DECISION_MATRIX.md) with amendments to retrieval, GraphRAG and providers. Phase 3A engineering complete. The owner accepted [ADR-001 through ADR-006](../architecture/HIGH_LEVEL_ARCHITECTURE.md#decisions-for-review) with conditions on ADR-002, ADR-003 and ADR-006. Phase 2 engineering is complete with P2-01 through P2-12 and five clarifications approved. Phase 1A–1C remain accepted at source-audit level.
 **Owner learning status** — Phase 0, Phases 1A–1C, Phase 2, Phase 3A, Phase 3B, Phase 3C, Phase 4A, Phase 4B, Phase 4C, Phase 4D and Phase 5 pending owner confirmation.
-**Authorization** — Session A includes local environment setup, synthetic data, source credential cleanup, conventional core migration and M01. Razorpay provider-side rotation is deferred.
+**Authorization** — Conventional local work uses synthetic data, a deterministic payment simulator and isolated verification. The owner deferred Razorpay provider-side containment and live tests. Existing legacy media retirement and independent security gates remain open.
 
 ## Phase 0 checklist
 
@@ -167,7 +167,25 @@
 - [x] Remove tracked Razorpay values and Nest signing fallbacks. Require environment configuration and disable test-payment handlers by default.
 - [x] Verify final builds and focused tests, Edge playback and seeking, the published Express/Nest comparison, MongoDB backup/recovery and secure-ingress closure/recovery. [Evidence and limits](../implementation/M01_EXECUTION.md#session-a-execution-record).
 - [ ] Close broader legacy parity and regression failures, verified safe legacy reversal, real old-media retirement and release security obligations. The independent local Session A slice remains usable.
-- [ ] Record owner review and learning confirmation separately.
-- [ ] Owner reviews provider-side exposure and rotates or revokes any active exposed credential before Session B payment verification. Historical containment and provider activity evidence remain open.
+- [x] Record owner acceptance of the verified isolated M01 slice at `71496eb`.
+- [ ] Record separate owner learning confirmation.
+- [ ] Owner reviews provider activity and rotates or revokes any active exposed credential before live test verification. The owner deferred this work while local simulation proceeds.
 
-**Next gate** — Owner review of Session A evidence. Session B requires explicit authorization.
+## Phase 6 Session B
+
+- [x] Verify the clean committed Session A baseline and reuse the existing local replica set, signing material and test data.
+- [x] Implement and test the local cart, authoritative price snapshots, order reservation, simulator, payment reconciliation, grant repair, refunds and access revocation. Preserve independent grants and progress.
+- [x] Verify owner-scoped account/profile, enrollment, orders and support, consent, assigned operator transitions and signature validation with synthetic evidence. [Session B engineering record](../implementation/IMPLEMENTATION_VERIFICATION_PLAN.md#session-b-conventional-engineering-record).
+- [ ] Qualify provider ingress, independent capture and refund evidence, hold/recovery semantics and real test-mode account behavior. Apply approved dynamic prices only after separate qualification. Complete sensitive support resolutions with verified domain postconditions.
+
+## Phase 6 Session C
+
+- [x] Integrate account, active enrollments, cart, simulated checkout and refunds, case views and lesson completion in the same local React experience as course playback.
+- [x] Verify local category creation and the instructor-owned draft workflow with versioned section and lesson changes, stale-version denial and foreign-owner isolation.
+- [x] Investigate the 22 failing legacy Nest suites and restore all 23 unit suites. Verify same-origin, live authorization, route isolation and published course read parity on synthetic fixtures.
+- [x] Remove the unused vulnerable frontend dependency, update compatible Express and mailer dependencies, and patch the affected GraphQL transitive packages. Re-audit all three runtime dependency sets.
+- [x] Verify clean installs from the three lockfiles, isolated HTTPS disablement and restart, and replica-set restore checks for both fixture databases. Restore evidence includes a synthetic refunded order and consented case.
+- [x] Inventory environment variables and document owner actions. [Local and deferred settings](../implementation/ENVIRONMENT_AND_OWNER_ACTIONS.md#conventional-environment-checklist).
+- [ ] Complete writer migration and parity for publication and protected media intake, legacy authoring and category behavior, account onboarding and recovery, support exceptions, GraphQL/WebSocket, ratings, discussion, contact, wallet and subscriptions.
+- [ ] Verify actual old-media retirement and safe legacy writer reversal. Keep unknown media excluded from protected delivery.
+- [ ] Review [Session C verification](../implementation/IMPLEMENTATION_VERIFICATION_PLAN.md#session-c-conventional-verification) and authorize M02 separately after the applicable M01 exit or a documented owner decision on the remaining gates.
