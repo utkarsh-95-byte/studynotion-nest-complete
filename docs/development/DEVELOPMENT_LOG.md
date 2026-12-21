@@ -203,3 +203,12 @@ Entries appear in chronological order. Append one dated entry per project task.
 - Completed [4D](PROJECT_STATUS.md#phase-4d-checklist) and the [design index](../design/TECHNICAL_DESIGN_INDEX.md). Preserved independent evaluation, trace, security, restore and performance requirements including FR-EO-017, FR-AS-022, NFR-011 and NFR-021.
 - Checked 429 IDs, links, example syntax, SQLite DDL, transition reachability and 11 rendered diagrams. [Limitations](SYSTEM_UNDERSTANDING.md#design-example-checks) remain. No implementation, installation, live providers, application tests or deployment.
 - Stopped for final owner review. Learning, credential remediation, runtime qualification and separate Phase 5 authorization remain open.
+
+## 2026-12-21 — Phase 4 approval and Phase 5 implementation planning
+
+**Agent** — Codex
+
+- Verified committed baseline `34173fc`, recorded [final Phase 4 approval and Phase 5 authorization](PROJECT_STATUS.md#phase-5-checklist) and updated [roadmap](ROADMAP.md) and [snapshot](SYSTEM_UNDERSTANDING.md).
+- Planned [11 milestones](../implementation/IMPLEMENTATION_ROADMAP.md) and [60 tasks](../implementation/IMPLEMENTATION_TASK_BACKLOG.md). Traced FR-AS-007, FR-KI-017 and FR-FE-001 into [M01](../implementation/M01_EXECUTION.md), with FR-UA-007 and provider gates in M02. Retained independent NFR-011 and NFR-013 checks.
+- Checked 36 committed design files, 16 accepted ADRs, 429 unique historical parent mappings, task order, design cases, setup timing and local links. [Verification plan](../implementation/IMPLEMENTATION_VERIFICATION_PLAN.md). No implementation, installation, runtime tests, provider calls or deployment.
+- Planning engineering complete. Stop for owner review. [Credential containment and setup](../implementation/ENVIRONMENT_AND_OWNER_ACTIONS.md), runtime and provider proof, owner learning and separate Phase 6 M01 authorization remain open.

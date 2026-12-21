@@ -1,6 +1,6 @@
 # StudyNotion AI System Understanding
 
-Current snapshot for Phase 4 final owner review on 2026-12-20.
+Current snapshot for Phase 5 planning review on 2026-12-21. Phase 4 has final owner approval. Phase 6 has not started.
 
 ## Verified
 
@@ -102,7 +102,15 @@ The [4B entry check](PROJECT_STATUS.md#phase-4b-entry-check) verified the commit
 
 At `208adab` the 4B commit contained ten documents. Source review reconfirmed the callback course selection, whole-cart reset and profile field gap. Restored metric labels in two 4B files. The [design review](../design/integration/FINAL_TECHNICAL_DESIGN_REVIEW.md) matched all 429 historical IDs by module. Checked local links, JSON, Python and TypeScript syntax, in-memory SQLite DDL, diagram rendering and state reachability. Sample checks covered consent choice, course block fields, case membership, refund arithmetic and 168-hour boundaries. These checks do not execute framework adapters, Cypher, concurrent transactions or end-to-end workflows.
 
+### Course read at the planning baseline
+
+Source inspected at `34173fc`. [ViewCourse](../../src/pages/ViewCourse.jsx#L24-L29) dispatches the returned course into Redux. [Nest](../../nest-server/src/course/course.service.ts#L295-L321) looks up the course by ID and scopes the progress query by user. This does not establish entitlement. [VideoDetails](../../src/components/core/ViewCourse/VideoDetails.jsx#L185) still consumes a raw URL. The [course](../../nest-server/src/course/course.service.ts#L17) and [subscription](../../nest-server/src/subscribed/subscribed.service.ts#L5) services import the payment configuration, so the course-only lab needs safe disabled wiring.
+
 ## Planned
+
+### First two implementation milestones
+
+[M01](../implementation/M01_EXECUTION.md) will test the public projection, enrolled read and separately authorized private byte ranges through React and Nest, including denial after rollback. M02 adds a private FastAPI catalogue turn with a minimal SQLite checkpoint, typed stream and deterministic fallback. Only a [qualified route](../implementation/ENVIRONMENT_AND_OWNER_ACTIONS.md#live-permit-record) may send approved public synthetic inputs to Gemini, then independently to Groq. No implementation or runtime evidence yet.
 
 ### Foundation and integration contracts
 
@@ -169,7 +177,7 @@ The [4D evaluation design](../design/integration/EVALUATION_TECHNICAL_DESIGN.md)
 
 ## Unverified
 
-- ADR-007 through ADR-016 are accepted at design level. No model calls, account entitlement checks, workload measurements or real AI integrations were exercised. Gemini client eligibility and Langfuse deletion controls need explicit verification. Phase 4A and 4B have owner design approval. Final 4C and 4D review, owner learning and runtime verification remain open independently. The [4B cases](../design/knowledge/KNOWLEDGE_AND_LEARNING_TEST_SPECIFICATION.md) still need real parser, ASR, encoder, Qdrant, Neo4j/Cypher, Mem0, grading and paired latency evidence.
+- ADR-007 through ADR-016 are accepted at design level. No model calls, account entitlement checks, workload measurements or real AI integrations were exercised. Gemini client eligibility and Langfuse deletion controls need explicit verification. All four design subphases have owner approval. Learning and runtime verification remain open independently. The [4B cases](../design/knowledge/KNOWLEDGE_AND_LEARNING_TEST_SPECIFICATION.md) still need real parser, ASR, encoder, Qdrant, Neo4j/Cypher, Mem0, grading and paired latency evidence.
 - Scheduled workload profiles supplement representative integrated acceptance tests. Those tests remain required. Routing parity, service identity, AI outage isolation, immediate revocation, deletion-safe restore, local capacity and independent evaluation results need evidence.
 
 - Deployed backend selection, runtime startup, database/index state, live
@@ -186,7 +194,11 @@ The [4D evaluation design](../design/integration/EVALUATION_TECHNICAL_DESIGN.md)
 - Phase 2 rechecked Node 18 and the absence of local Jest and React Scripts
   launchers. Controlled runtime, provider terms and capacity, commercial refund and real-record retention policies, and owner learning confirmation remain open.
 
+- The [Phase 5 environment check](../implementation/ENVIRONMENT_AND_OWNER_ACTIONS.md#what-blocks-what) found Node 18.20.8 active, absent root and Nest dependency trees and a Windows Python Store alias. No supported isolated build, credential remediation or host workload fit established.
+
 ## Files to study
+
+- Trace [M01 ownership](../implementation/IMPLEMENTATION_ROADMAP.md#requirement-ownership) through the [backlog](../implementation/IMPLEMENTATION_TASK_BACKLOG.md), [test cases](../implementation/IMPLEMENTATION_VERIFICATION_PLAN.md#milestone-evidence) and [owner lab](../implementation/IMPLEMENTATION_LEARNING_PLAN.md).
 
 - Start at the [technical design index](../design/TECHNICAL_DESIGN_INDEX.md). Walk through [4C recovery](../design/agentic/PHASE_4C_LEARNING_GUIDE.md) and [4D evidence](../design/integration/PHASE_4D_LEARNING_GUIDE.md). Compare the [first proposed milestone](../design/integration/PHASE_5_READINESS.md) with the migration tests.
 

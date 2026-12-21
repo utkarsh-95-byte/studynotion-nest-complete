@@ -84,7 +84,7 @@ Each subphase requires separate owner authorization. Record design review, engin
 
 ## Phase 4 — Technical Design
 
-The owner approved 4A and 4B as design baselines and explicitly authorized 4C and 4D together on 2026-12-20. Complete and check 4C before 4D. Escalate material conflicts. Stop after 4D for owner review and separate Phase 5 authorization. The owner conditioned 4A on a verified Phase 3C commit in the current checkout. Track [authorization and evidence](PROJECT_STATUS.md) separately from owner learning. The [architecture handoff](../architecture/PHASE_4_READINESS.md#expected-phase-4-scope) frames design questions. Implementation requires separate authorization.
+The owner approved 4A and 4B as design baselines and explicitly authorized 4C and 4D together on 2026-12-20. The 4C check preceded 4D. Final Phase 4 approval and separate Phase 5 authorization were recorded on 2026-12-21. The owner conditioned 4A on a verified Phase 3C commit in the current checkout. Track [authorization and evidence](PROJECT_STATUS.md) separately from owner learning. The [architecture handoff](../architecture/PHASE_4_READINESS.md#expected-phase-4-scope) frames design questions. Implementation requires separate authorization.
 
 | Subphase | Owner-defined scope |
 | --- | --- |
@@ -93,11 +93,19 @@ The owner approved 4A and 4B as design baselines and explicitly authorized 4C an
 | 4C | Agentic Workflows, Transactions and UI Technical Design |
 | 4D | Integration, Security and Final Technical Review |
 
-**Design exit** — [4C](PROJECT_STATUS.md#phase-4c-checklist) and then [4D](PROJECT_STATUS.md#phase-4d-checklist) completed at engineering design level on 2026-12-20. Use the [index](../design/TECHNICAL_DESIGN_INDEX.md), [consistency review](../design/integration/FINAL_TECHNICAL_DESIGN_REVIEW.md) and [readiness handoff](../design/integration/PHASE_5_READINESS.md) for final owner review. Learning and runtime verification remain separate.
+**Design exit** — [4C](PROJECT_STATUS.md#phase-4c-checklist) and then [4D](PROJECT_STATUS.md#phase-4d-checklist) completed at engineering design level on 2026-12-20. Use the [index](../design/TECHNICAL_DESIGN_INDEX.md), [consistency review](../design/integration/FINAL_TECHNICAL_DESIGN_REVIEW.md) and [readiness handoff](../design/integration/PHASE_5_READINESS.md) as the approved baseline verified at `34173fc`. Learning and runtime verification remain separate.
 
-## Later phases — Incremental Implementation and Release Readiness
+## Phase 5 — Implementation Planning
 
-- **Objective and scope.** Deliver owner-approved slices while preserving existing application behavior. Set detailed scope after the audit and system design.
+Authorized 2026-12-21. Convert approved requirements, architecture and technical designs into [proposed milestones](../implementation/IMPLEMENTATION_ROADMAP.md) and [coding sessions](../implementation/IMPLEMENTATION_TASK_BACKLOG.md). Check [dependencies](../implementation/IMPLEMENTATION_DEPENDENCIES.md), [owner setup](../implementation/ENVIRONMENT_AND_OWNER_ACTIONS.md), coverage, references, [verification gates](../implementation/IMPLEMENTATION_VERIFICATION_PLAN.md) and the first reversible slice. [Planning checks](PROJECT_STATUS.md#phase-5-checklist) passed. Stop for owner review. The learning checkpoint is to trace a requirement through a task, denial test, rollback and owner gate.
+
+## Phase 6 — Incremental Implementation · proposed
+
+Start only with explicit authorization for [M01](../implementation/M01_EXECUTION.md). Apply the [agent workflow](../implementation/CODING_AGENT_WORKFLOW.md) and [owner labs](../implementation/IMPLEMENTATION_LEARNING_PLAN.md). Require fresh authorization between milestones. Begin regression testing, observability and evaluation with each capability. M11 reports readiness for a separately authorized Phase 7 covering comprehensive evaluation, optimization and remaining gaps. Deployment remains separate.
+
+### Continuing implementation and release conditions
+
+- **Objective and scope.** Deliver owner-approved slices while preserving existing application behavior. Use the Phase 5 plan subject to milestone approval.
 - **Dependencies and deliverables.** Owner-approved design and authorization per slice. Deliver requirement-linked code, tests, evidence, and learning notes, followed by release-readiness evidence as separately authorized.
 - **Acceptance.** Meet the approved criteria for the slice, document limitations, verify relevant regressions, and obtain separate owner permission for deployment.
 - **Prerequisite concepts.** Incremental delivery, integration testing, observability, and rollback.

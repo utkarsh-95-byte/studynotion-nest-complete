@@ -1,11 +1,12 @@
 # StudyNotion AI Project Status
 
-**Authorized phase** — Phase 4C then Phase 4D, design only. Authorized together on 2026-12-20.
-**Engineering status** — Phase 4 engineering design complete on 2026-12-20. [4C](#phase-4c-checklist) and [4D](#phase-4d-checklist) await final owner review. [Technical design index](../design/TECHNICAL_DESIGN_INDEX.md). Runtime and release evidence remain open.
+**Authorized phase** — Phase 5 implementation planning only, authorized 2026-12-21. Stopped for owner review.
+
+**Engineering status** — [Phase 5 planning](#phase-5-checklist) complete after documentation checks. Final Phase 4 owner approval including 4C and 4D recorded against `34173fc`. [Implementation roadmap](../implementation/IMPLEMENTATION_ROADMAP.md). Runtime, security remediation, provider and release evidence remain open.
 
 **Baselines** — The ten [4B documents](../design/knowledge/KNOWLEDGE_AND_LEARNING_TECHNICAL_DESIGN.md) have owner approval following the committed baseline check. The owner approved [4A](../design/foundation/FOUNDATION_TECHNICAL_DESIGN.md) as the design baseline subject to the [committed document check](#phase-4b-entry-check). Phase 3C has owner architecture approval following [committed baseline verification](#phase-4a-entry-check). [Phase 3B engineering](../architecture/ai/AI_ARCHITECTURE.md) complete at architecture level on 2026-12-20. Owner accepted [ADR-007 through ADR-016](../architecture/ai/TECHNOLOGY_DECISION_MATRIX.md) with amendments to retrieval, GraphRAG and providers. Phase 3A engineering complete. The owner accepted [ADR-001 through ADR-006](../architecture/HIGH_LEVEL_ARCHITECTURE.md#decisions-for-review) with conditions on ADR-002, ADR-003 and ADR-006. Phase 2 engineering is complete with P2-01 through P2-12 and five clarifications approved. Phase 1A–1C remain accepted at source-audit level.
-**Owner learning status** — Phase 0, Phases 1A–1C, Phase 2, Phase 3A, Phase 3B, Phase 3C, Phase 4A, Phase 4B, Phase 4C and Phase 4D pending owner confirmation.
-**Authorization** — [4C and 4D](ROADMAP.md#phase-4--technical-design) authorized sequentially. Stop for final review before Phase 5.
+**Owner learning status** — Phase 0, Phases 1A–1C, Phase 2, Phase 3A, Phase 3B, Phase 3C, Phase 4A, Phase 4B, Phase 4C, Phase 4D and Phase 5 pending owner confirmation.
+**Authorization** — Phase 6 and M01 have no authorization. The [future prompt](../implementation/M01_EXECUTION.md#future-coding-agent-prompt) is inactive.
 
 ## Phase 0 checklist
 
@@ -146,7 +147,17 @@
 - [x] Complete [evaluation](../design/integration/EVALUATION_TECHNICAL_DESIGN.md), [observability](../design/integration/OBSERVABILITY_TECHNICAL_DESIGN.md), [security](../design/integration/AI_SECURITY_AND_THREAT_MODEL.md), [integrated testing](../design/integration/INTEGRATED_TEST_SPECIFICATION.md) and [resource verification plan](../design/integration/PERFORMANCE_AND_RESOURCE_VERIFICATION.md).
 - [x] Complete [cross-phase review](../design/integration/FINAL_TECHNICAL_DESIGN_REVIEW.md), [Phase 5 readiness](../design/integration/PHASE_5_READINESS.md), [learning guide](../design/integration/PHASE_4D_LEARNING_GUIDE.md) and the [index](../design/TECHNICAL_DESIGN_INDEX.md). Phase 4D engineering design complete 2026-12-20.
 - [x] Verify 429 parent IDs by module against the unchanged matrix and specifications, 16 accepted ADRs, 36 design files, 377 local link occurrences, 15 JSON examples, 12 Python and seven TypeScript syntax examples, SQLite DDL and 11 rendered diagrams. [Evidence limits](SYSTEM_UNDERSTANDING.md#design-example-checks).
-- [ ] Obtain final owner design review and independent learning confirmation.
+- [x] Owner approved the completed [Phase 4 design](../design/TECHNICAL_DESIGN_INDEX.md), including 4C and 4D, as the implementation-planning baseline on 2026-12-21 subject to checking the latest commit. Condition satisfied below. Earlier approval labels are historical.
+- [ ] Obtain independent owner learning confirmation for 4C and 4D.
 - [ ] Resolve credential remediation, supported environment, parity, access, processing rights, retention, provider qualification and resource risks. Prove runtime behavior, all [combined scenarios](../design/integration/INTEGRATED_TEST_SPECIFICATION.md#mandatory-combined-runs) and independent release gates under later authorization.
 
-**Next gate** — Stopped for final owner review. No Phase 5 work, provider operation or deployment authorized. Phase 0 client checks and earlier runtime obligations remain open.
+## Phase 5 checklist
+
+- [x] Verify clean `main` at `34173fca6d4630451052f319cec4b9716c9cf60f`. All 36 design documents tracked, 377 local references resolved, 15 JSON examples parsed. Confirmed revision 1 across 11 modules, 12 decisions and 16 accepted ADRs. [Baseline and dependencies](../implementation/IMPLEMENTATION_DEPENDENCIES.md). No material conflict found.
+- [x] Record explicit Phase 5 planning authorization on 2026-12-21. Prepare [11 milestones](../implementation/IMPLEMENTATION_ROADMAP.md), [60 tasks](../implementation/IMPLEMENTATION_TASK_BACKLOG.md), [staged setup](../implementation/ENVIRONMENT_AND_OWNER_ACTIONS.md) and [M01 execution specification](../implementation/M01_EXECUTION.md).
+- [x] Check unique task IDs, dependency order, 59 predecessors of the final handoff, owner gates and local links. Reconcile [all 429 parents](../implementation/IMPLEMENTATION_ROADMAP.md#requirement-ownership) exactly once including 42 solely P1/P2 parents held for future selection. Preserve historical evidence and priorities. This maps obligations without closing individual acceptance criteria.
+- [x] Match [verification plan](../implementation/IMPLEMENTATION_VERIFICATION_PLAN.md) to 72 numbered design cases and five combined runs. Review [agent workflow](../implementation/CODING_AGENT_WORKFLOW.md) and [learning exercises](../implementation/IMPLEMENTATION_LEARNING_PLAN.md). Planning engineering complete 2026-12-21.
+- [ ] Owner review of plan, separate learning confirmation and explicit Phase 6 M01 authorization. No automatic milestone progression.
+- [ ] Owner containment and cleanup authorization for exposed credential. Supported isolated toolchain, test data, media rights, runtime verification and rollback evidence required before M01 exit. All prior open checks including Phase 0 clients, provider qualification, security and integrated acceptance remain open.
+
+**Next gate** — Await owner review. No application changes, installation, provider calls, deployment or Phase 6 execution under Phase 5.
